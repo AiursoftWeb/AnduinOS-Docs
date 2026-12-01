@@ -6,20 +6,20 @@ When the computer has spare resources, other work can use them normally. When yo
 
 ## Change the setting
 
-Open **Control Panel → System → Resource Allocation Settings**.
+Open **Virtual Memory Control → Memory Protection** from the application menu, or open **Control Panel → System → Virtual Memory Settings** (searching Control Panel for **Memory Protection** or **Resource Allocation** opens the same app).
 
-Leave **Prioritize resources needed by the desktop (recommended)** enabled for normal use. Select **Apply** and authorize any change. Settings also apply after signing in again, restarting and upgrading. **Close** discards unapplied edits.
+Leave **Prioritize resources needed by the desktop (recommended)** enabled for normal use. Select **Apply Settings** and authorize any change. Settings also apply after signing in again, restarting and upgrading.
 
-Advanced Options is collapsed when the window opens. Most users can leave its two settings at their recommended values:
+**Advanced settings** is collapsed when the page opens. Most users can leave its two settings at their recommended values:
 
 | Setting | Recommended value | Purpose |
 | --- | --- | --- |
-| Desktop memory protection | 250 MiB | Helps keep the desktop's working memory available. This does not reserve RAM or limit application memory. |
+| Desktop memory protection | 250 MiB | Helps keep the desktop's working memory available. This does not statically lock RAM or limit application memory. |
 | Foreground application priority | Recommended | Gives the application you are using more opportunity to run when applications compete for resources. |
 
-Applying a change displays progress. If it fails, the window shows the error; correct the problem and try Apply again. **Restore Recommended Settings**, followed by **Apply**, restores the switch and these two controls.
+Applying a change displays progress. If it fails, the page shows the error; correct the problem and try **Apply Settings** again. **Restore Recommended Settings**, followed by **Apply Settings**, restores the switch and these two controls.
 
-Turning protection off retains your tuning choices. Memory-pressure handling and notifications remain enabled. Swap settings are managed separately in [Virtual Memory Control](../../Applications/System/Virtual-Memory-Control/Virtual-Memory-Control.md).
+Turning protection off retains your tuning choices. Memory-pressure handling and notifications remain enabled. Swap, Zram, and Zswap settings are managed on the other tabs of [Virtual Memory Control](../../Applications/System/Virtual-Memory-Control/Virtual-Memory-Control.md).
 
 ## When memory runs out
 
@@ -27,20 +27,20 @@ If memory pressure becomes severe, the system may stop an application. GNOME sho
 
 ## Configuration and removal
 
-Machine settings are stored in **`/etc/uresourced.conf`**. The settings window and manual edits use this same file. After a manual edit, select Apply in the window or restart the computer.
+Machine settings are stored in **`/etc/uresourced.conf`**. The **Memory Protection** tab and manual edits use this same file. After a manual edit, select **Apply Settings** on the tab or restart the computer.
 
-Removing Control Panel leaves the protection service and its settings in place. Removing `anduinos-uresourced` stops the service and retains the configuration for reinstalling. Purging the package also removes its configuration. Package upgrades follow the usual dpkg rules for locally edited configuration files.
+Removing Virtual Memory Control leaves the protection service and its settings in place. Removing `anduinos-uresourced` stops the service, hides the **Memory Protection** tab automatically, and retains the configuration for reinstalling. Purging the package also removes its configuration. Package upgrades follow the usual dpkg rules for locally edited configuration files.
 
 <details markdown="1">
 <summary>Advanced: configuration and troubleshooting</summary>
 
-These settings require `anduinos-uresourced` 0.5.5-2 or later and the corresponding Control Panel update. The desktop installation recommends the backend; the window offers installation if it is missing.
+These settings require `anduinos-uresourced` 0.5.5-2 or later and `anduinos-swapcontrol-gtk` 2.0.5-7 or later. The desktop installation recommends `anduinos-uresourced`; when it is not installed, the **Memory Protection** tab is hidden automatically.
 
-Advanced Output shows saved values, configuration paths and service errors. Saving formats the INI file and can change comments. A successful save remains in place if applying it to a service fails.
+**Advanced Output** shows saved values, configuration paths and service errors. Saving formats the INI file and can change comments. A successful save remains in place if applying it to a service fails.
 
 The recommended memory protection is subject to a shared budget of 10% of physical RAM across active users. I/O priority effects depend on storage support.
 
-Upstream also recognizes a personal `~/.config/uresourced.conf` (or its XDG equivalent) for application policy. It replaces the system application configuration. The window reports such overrides and leaves the personal file untouched. Restore Recommended Settings changes only the controls in the machine configuration.
+Upstream also recognizes a personal `~/.config/uresourced.conf` (or its XDG equivalent) for application policy. It replaces the system application configuration. The page reports such overrides and leaves the personal file untouched. **Restore Recommended Settings** changes only the controls in the machine configuration.
 
 The fixed memory-pressure policy monitors application and background groups at 80% memory PSI for 20 seconds. PSI measures stalled time, not RAM utilization. The desktop-session group is outside those two monitored groups; administrator changes can alter the scope. The kernel OOM handler remains the final fallback. Use `oomctl` and the system journal when investigating memory-pressure termination.
 
