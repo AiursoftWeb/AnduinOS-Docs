@@ -2,7 +2,7 @@
 
 Virtual Memory Control shows how AnduinOS uses RAM, Zram, Zswap, and disk-backed Swap. It also manages supported virtual-memory settings and checks whether the system is ready for hibernation.
 
-Open the application menu and search for **Virtual Memory Control**.
+Open the application menu and search for **Virtual Memory Control**, or open **Control Panel → System → Virtual Memory Settings** (searching Control Panel for **Memory Protection** or **Resource Allocation** also leads here).
 
 ## Memory overview
 
@@ -47,6 +47,14 @@ The AnduinOS default uses Zram and recommends `vm.swappiness=100`. With fast com
 ## Configure Zswap
 
 Enable Zswap only when an active disk-backed Swap partition or file exists. Zswap does not create Swap storage by itself. Disable Zram first, then configure Zswap's compression pool if that model better suits the workload.
+
+## Memory Protection
+
+When `anduinos-uresourced` is installed, the sidebar includes a **Memory Protection** tab backed by `/etc/uresourced.conf`. When the backend package is not installed, the tab is hidden automatically.
+
+Leave **Prioritize resources needed by the desktop (recommended)** enabled for normal use. The setting applies to all graphical users and uses cgroup memory-reclamation protection and foreground CPU/I/O priority rather than statically locking RAM.
+
+Expand **Advanced settings** to adjust **Desktop memory protection** (default `250 MiB`, subject to a shared 10% physical RAM budget), **Foreground application priority** (**Normal**, **Recommended**, or **Higher**), **Restore Recommended Settings**, or inspect **Advanced Output**. Select **Apply Settings** to authorize and save changes across restarts. See [Desktop Resource Protection](../../../Skills/System-Management/Desktop-Resource-Protection.md) for full details and troubleshooting.
 
 ## Hibernation status
 

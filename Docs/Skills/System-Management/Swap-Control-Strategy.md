@@ -231,6 +231,6 @@ sudo rm /etc/sysctl.d/90-anduinos-swapcontrol.conf
 sudo sysctl --system
 ```
 
-## Desktop resource allocation
+## Desktop resource protection
 
-Swap configuration controls where pages can be stored. [Desktop Resource Protection](Desktop-Resource-Protection.md) separately manages resource priority, memory-reclamation protection, and application OOM boundaries. Its settings are available under **Control Panel → System → Resource Allocation Settings**.
+Swap configuration controls where pages can be stored. [Desktop Resource Protection](Desktop-Resource-Protection.md) separately manages resource priority, memory-reclamation protection, and application OOM boundaries. Its settings are available on the **Memory Protection** tab of [Virtual Memory Control](../../Applications/System/Virtual-Memory-Control/Virtual-Memory-Control.md) (also reachable via **Control Panel → System → Virtual Memory Settings**).
