@@ -153,6 +153,20 @@ The page explains physical data redundancy, duplicated file-system metadata, tra
 
 ## Disk health
 
+The **Disk Health** tab brings together two complementary reliability views for the system drive: **File System Integrity** (Btrfs checksum verification) and **System Drive Health** (hardware S.M.A.R.T. reporting).
+
+### File system integrity
+
+On supported Btrfs installations, AnduinOS periodically verifies the checksums of allocated data and metadata on the root Btrfs filesystem and automatically repairs damaged copies when a valid redundant copy exists (such as duplicated metadata or RAID1 data).
+
+- **Scope:** Automatic checks cover only the root Btrfs filesystem (deduplicated once per filesystem UUID across `/`, `/home`, `/.snapshots`, and `/var/log`). Separate Btrfs data disks, external drives, and non-Btrfs (such as Ext4) installations are never scanned automatically.
+- **Schedule and initial grace period:** Automatic integrity checks are enabled by default on a **30-day** cycle. Newly installed systems wait through the initial 30-day grace period and display a neutral **Not checked yet** status rather than claiming a healthy result before the first full check finishes.
+- **Low background impact:** Background checks enforce a per-device read speed limit (default **50 MiB/s**, adjustable from 10 to 500 MiB/s in **Advanced settings**) and defer on battery power by default. If a computer switches to battery power or goes to sleep during a check, the check pauses safely and resumes automatically later. Explicitly cancelling a check waits until the next scheduled cycle. Turning off automatic checks never disables manual checks.
+- **Notifications:** Clean checks, battery deferrals, sleep interruptions, and user cancellations stay silent. If corrupted data is detected and automatically repaired, Disk Snapshots Manager displays a notification because data corruption is still an early hardware reliability warning. If uncorrectable errors are found, a persistent critical notification advises backing up important files and checking the drive. Alerts from checks that finish while no desktop session is active are delivered once on the next login.
+- **Limits:** Online integrity checks cannot repair data when no valid redundant copy exists (for example, single-copy user data on a single drive), never remount a read-only filesystem writable, and never run offline repair tools automatically. Integrity checks and S.M.A.R.T. monitoring complement each other, but neither replaces an independent backup.
+
+### System drive health (S.M.A.R.T.)
+
 The **Disk Health** tab reports physical drives backing the current root Btrfs filesystem. It summarizes S.M.A.R.T. health, temperature, power history, SSD endurance, NVMe warnings, data read and written, and relevant error counters when the device supplies them.
 
 ![System drive health](images/disk-health.png)
