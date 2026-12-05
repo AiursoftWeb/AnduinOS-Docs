@@ -11,6 +11,16 @@ changes to EFI boot entries or boot order can all affect a dual-boot system.
 Windows and AnduinOS must also share one partition table, so a partitioning
 mistake can affect both systems.
 
+## 5-Point Pre-Flight Checklist
+
+Complete these five checks **in Windows** before booting the AnduinOS USB installer:
+
+- [ ] **Back up personal files & BitLocker recovery key** (sign in to your Microsoft account or save the 48-digit key offline).
+- [ ] **Disable Windows Fast Startup & hibernation** via Administrator terminal: `powercfg /h off`.
+- [ ] **Suspend BitLocker protection** before shrinking partitions or changing EFI boot entries.
+- [ ] **Leave at least 50 GiB of unallocated space** (25 GiB minimum) via Windows Disk Management if sharing one physical disk — or use a dedicated second SSD.
+- [ ] **Verify UEFI mode & Secure Boot**: read the [Secure Boot Guide](./First-Boot-For-Secure-Boot.md) so you know what to expect on first boot (MOK enrollment).
+
 !!! tip "Secure Boot Support"
 
     AnduinOS supports Secure Boot alongside Windows. Read the

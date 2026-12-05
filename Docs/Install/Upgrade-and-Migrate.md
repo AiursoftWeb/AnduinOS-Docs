@@ -1,15 +1,26 @@
 # Update AnduinOS or migrate from 1.x to 2
 
-An application update, an AnduinOS 2 package update, and migration from AnduinOS 1 to 2 are different operations. Start by checking:
+An application update, an AnduinOS 2.0 LTS package update, moving from 2.0 LTS to 2.1, and migrating from AnduinOS 1.x to 2.0 are different operations. Start by checking your installed version and free disk space:
 
 ```bash
 cat /etc/os-release
 df -h / /boot
 ```
 
+## Version Upgrade & Migration Matrix
+
+| Starting version | Target version | Supported path | Notes |
+| --- | --- | --- | --- |
+| **AnduinOS 2.0.x (LTS)** | Latest **2.0.y (LTS)** | Normal `apt` / App Store update | Stay on 2.0 LTS (supported until April 2031). See [Update Your System](./Update-Your-System.md). |
+| **AnduinOS 2.0 LTS** | **AnduinOS 2.1** | **Clean installation required** | AnduinOS 2.1 is a 9-month short-term preview (supported until Jul 2027). There is no supported in-place upgrade from 2.0 LTS to 2.1. |
+| **AnduinOS 1.3.9 or 1.4.2** | **AnduinOS 2.0 LTS** | Legacy `do_anduinos_upgrade` or clean install | See the migration procedure below and [MigrateFrom1x.html](https://www.anduinos.com/MigrateFrom1x.html). |
+| **AnduinOS 1.1 or 1.2** | **AnduinOS 2.0 LTS** | **Clean installation recommended** | Do not run the 1.3/1.4 migration script on 1.1 or 1.2. |
+
 ## Already using AnduinOS 2?
 
-Use App Store or the [normal APT update procedure](./Update-Your-System.md). The legacy `do_anduinos_upgrade` and `do-anduinos-autorepair` tools are retired on AnduinOS 2. Do not reinstall old scripts to update a 2.x machine.
+Use App Store or the [normal APT update procedure](./Update-Your-System.md) to receive patch updates within your release track (for example, `2.0.5` → `2.0.6`). The legacy `do_anduinos_upgrade` and `do-anduinos-autorepair` tools are retired on AnduinOS 2. Do not reinstall old scripts to update a 2.x machine.
+
+If you are on **AnduinOS 2.0 LTS** and want to test **AnduinOS 2.1** (9-month short-term release), back up your data and perform a **clean installation** using the 2.1 ISO. Most desktop and workstation users should stay on **2.0 LTS**.
 
 ## Migrating from 1.3 or 1.4
 
