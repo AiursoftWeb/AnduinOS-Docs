@@ -18,7 +18,7 @@ mkdir -p ~/Source/ServiceConfigs/samba
 cd ~/Source/ServiceConfigs/samba
 ```
 
-Make sure no other process is taking 6157 port on your machine.
+Make sure no other process is taking 139 and 445 ports on your machine.
 
 ```bash title="Check if the ports are occupied"
 function port_exist_check() {
