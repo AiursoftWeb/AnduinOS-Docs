@@ -325,6 +325,11 @@ nav:
       - Immich: Servicing/Immich/Immich.md
       - Open WebUI: Servicing/OpenWebUI/OpenWebUI.md
       - Zot: Servicing/Zot/Zot.md
+      - Portainer: Servicing/Portainer/Portainer.md
+      - Home Assistant: Servicing/HomeAssistant/HomeAssistant.md
+      - Paperless-ngx: Servicing/PaperlessNgx/PaperlessNgx.md
+      - Stirling-PDF: Servicing/StirlingPDF/StirlingPDF.md
+      - n8n: Servicing/N8n/N8n.md
 
   - Virtualization:
     - Windows: Virtualization/Windows.md
