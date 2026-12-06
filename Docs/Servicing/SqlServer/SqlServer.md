@@ -55,14 +55,14 @@ version: '3.3'
 
 services:
   sqlserver:
-    image: mcr.microsoft.com/mssql/server:2019-latest
+    image: mcr.microsoft.com/mssql/server:2022-latest
     ports:
       - target: 1433
         published: 1433
         protocol: tcp
         mode: host
     environment:
-      SA_PASSWORD: "YourStrong!Passw0rd"
+      MSSQL_SA_PASSWORD: "YourStrong!Passw0rd"
       ACCEPT_EULA: "Y"
     volumes:
       - sqlserver-data:/var/opt/mssql
@@ -89,7 +89,7 @@ That's it! You have successfully hosted SQL Server on AnduinOS.
 
 The default user is `sa` and the password is `YourStrong!Passw0rd`.
 
-To manage your SQL Server, it is suggested to install Azure Data Studio. You can follow the instructions [here](../../Applications/Database-Tools/Azure-Data-Studio/Azure-Data-Studio.md).
+To manage your SQL Server, it is suggested to install DBeaver. You can follow the instructions [here](../../Applications/Database-Tools/DBeaver/DBeaver.md).
 
 ## Uninstall
 

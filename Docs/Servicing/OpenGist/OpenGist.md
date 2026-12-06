@@ -47,7 +47,7 @@ version: '3.3'
 
 services:
   web:
-    image: ghcr.io/thomiceli/opengist:1.7
+    image: ghcr.io/thomiceli/opengist:latest
     volumes:
       - gist-data:/opengist
     ports:
