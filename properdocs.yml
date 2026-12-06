@@ -1,5 +1,6 @@
 site_name: AnduinOS Documentation
-site_description: Official documentation for AnduinOS.
+site_url: https://docs.anduinos.com/
+site_description: Official documentation for AnduinOS — installation, dual boot, applications, upgrades, and system guides.
 repo_name: AiursoftWeb/AnduinOS-Docs
 repo_url: https://github.com/AiursoftWeb/AnduinOS-Docs
 edit_uri: "edit/master/Docs/"
