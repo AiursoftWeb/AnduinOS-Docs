@@ -85,13 +85,13 @@ sudo reboot
     For example, `your-hostname` is a valid hostname, but `your-hostname-` is not.
     For example, `your-hostname` is a valid hostname, but `your_hostname` is not.
 
-You also need to update `/etc/hosts` to add the new hostname as `127.0.0.1`:
+You also need to update `/etc/hosts` to map the new hostname to `127.0.1.1`:
 
 ```bash title="Update /etc/hosts"
 sudo vim /etc/hosts
 ```
 
-Inside the /etc/hosts file, add the new hostname as `127.0.0.1`, like this:
+Inside the `/etc/hosts` file, map the new hostname to `127.0.1.1`, like this:
 
 ```bash title="Update /etc/hosts"
 127.0.0.1   localhost
@@ -234,7 +234,7 @@ Usually the users are:
 
 </div>
 
-1.  The `sync` user is used for synchronizing the system clock. It's safe to keep it.
+1.  The `sync` user is a standard Linux system account whose shell is `/bin/sync` (for flushing filesystem buffers to disk). It's safe to keep it.
 
 To delete a user, you can run:
 
@@ -299,7 +299,7 @@ sudo apt-get install crowdsec
 
     CrowdSec uses 8080 port by default. Make sure you don't have any service running on 8080 port.
 
-    You can change this port by editing the `/etc/crowdsec/crowdsec.yaml` file.
+    You can change this port by editing `/etc/crowdsec/config.yaml` (and updating `url` in `/etc/crowdsec/local_api_credentials.yaml` to match).
 
 CrowdSec is a scenario-based security tool. You can list all the scenarios by running:
 
@@ -307,7 +307,7 @@ CrowdSec is a scenario-based security tool. You can list all the scenarios by ru
 sudo cscli scenarios list
 ```
 
-CrowdSec leverages Bouncer to block bad IPs. handle malicious behavior once it’s detected. To block TCP/UDP connections with blacklisted IPs, install the CrowdSec firewall Bouncer:
+CrowdSec leverages a Bouncer to block bad IPs and handle malicious behavior once it’s detected. To block TCP/UDP connections with blacklisted IPs, install the CrowdSec firewall Bouncer:
 
 ```bash title="Install CrowdSec Bouncer"
 sudo apt-get install crowdsec-firewall-bouncer-iptables
@@ -358,7 +358,7 @@ enable_bbr_force()
     sudo sysctl -p
     echo "BBR enabled. Reboot to take effect."
 }
-sudo sysctl net.ipv4.tcp_available_congestion_control | grep -q bbr ||  enable_bbr_force
+sudo sysctl net.ipv4.tcp_congestion_control | grep -q bbr || enable_bbr_force
 ```
 
 !!! warning "BBR with fq qdisc"
@@ -371,12 +371,11 @@ sudo sysctl net.ipv4.tcp_available_congestion_control | grep -q bbr ||  enable_b
     enable_fq()
     {
         echo "fq not enabled. Enabling fq..."
-        echo 'net.core.default_qdisc=fq' | sudo tee /etc/sysctl.conf
+        echo 'net.core.default_qdisc=fq' | sudo tee -a /etc/sysctl.conf
         sudo sysctl -p
-        judge "Enable fq"
+        echo "fq enabled."
     }
-    sysctl net.core.default_qdisc | grep -q fq ||  enable_fq
-    print_ok "fq enabled"
+    sudo sysctl net.core.default_qdisc | grep -q fq || enable_fq
     ```
 
 ------
@@ -602,21 +601,21 @@ The following is the benchmark result for different CPUs (AMD64 architecture, un
 
 | CPU                              | Total number of events |
 | -------------------------------- | ---------------------- |
-| Intel Xeon Platinum 8358P x2     | 182,0000                |
-| Intel Core Ultra 9 285           | 150,0000                |
-| Intel Core i9 13900KS            | 100,0000                |
-| AMD Ryzen 9 6900HS               |  45,0000                |
-| Intel Core i9 13900H             |  43,0000                |
-| Intel Core i9 10900H             |  40,0000                |
-| AMD Ryzen 7 6800HS               |  40,0000                |
-| Intel E5 2680 v4                 |  39,8000                |
-| AMD Ryzen 7 5800H                |  37,9000                |
-| Intel Core i9 10900X             |  23,0000                |
-| Intel i7-8700K                   |  13,5000                |
-| Intel N100                       |  11,0000                |
-| Vultr 2 vCPU                     |   7,0000                |
-| Azure B1s                        |   1,8000                |
-| 腾讯云轻量应用                    |   1,6000                |
+| Intel Xeon Platinum 8358P x2     | 1,820,000              |
+| Intel Core Ultra 9 285           | 1,500,000              |
+| Intel Core i9 13900KS            | 1,000,000              |
+| AMD Ryzen 9 6900HS               |   450,000              |
+| Intel Core i9 13900H             |   430,000              |
+| Intel Core i9 10900H             |   400,000              |
+| AMD Ryzen 7 6800HS               |   400,000              |
+| Intel E5 2680 v4                 |   398,000              |
+| AMD Ryzen 7 5800H                |   379,000              |
+| Intel Core i9 10900X             |   230,000              |
+| Intel i7-8700K                   |   135,000              |
+| Intel N100                       |   110,000              |
+| Vultr 2 vCPU                     |    70,000              |
+| Azure B1s                        |    18,000              |
+| Tencent Cloud Lighthouse         |    16,000              |
 
 | Average latency (ms) | Rating     |
 | --------------- | -----------|

@@ -81,7 +81,7 @@ EOF
 sudo mkdir -p /swarm-vol/samba-data
 ```
 
-In the `docker-compose.yml` file, we have set the default username and password to `USER` and `PASSWORD`, while share path is `/mount`. The default workgroup is `WORKGROUP`. Respectively. You can change them to your desired values.
+In the `docker-compose.yml` file, we have set the default username and password to `USER` and `PASSWORD`, the share path to `/mount`, and the default workgroup to `WORKGROUP`. You can change them to your desired values.
 
 Then, deploy the service:
 

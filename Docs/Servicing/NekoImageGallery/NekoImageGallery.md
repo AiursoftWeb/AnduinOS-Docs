@@ -1,6 +1,6 @@
 # Host NekoImageGallery
 
-NekoImageGallery is an image gallery service that provides image search and image similarity search. It is a service that provides image search and image similarity search. It is an alternative to the proprietary image search services, to provide image search and image similarity search from a dedicated server to end-user devices via multiple apps.
+NekoImageGallery is a self-hosted image gallery service that provides image search and image similarity search. It is an alternative to proprietary image search services, serving image search and similarity search from a dedicated server to end-user devices via multiple apps.
 
 To host NekoImageGallery on AnduinOS, run the following commands.
 
@@ -18,7 +18,7 @@ mkdir -p ~/Source/ServiceConfigs/NekoImageGallery
 cd ~/Source/ServiceConfigs/NekoImageGallery
 ```
 
-Make sure no other process is taking 8000, and 5000 ports on your machine.
+Make sure no other process is taking 8000 and 5000 ports on your machine.
 
 ```bash title="Check if the ports are occupied"
 function port_exist_check() {
