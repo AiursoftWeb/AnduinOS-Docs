@@ -87,7 +87,7 @@ nav:
       - Printing and Scanning: Install/Troubleshoot-Printing-and-Scanning.md
       - Updates and Recovery: Install/Troubleshoot-Updates-and-Recovery.md
   - Skills:
-    - Introduction: Skills/Introduction.md
+    - Linux Skills Introduction: Skills/Introduction.md
     - System Management:
       - Swap Control Strategy: Skills/System-Management/Swap-Control-Strategy.md
       - Desktop Resource Protection: Skills/System-Management/Desktop-Resource-Protection.md
@@ -127,7 +127,7 @@ nav:
       - Build your own kernel: Skills/Developing/Build-Your-Own-Kernel.md
 
   - Applications:
-    - Introduction: Applications/Introduction.md
+    - Applications Introduction: Applications/Introduction.md
     - AnduinOS System Tools:
       - Control Panel: Applications/System/Control-Panel/Control-Panel.md
       - Driver Center: Applications/System/Driver-Center/Driver-Center.md
@@ -283,7 +283,7 @@ nav:
 
   - Apkg:
     - Overview:
-      - Introduction: Apkg/Introduction.md
+      - Apkg Introduction: Apkg/Introduction.md
       - Install the CLI: Apkg/Install-the-CLI.md
       - Build Your First Debian Package: Apkg/Build-Your-First-Package.md
       - Develop AnduinOS Packages: Apkg/Develop-AnduinOS-Packages.md
@@ -302,13 +302,13 @@ nav:
       - Documentation Migration: Apkg/Documentation-Migration.md
 
   - Servicing:
-    - Introduction: Servicing/Introduction.md
+    - Servicing Introduction: Servicing/Introduction.md
     - Setting up new Linux Server: Servicing/Linux.md
     - Hosting Services:
       - GitLab: Servicing/GitLab/GitLab.md
       - Gitea: Servicing/Gitea/Gitea.md
       - Jellyfin: Servicing/Jellyfin/Jellyfin.md
-      - Nextcloud: Servicing/Nextcloud/Nextcloud.md
+      - Host Nextcloud: Servicing/Nextcloud/Nextcloud.md
       - Registry: Servicing/Registry/Registry.md
       - MoongladePure: Servicing/MoongladePure/MoongladePure.md
       - OpenGist: Servicing/OpenGist/OpenGist.md
