@@ -15,7 +15,9 @@ To host SQL Server on AnduinOS, run the following commands.
 First, make sure Docker is installed on your machine. If not, you can install Docker by running the following commands:
 
 ```bash title="Install Docker"
+sudo apt update
 sudo apt install -y docker.io
+sudo systemctl enable --now docker
 ```
 
 Create a new folder to save the service configuration files:
@@ -30,15 +32,17 @@ Make sure no other process is taking 1433 port on your machine.
 
 ```bash title="Check if the port is occupied"
 function port_exist_check() {
-  if [[ 0 -eq $(sudo lsof -i:"$1" | grep -i -c "listen") ]]; then
+  local pids
+  pids=$(sudo ss -H -lntup "sport = :$1" | grep -oP 'pid=\K[0-9]+' | sort -u)
+  if [[ -z "$pids" ]]; then
     echo "$1 is not in use"
     sleep 1
   else
     echo "Warning: $1 is occupied"
-    sudo lsof -i:"$1"
+    sudo ss -H -lntup "sport = :$1"
     echo "Will kill the occupied process in 5s"
     sleep 5
-    sudo lsof -i:"$1" | awk '{print $2}' | grep -v "PID" | sudo xargs kill -9
+    echo "$pids" | sudo xargs -r kill -9
     echo "Killed the occupied process"
     sleep 1
   fi
@@ -76,12 +80,13 @@ volumes:
       device: /swarm-vol/sqlserver/data
 EOF
 sudo mkdir -p /swarm-vol/sqlserver/data
+sudo chown -R 10001:0 /swarm-vol/sqlserver/data
 ```
 
 Then, deploy the service:
 
 ```bash title="Deploy the service"
-sudo docker swarm init  --advertise-addr $(hostname -I | awk '{print $1}')
+sudo docker info --format '{{.Swarm.LocalNodeState}}' | grep -q active || sudo docker swarm init --advertise-addr $(hostname -I | awk '{print $1}')
 sudo docker stack deploy -c docker-compose.yml sqlserver --detach
 ```
 
