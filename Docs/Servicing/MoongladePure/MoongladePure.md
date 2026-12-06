@@ -48,7 +48,7 @@ version: '3.3'
 services:
   web:
     depends_on:
-      - moongladepure-db
+      - db
     image: aiursoft/moongladepure
     ports:
       - target: 5000
@@ -60,7 +60,7 @@ services:
       - web-aspnet:/root/.aspnet/
     environment:
         ConnectionStrings__AllowCache: 'False'
-        ConnectionStrings__DefaultConnection: Server=db;Database=moongladepure;Uid=moongladepure;Pwd=<moongaldepure_password>;
+        ConnectionStrings__DefaultConnection: Server=db;Database=moongladepure;Uid=moongladepure;Pwd=<moongladepure_password>;
         ConnectionStrings__DbType: MySql
         Storage__Path: /data/files
     networks:
@@ -74,7 +74,7 @@ services:
       - MYSQL_RANDOM_ROOT_PASSWORD=true
       - MYSQL_DATABASE=moongladepure
       - MYSQL_USER=moongladepure
-      - MYSQL_PASSWORD=<moongaldepure_password>
+      - MYSQL_PASSWORD=<moongladepure_password>
     networks:
       - internal
 

@@ -84,7 +84,7 @@ That's it! You have successfully hosted Vaultwarden on AnduinOS.
 
 You can access Vaultwarden by visiting `http://localhost` in your browser.
 
-The first user to register will become the admin. You can also access the admin panel at `http://localhost/admin`.
+Open the web interface to register your account. The `/admin` panel is disabled by default; to enable it, set an `ADMIN_TOKEN` environment variable (recommended as an Argon2id hash) in `docker-compose.yml` and redeploy.
 
 ## Uninstall
 
