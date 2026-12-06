@@ -310,10 +310,8 @@ nav:
       - Jellyfin: Servicing/Jellyfin/Jellyfin.md
       - Host Nextcloud: Servicing/Nextcloud/Nextcloud.md
       - Registry: Servicing/Registry/Registry.md
-      - MoongladePure: Servicing/MoongladePure/MoongladePure.md
+      - MoongladeV2: Servicing/MoongladeV2/MoongladeV2.md
       - OpenGist: Servicing/OpenGist/OpenGist.md
-      - NekoImageGallery: Servicing/NekoImageGallery/NekoImageGallery.md
-      - Apt Mirror: Servicing/AptMirror/AptMirror.md
       - SqlServer: Servicing/SqlServer/SqlServer.md
       - Samba: Servicing/Samba/Samba.md
       - Memos: Servicing/Memos/Memos.md

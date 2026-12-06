@@ -95,8 +95,8 @@ services:
           memory: 128M
 
   nextclouddb:
-    image: mysql
-    command: --transaction-isolation=READ-COMMITTED --binlog-format=ROW
+    image: mysql:8
+    command: --transaction-isolation=READ-COMMITTED --skip-log-bin
     networks: 
       - internal
     volumes:

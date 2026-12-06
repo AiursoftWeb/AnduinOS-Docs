@@ -68,40 +68,21 @@ services:
         limits:
           memory: 2G
 
-  redis:
-    image: redis:alpine
-    volumes:
-      - authentik-redis:/data
-    networks:
-      - internal
-    healthcheck:
-      test: ["CMD-SHELL", "redis-cli ping | grep PONG"]
-      start_period: 20s
-      interval: 30s
-      retries: 5
-      timeout: 3s
-    command: --save 60 1 --loglevel warning
-    deploy:
-      resources:
-        limits:
-          memory: 1G
-
   server:
     depends_on:
       - postgresql
-      - redis
-    image: ghcr.io/goauthentik/server:2024.12
+    image: ghcr.io/goauthentik/server:2026.8.7
     volumes:
       - authentik-media:/media
       - authentik-certs:/certs
       - authentik-templates:/templates
     environment:
       - AUTHENTIK_SECRET_KEY=changeme_secret_key_here
-      - AUTHENTIK_REDIS__HOST=redis
       - AUTHENTIK_POSTGRESQL__HOST=postgresql
       - AUTHENTIK_POSTGRESQL__USER=authentik
       - AUTHENTIK_POSTGRESQL__NAME=authentik
       - AUTHENTIK_POSTGRESQL__PASSWORD=authentik_pg_password
+      - AUTHENTIK_WEB__BASE_URL=http://localhost:9000
     ports:
       - target: 9000
         published: 9000
@@ -122,16 +103,13 @@ services:
   worker:
     depends_on:
       - postgresql
-      - redis
-    image: ghcr.io/goauthentik/server:2024.12
+    image: ghcr.io/goauthentik/server:2026.8.7
     volumes:
-      - /var/run/docker.sock:/var/run/docker.sock
       - authentik-media:/media
       - authentik-certs:/certs
       - authentik-templates:/templates
     environment:
       - AUTHENTIK_SECRET_KEY=changeme_secret_key_here
-      - AUTHENTIK_REDIS__HOST=redis
       - AUTHENTIK_POSTGRESQL__HOST=postgresql
       - AUTHENTIK_POSTGRESQL__USER=authentik
       - AUTHENTIK_POSTGRESQL__NAME=authentik
@@ -155,12 +133,6 @@ volumes:
       type: none
       o: bind
       device: /swarm-vol/authentik/db
-  authentik-redis:
-    driver: local
-    driver_opts:
-      type: none
-      o: bind
-      device: /swarm-vol/authentik/redis
   authentik-media:
     driver: local
     driver_opts:
@@ -181,7 +153,6 @@ volumes:
       device: /swarm-vol/authentik/templates
 EOF
 sudo mkdir -p /swarm-vol/authentik/db
-sudo mkdir -p /swarm-vol/authentik/redis
 sudo mkdir -p /swarm-vol/authentik/media
 sudo mkdir -p /swarm-vol/authentik/certs
 sudo mkdir -p /swarm-vol/authentik/templates
@@ -190,7 +161,7 @@ sudo mkdir -p /swarm-vol/authentik/templates
 Then, deploy the service:
 
 ```bash title="Deploy the service"
-sudo docker swarm init  --advertise-addr $(hostname -I | awk '{print $1}')
+sudo docker swarm init --advertise-addr $(hostname -I | awk '{print $1}')
 sudo docker stack deploy -c docker-compose.yml authentik --detach
 ```
 

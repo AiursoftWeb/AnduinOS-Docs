@@ -50,7 +50,7 @@ services:
     depends_on:
       - postgres
       - redis
-    image: chocobozzz/peertube:production-bookworm
+    image: chocobozzz/peertube:production
     volumes:
       - peertube-assets:/app/client/dist
       - peertube-data:/data
@@ -83,7 +83,7 @@ services:
           memory: 4G
 
   postgres:
-    image: postgres:13-alpine
+    image: postgres:17-alpine
     environment:
       - POSTGRES_USER=peertube
       - POSTGRES_PASSWORD=peertube_password
@@ -98,7 +98,7 @@ services:
           memory: 2G
 
   redis:
-    image: redis:6-alpine
+    image: redis:8-alpine
     volumes:
       - peertube-redis:/data
     networks:

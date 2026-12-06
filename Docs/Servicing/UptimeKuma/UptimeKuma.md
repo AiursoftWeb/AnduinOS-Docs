@@ -47,7 +47,7 @@ version: '3.9'
 
 services:
   server:
-    image: louislam/uptime-kuma:1
+    image: louislam/uptime-kuma:2
     volumes:
       - uptime-kuma:/app/data
     ports:
