@@ -7,7 +7,9 @@ To host MoongladeV2 on AnduinOS, run the following commands.
 First, make sure Docker is installed on your machine. If not, you can install Docker by running the following commands:
 
 ```bash title="Install Docker"
+sudo apt update
 sudo apt install -y docker.io
+sudo systemctl enable --now docker
 ```
 
 Create a new folder to save the service configuration files:
@@ -22,15 +24,17 @@ Make sure no other process is taking 5000 port on your machine.
 
 ```bash title="Check if the port is occupied"
 function port_exist_check() {
-  if [[ 0 -eq $(sudo lsof -i:"$1" | grep -i -c "listen") ]]; then
+  local pids
+  pids=$(sudo ss -H -lntup "sport = :$1" | grep -oP 'pid=\K[0-9]+' | sort -u)
+  if [[ -z "$pids" ]]; then
     echo "$1 is not in use"
     sleep 1
   else
     echo "Warning: $1 is occupied"
-    sudo lsof -i:"$1"
+    sudo ss -H -lntup "sport = :$1"
     echo "Will kill the occupied process in 5s"
     sleep 5
-    sudo lsof -i:"$1" | awk '{print $2}' | grep -v "PID" | sudo xargs kill -9
+    echo "$pids" | sudo xargs -r kill -9
     echo "Killed the occupied process"
     sleep 1
   fi
@@ -59,7 +63,7 @@ services:
       - moongladev2-files:/data/files
       - moongladev2-aspnet:/data/.aspnet/
     environment:
-      - ConnectionStrings__DefaultConnection=Server=db;Database=moongladev2;Uid=moongladev2;Pwd=<moongladev2_password>;
+      - ConnectionStrings__DefaultConnection=Server=db;Database=moongladev2;Uid=moongladev2;Pwd=changeme_moongladev2_password;
       - ConnectionStrings__DbType=MySql
       - Storage__Path=/data/files
       - AppSettings__AuthProvider=Local
@@ -79,7 +83,7 @@ services:
       - MYSQL_RANDOM_ROOT_PASSWORD=true
       - MYSQL_DATABASE=moongladev2
       - MYSQL_USER=moongladev2
-      - MYSQL_PASSWORD=<moongladev2_password>
+      - MYSQL_PASSWORD=changeme_moongladev2_password
     networks:
       - internal
     deploy:
@@ -116,12 +120,12 @@ sudo mkdir -p /swarm-vol/moongladev2/aspnet
 sudo mkdir -p /swarm-vol/moongladev2/db
 ```
 
-Make sure to replace `<moongladev2_password>` with a strong password before deploying.
+Make sure to replace `changeme_moongladev2_password` with a strong password before deploying.
 
 Then, deploy the service:
 
 ```bash title="Deploy the service"
-sudo docker swarm init --advertise-addr $(hostname -I | awk '{print $1}')
+sudo docker info --format '{{.Swarm.LocalNodeState}}' | grep -q active || sudo docker swarm init --advertise-addr $(hostname -I | awk '{print $1}')
 sudo docker stack deploy -c docker-compose.yml moongladev2 --detach
 ```
 
