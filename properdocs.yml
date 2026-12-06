@@ -322,6 +322,9 @@ nav:
       - PeerTube: Servicing/PeerTube/PeerTube.md
       - Authentik: Servicing/Authentik/Authentik.md
       - Verdaccio: Servicing/Verdaccio/Verdaccio.md
+      - Immich: Servicing/Immich/Immich.md
+      - Open WebUI: Servicing/OpenWebUI/OpenWebUI.md
+      - Zot: Servicing/Zot/Zot.md
 
   - Virtualization:
     - Windows: Virtualization/Windows.md
