@@ -41,6 +41,7 @@ nav:
   - Install:
     - Installing AnduinOS:
       - System Requirements: Install/System-Requirements.md
+      - Switch from Windows: Install/Switch-From-Windows.md
       - Download AnduinOS: Install/Download-AnduinOS.md
       - Burn a USB Stick: Install/Burn-A-USB-Stick.md
       - Burn AnduinOS ToGo: Install/Burn-AnduinOS-ToGo.md
