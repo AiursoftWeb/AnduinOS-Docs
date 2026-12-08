@@ -1,6 +1,6 @@
 # AnduinOS Control Panel
 
-Control Panel brings system settings, AnduinOS tools, and recovery options into one searchable window. Open **Control Panel** from the application menu, then select a category or search for a setting. Some entries open another application; others, including **Software Source**, open a settings window inside Control Panel.
+Control Panel brings system settings, AnduinOS tools, and recovery options into one searchable window. Open **Control Panel** from the application menu, then select a category or search for a setting. Some entries open another application; others, including **Software Source** and **Startup and Boot**, open a settings window inside Control Panel.
 
 ![Control Panel with Software Source under Programs and Factory Reset under Backup and Recovery](images/control-panel.png)
 
@@ -26,6 +26,7 @@ Use these entries to configure the corresponding feature:
 | Setting | Where to find it |
 | --- | --- |
 | APT mirrors, Flathub source, and system package updates | Programs → Software Source |
+| Default operating system, boot menu wait time, and GRUB display mode | System → Startup and Boot |
 | Desktop memory protection and foreground application priority | System → Virtual Memory Settings, then its **Memory Protection** tab |
 | Bash command suggestions | AI Stack → Bash Command Predictions |
 | Offline voice input | AI Stack → Voice Typing |
@@ -34,7 +35,7 @@ Use these entries to configure the corresponding feature:
 | Independent Home backups | Backup and Recovery → Back Up Home Folder |
 | Online accounts | GNOME Settings → Online Accounts |
 
-For boot-menu resolution, open **Startup and Boot** in Control Panel. It offers High resolution, Automatic, and Large text; see [GRUB Display Modes](../../../Skills/System-Management/GRUB-Display-Modes.md) for how these choices interact with the default configuration.
+Open **Startup and Boot** in Control Panel to pick the default operating system, set **Boot menu wait time** (**Automatic**, **0–30 seconds**, or **Wait indefinitely**), check effective timeout and boot-failure detection under **System information**, or adjust menu resolution (**High resolution**, **Automatic**, or **Large text mode**). See [GRUB boot menu settings](../../../Skills/System-Management/GRUB-Boot-Menu.md) and [GRUB Display Modes](../../../Skills/System-Management/GRUB-Display-Modes.md).
 
 ## Voice Typing
 
