@@ -59,7 +59,7 @@ The **Secure Boot** page separates these conditions for the new AMD64 and ARM64 
 
 The screenshot shows an earlier interface. New versions add certificate permissions and bootloader checks. Follow the action next to the condition requiring attention; certificate enrollment still requires confirmation in MOKManager after restarting. Once enrolled, the new identity is used without a separate **Use** step.
 
-Existing installations using Ubuntu's signed bootloader do not need to migrate merely to receive 2.0.5 updates. A module-only certificate or an absent AnduinOS GRUB package does not by itself mean that the existing Ubuntu boot chain is untrusted. See the [boot-stack guide](../../../Install/Secure-Boot-Signing-Architecture.md) before choosing an optional migration, and the [Secure Boot Guide](../../../Install/First-Boot-For-Secure-Boot.md) for enrollment and recovery.
+Ordinary updates do not forcibly replace Ubuntu's signed bootloader in the background, and a module-only certificate or absent AnduinOS GRUB package does not by itself mean that an existing Ubuntu boot chain is immediately broken. However, existing UEFI AMD64 and ARM64 installations are recommended to migrate to the AnduinOS bootloader from this page (or via the Control Panel startup prompt) to avoid upstream Ubuntu GRUB limitations such as future removal of Btrfs `/boot` support. See the [boot-stack guide](../../../Install/Secure-Boot-Signing-Architecture.md) for details, and the [Secure Boot Guide](../../../Install/First-Boot-For-Secure-Boot.md) for enrollment and recovery.
 
 Signing readiness is not a hardware functionality test. A signed module may still need a restart, device pairing, or hardware-specific configuration.
 

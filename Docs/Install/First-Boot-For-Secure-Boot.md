@@ -10,7 +10,7 @@ The installer creates a certificate owned by the newly installed computer. On th
 
 !!! note "Already running an older installation?"
 
-    Ordinary AnduinOS 2.0 updates do not require migrating a working Ubuntu bootloader or enrolling a new certificate. This guide's new-GRUB enrollment requirement applies to fresh installations and deliberate migrations. See [why existing users need no migration](./Secure-Boot-Signing-Architecture.md#existing-installations-and-optional-migration).
+    Ordinary AnduinOS 2.0 `apt` updates will not forcibly replace a working Ubuntu bootloader in the background, but existing UEFI installations are recommended to migrate through **Control Panel** or **Driver Center → Secure Boot** so they stay ready for future releases. This guide's new-GRUB enrollment steps apply to fresh installations and guided migrations. See [migrating existing installations](./Secure-Boot-Signing-Architecture.md#existing-installations-and-recommended-migration).
 
 ## Before installation
 

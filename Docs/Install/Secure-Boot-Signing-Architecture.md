@@ -4,9 +4,13 @@ AnduinOS 2.0.5 introduces an AnduinOS-maintained GRUB and a machine-local signin
 
 This page describes the package design and maintenance contract. For the blue enrollment screen, see the [Secure Boot Guide](./First-Boot-For-Secure-Boot.md); for graphical inspection and repair, use [Driver Center](../Applications/System/Driver-Center/Driver-Center.md).
 
-!!! important "Existing users do not need to migrate"
+!!! important "Upgrade recommended for existing UEFI installations"
 
-    Normal updates within AnduinOS 2.0 do not require replacing Ubuntu's working bootloader or generating and enrolling a new certificate. Keep using the existing boot stack unless you deliberately choose a supported migration. Receiving 2.0.5 application updates is not a request to change firmware trust.
+    Normal `apt` updates within AnduinOS 2.0 remain safe and will not replace Ubuntu's bootloader automatically in the background. However, **existing UEFI AMD64 and ARM64 installations still running the legacy Ubuntu bootloader are now recommended to migrate** to the AnduinOS bootloader.
+
+    Upstream Ubuntu signed GRUB has limitations that conflict with AnduinOS's design — most notably, Ubuntu 26.10's signed GRUB drops support for reading a Btrfs `/boot`, whereas AnduinOS's default layout stores `/boot` inside the Btrfs root filesystem. Switching to the AnduinOS bootloader keeps Btrfs `/boot` working for future upgrades and enables AnduinOS boot features such as the adaptive boot menu policy, Recovery Environment verification, and LUKS2/Argon2 boot support.
+
+    To migrate safely, click **Fix** in the Control Panel startup prompt or open **Driver Center → Secure Boot**. Legacy BIOS installations and the Live USB medium continue to use their existing boot paths.
 
 !!! warning "Do not independently upgrade to Ubuntu 26.10"
 
@@ -100,13 +104,25 @@ On the first restart, confirm **Enroll MOK → Continue → Yes**, enter `123456
 
 When Secure Boot is disabled, the installer still prepares the appropriate identity and locally signed GRUB, but does not automatically queue enrollment. Before enabling Secure Boot later, use Driver Center to complete certificate enrollment and check boot readiness. Turning on firmware enforcement first can lock the installed system out of its boot path.
 
-## Existing installations and optional migration
+<a id="existing-installations-and-optional-migration"></a>
+## Existing installations and recommended migration
 
-An existing system can continue using Ubuntu's signed GRUB and its already-trusted driver certificates. A module-only certificate does not invalidate the official Ubuntu GRUB, which is trusted through Ubuntu's signing chain rather than that local certificate.
+Ordinary package updates do not force an unattended bootloader swap: `anduinos-core-system` intentionally uses `Suggests` rather than `Depends`, so `apt upgrade` stays safe and unblocked on older installations. A module-only certificate or an absent AnduinOS GRUB package does not mean your current Ubuntu boot chain is immediately broken.
 
-Consequently, a Driver Center finding such as **certificate cannot sign GRUB** or **AnduinOS GRUB not installed** is not, by itself, evidence that the old boot chain is broken. Existing users do not need to migrate merely to make the new-stack checks green.
+However, **migrating existing UEFI AMD64 and ARM64 installations to the AnduinOS bootloader is now strongly recommended** so your system stays ready for future releases and avoids upstream Ubuntu GRUB limitations:
 
-For users who deliberately opt in, Driver Center separates certificate preparation/enrollment from bootloader replacement. A suitable certificate must be enrolled before replacing a working Secure Boot chain. Enrollment becomes usable without a separate manual **Use** step. Future signing uses the configured new identity; existing enrolled certificates are not automatically removed, and modules already trusted through them need not suddenly stop working.
+* **Btrfs `/boot` compatibility:** Upstream Ubuntu 26.10's signed GRUB drops Btrfs `/boot` support, which conflicts with AnduinOS's default single-Btrfs root layout. AnduinOS GRUB retains full Btrfs `/boot` support.
+* **AnduinOS boot features:** The AnduinOS boot stack provides the adaptive GRUB menu policy, Recovery Environment verification, LUKS2/Argon2 readers, and unified MOK signing for both GRUB and DKMS kernel modules.
+
+### How to migrate
+
+When an installed UEFI AMD64 or ARM64 system is still using the legacy Ubuntu bootloader, **Control Panel** displays a **Bootloader Upgrade Recommended** prompt on startup:
+
+1. Click **Fix** in the Control Panel prompt (or open **Driver Center → Secure Boot** directly).
+2. **If Secure Boot is enabled:** Driver Center first guides you to create and enroll a unified MOK certificate (requiring one reboot to confirm enrollment in the blue MOKManager screen), and then lets you replace the bootloader once that certificate is trusted.
+3. **If Secure Boot is disabled:** Driver Center prepares the local signing identity and lets you switch to the AnduinOS bootloader directly. Before turning Secure Boot on later, enroll the certificate in Driver Center first.
+
+Enrollment becomes usable without a separate manual **Use** step. Future signing uses the configured new identity; existing enrolled certificates are not automatically removed, and modules already trusted through them need not suddenly stop working.
 
 The replacement workflow checks the APT plan, refuses unrelated removals, and preserves boot-file and firmware-entry recovery information. These safeguards are not a whole-disk backup or a guarantee against every power failure. Do not bypass the workflow with forced package removals or manual EFI overwrites.
 
