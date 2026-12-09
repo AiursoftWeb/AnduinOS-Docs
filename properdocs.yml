@@ -22,6 +22,7 @@ markdown_extensions:
 nav:
   - Home:
     - Documentation: README.md
+    - Differences from Ubuntu: Differences-From-Ubuntu.md
     - Versions table: https://www.anduinos.com/HistoryBuilds.html
     - News & Updates: https://news.aiursoft.com/
     - License: https://github.com/AiursoftWeb/AnduinOS-2/blob/master/LICENSE
