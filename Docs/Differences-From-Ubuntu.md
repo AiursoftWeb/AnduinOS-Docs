@@ -1,6 +1,6 @@
 # Differences from Ubuntu
 
-AnduinOS 2 builds on Ubuntu's APT package archive and release base, but intentionally departs from stock Ubuntu defaults in packaging, storage, boot architecture, memory and resource management, kernel tuning, desktop tools, and telemetry.
+AnduinOS 2 builds on Ubuntu's APT package archive and release base, but intentionally departs from stock Ubuntu defaults in its installer, packaging, storage, boot architecture, memory and resource management, kernel tuning, desktop tools, and telemetry.
 
 This page documents those behavioral differences for users and administrators who are already familiar with Ubuntu.
 
@@ -9,14 +9,15 @@ This page documents those behavioral differences for users and administrators wh
 | Area | Stock Ubuntu desktop default | AnduinOS 2 default | Primary reference |
 | --- | --- | --- | --- |
 | System identity (`/etc/os-release`) | `ID=ubuntu`, `ID_LIKE=debian` | `ID=anduinos`, `ID_LIKE=debian`, `UBUNTU_CODENAME=<suite>` | [System identity](#1-system-identity-and-third-party-scripts) |
+| Installer & partitioning | Flutter/Subiquity installer; guided side-by-side auto-resizes partitions; `ext4` default | Native GTK4 installer (`anduinos-installer-beta`); fixed reviewed installation plan; guided coexistence uses existing unallocated space without auto-shrinking; Btrfs + Zstd presets + `New OS` baselines; explicit opt-in sudo/autologin/SSH switches | [Install AnduinOS from USB](./Install/Install-AnduinOS-From-USB.md) |
 | Snap & App Store | `snapd` preinstalled; Snap-first App Center; Firefox via Snap | `snapd` blocked by default (`anduinos-no-snapd`, opt-out supported); GNOME Software + Flatpak/Flathub; native Mozilla Firefox `.deb` (`firefox-anduinos`) | [Installing Applications](./Install/Installing-Applications.md), [Snap opt-out](./Applications/Store/Snap-Store/Snap-Store.md) |
 | APT & release upgrades | Ubuntu archives; `do-release-upgrade` across Ubuntu releases | Ubuntu archives + signed `packages.anduinos.com` (`APKG`); scoped `unattended-upgrades`; do not run `do-release-upgrade` independently | [Update Your System](./Install/Update-Your-System.md) |
 | Filesystem & recovery | `ext4` root; no built-in snapshot rollback or offline recovery partition | Btrfs (`@root`, separate Home subvolume, `@snapshots`); pre-DPKG snapshots; independent `AOS_RECOVERY` partition on 2.0.6+ fresh installs | [Btrfs Backup and Recovery](./Skills/System-Management/Btrfs-Backup-and-Recovery.md), [Recovery Environment](./Skills/System-Management/Recovery-Environment.md) |
 | Boot stack & Secure Boot | Ubuntu-signed GRUB; `initramfs-tools` (or transitional initrd); separate DKMS key handling | Pure Dracut initramfs; AnduinOS-maintained GRUB (`anduinos-grub`, Btrfs + LUKS2 + Argon2) + Ubuntu-signed shim & kernels; one unified local MOK identity; adaptive GRUB menu policy | [Boot Stack and Signing Architecture](./Install/Secure-Boot-Signing-Architecture.md), [GRUB Boot Menu](./Skills/System-Management/GRUB-Boot-Menu.md) |
 | Swap & memory protection | Disk swapfile/partition (`vm.swappiness=60`); `systemd-oomd` without `uresourced` | Zram-first layered swap (50% RAM, LZ4, priority 100, `vm.swappiness=100`, `vm.page-cluster=0`) + disk swap; `uresourced` + scoped `systemd-oomd` with GUI controls | [Swap Control Strategy](./Skills/System-Management/Swap-Control-Strategy.md), [Desktop Resource Protection](./Skills/System-Management/Desktop-Resource-Protection.md) |
-| Kernel & sysctl defaults | Default Ubuntu preemption & sysctl; `apparmor_restrict_unprivileged_userns=1` | `preempt=full`; `apparmor_restrict_unprivileged_userns=0` (AppImage/Electron compatibility); TCP BBR + `fq` + TFO; lower dirty-writeback ratios; 524,288 inotify limits | [Kernel parameters and sysctl defaults](#7-kernel-parameters-and-sysctl-defaults) |
+| Kernel & sysctl defaults | Default Ubuntu preemption & sysctl; `apparmor_restrict_unprivileged_userns=1` | `preempt=full`; `apparmor_restrict_unprivileged_userns=0` (AppImage/Electron compatibility); TCP BBR + `fq` + TFO; lower dirty-writeback ratios; 524,288 inotify limits | [Kernel parameters and sysctl defaults](#8-kernel-parameters-and-sysctl-defaults) |
 | Desktop & admin tools | GNOME with Yaru theme and Ubuntu Dock | GNOME Wayland session with a clean, efficient layout + first-party Welcome Center, Control Panel, Driver Center, Disk Snapshots Manager, and Virtual Memory Control | [Control Panel](./Applications/System/Control-Panel/Control-Panel.md) |
-| Telemetry & MOTD | `50-motd-news` contacts `motd.ubuntu.com`; Ubuntu Pro notices | `50-motd-news` replaced with a no-op stub; no Canonical telemetry defaults or Ubuntu Pro prompts | [Telemetry, MOTD, and open-source transparency](#9-telemetry-motd-and-open-source-transparency) |
+| Telemetry & MOTD | `50-motd-news` contacts `motd.ubuntu.com`; Ubuntu Pro notices | `50-motd-news` replaced with a no-op stub; no Canonical telemetry defaults or Ubuntu Pro prompts | [Telemetry, MOTD, and open-source transparency](#10-telemetry-motd-and-open-source-transparency) |
 
 ## What stays the same as Ubuntu
 
@@ -44,7 +45,20 @@ The exact `VERSION_CODENAME` and `UBUNTU_CODENAME` values match your installed A
 - Third-party vendor installation scripts (such as Docker, Kubernetes, or language repositories) that check `ID=ubuntu` will see `ID=anduinos` and `ID_LIKE=debian`.
 - When adding an Ubuntu-targeted third-party APT repository manually, use `UBUNTU_CODENAME` (rather than assuming `ID=ubuntu`) and verify the repository supports your architecture and release suite.
 
-## 2. Applications, Snap blocking, Flatpak, and Firefox
+## 2. Installer behavior and partitioning safeguards
+
+Instead of Ubuntu's Flutter/Subiquity desktop installer (or legacy Ubiquity), AnduinOS 2 ships its own native GTK4 installer (`anduinos-installer-beta`) with several deliberate behavioral differences:
+
+- **Fixed, reviewable installation plan**: Before any destructive disk work starts, the installer shows a complete **Review** summary covering target disk, filesystem, Btrfs subvolumes, partition layout, account policy, optional software, Secure Boot state, and bootloader target. Once you confirm, the executor runs that reviewed plan strictly as a fixed specification rather than reinterpreting form state mid-install.
+- **Guided coexistence never auto-shrinks another OS**: Unlike Ubuntu's guided "Install alongside" slider that resizes existing NTFS partitions automatically, AnduinOS's guided coexistence path installs only into **existing unallocated space** (and an existing EFI System Partition on UEFI) and refuses to guess when no safe candidate exists. In the bounded manual GPT editor, explicit shrinking of plain NTFS or offline ext4 partitions runs strict read-only safety checks and fails closed on BitLocker, hibernation/Fast Startup, mounted volumes, or unclean filesystems.
+- **Btrfs-first with compression presets and `New OS` factory baselines**: Automatic and guided modes default to **Btrfs** with selectable compression presets (none, fast `Zstd 1`, balanced `Zstd 3` default, or save space `Zstd 6`), separating system, personal files, logs, snapshots, containers, and virtual-machine images into dedicated subvolumes and creating protected **New OS** System and Home recovery baselines at install completion for [Factory Reset](./Applications/System/Disk-Snapshots-Manager/Disk-Snapshots-Manager.md#factory-reset). Selecting **Ext4 (classic)** automatically removes the Btrfs snapshot manager so no non-functional rollback UI remains installed. The manual editor also offers **XFS** and **F2FS** for single-root layouts.
+- **Proactive UEFI Secure Boot guidance**: On UEFI machines where Secure Boot is currently disabled, the installer presents an upfront recommendation screen with a direct **Restart to UEFI Firmware Settings** button (or **Skip**) before touching disks. When Secure Boot is enabled, it provisions the machine-local MOK identity and queues first-boot enrollment automatically.
+- **Offline-capable, fastest mirror, language IMEs, and Wi-Fi migration**: The base OS installs fully offline. When online, the installer automatically probes for a fast Ubuntu APT mirror, optionally applies updates, detects hardware drivers, installs extended multimedia codecs (`anduinos-multimedia-codecs`), pulls language-specific input methods (such as AnduinOS Rime for Simplified Chinese), and migrates Live-session Wi-Fi profiles to the installed system.
+- **Explicit opt-in advanced access switches**: The installer offers three independent switches (all off by default, while still requiring a non-blank user password): passwordless `sudo`, automatic desktop login, and SSH password login (OpenSSH server is included so GNOME Settings can toggle it later, remains disabled unless switched on, and never enables root password login).
+
+See [Install AnduinOS from USB](./Install/Install-AnduinOS-From-USB.md) and [Dual Boot with Windows](./Install/Dual-Boot-With-Windows.md) for the full installation workflow.
+
+## 3. Applications, Snap blocking, Flatpak, and Firefox
 
 ### Snap is blocked by default (with explicit opt-out)
 
@@ -66,7 +80,7 @@ The built-in **Software** application (`anduinos-appstore`) is upstream GNOME So
 
 See [Install, remove and choose default applications](./Install/Installing-Applications.md) and [Update your system](./Install/Update-Your-System.md) for the full software workflow.
 
-## 3. APT repositories, automatic updates, and release upgrades
+## 4. APT repositories, automatic updates, and release upgrades
 
 ### Signed AnduinOS APT repository
 
@@ -89,7 +103,7 @@ Manual `sudo apt update && sudo apt upgrade` commands and GNOME Software updates
 
     Ubuntu's 26.10 signed GRUB no longer reads Btrfs `/boot`, whereas AnduinOS keeps `/boot` inside the Btrfs root filesystem so kernels stay paired with snapshots. Replacing AnduinOS's boot stack or jumping suites independently can make the system unbootable. See [Boot Stack and Signing Architecture](./Install/Secure-Boot-Signing-Architecture.md) for details.
 
-## 4. Storage, Btrfs snapshots, and Independent Recovery
+## 5. Storage, Btrfs snapshots, and Independent Recovery
 
 Stock Ubuntu desktops default to an `ext4` root filesystem without integrated pre-upgrade snapshots or an independent graphical recovery partition.
 
@@ -114,7 +128,7 @@ If the installed system cannot boot—even when the installed kernel, initramfs,
 
 See [Recovery Environment: Design and Maintenance](./Skills/System-Management/Recovery-Environment.md).
 
-## 5. Boot stack, Dracut, GRUB policy, and Secure Boot
+## 6. Boot stack, Dracut, GRUB policy, and Secure Boot
 
 ### Pure Dracut initramfs
 
@@ -139,7 +153,7 @@ GRUB boot selection and wait timing are managed through **Control Panel → Star
 
 See [GRUB boot menu: default operating system and display](./Skills/System-Management/GRUB-Boot-Menu.md).
 
-## 6. Memory, Swap, and Desktop Resource Protection
+## 7. Memory, Swap, and Desktop Resource Protection
 
 ### Zram-first layered Swap
 
@@ -161,7 +175,7 @@ AnduinOS enables **`anduinos-uresourced`** by default (`/etc/uresourced.conf`), 
 
 See [Desktop Resource Protection](./Skills/System-Management/Desktop-Resource-Protection.md).
 
-## 7. Kernel parameters and sysctl defaults
+## 8. Kernel parameters and sysctl defaults
 
 ### Interactive kernel parameters (`anduinos-kernel-parameters`)
 
@@ -183,7 +197,7 @@ See [Desktop Resource Protection](./Skills/System-Management/Desktop-Resource-Pr
 
 *(Note: `vm.swappiness` in `20-anduinos-tweaks.conf` is superseded by higher-numbered Swap Control `sysctl.d` files when Zram is active. Use `grep -r 'swappiness' /etc/sysctl.d/ /usr/lib/sysctl.d/` to inspect the effective override.)*
 
-## 8. Desktop session, layout, and first-party tools
+## 9. Desktop session, layout, and first-party tools
 
 - **Wayland-only GNOME session**: AnduinOS runs a GNOME Wayland session (with XWayland for legacy X11 applications) and does not ship an Xorg desktop session.
 - **Clean, efficient layout**: Instead of Ubuntu's Yaru + side-dock layout, AnduinOS configures GNOME with a clean single-panel layout and curated GNOME extensions. Installing another desktop environment is not officially supported as an integrated replacement; see the [compatibility FAQ](./Install/Compatibility-FAQ.md).
@@ -194,7 +208,7 @@ See [Desktop Resource Protection](./Skills/System-Management/Desktop-Resource-Pr
   - [Disk Snapshots Manager](./Applications/System/Disk-Snapshots-Manager/Disk-Snapshots-Manager.md) and [Virtual Memory Control](./Applications/System/Virtual-Memory-Control/Virtual-Memory-Control.md) — graphical Btrfs snapshot, Zram/Swap, and `uresourced` controls.
   - [AnduinOS Appearance](./Applications/System/AnduinOS-Appearance/AnduinOS-Appearance.md), [YubiKey Security Center](./Applications/System/YubiKey-Security-Center/YubiKey-Security-Center.md), and terminal [Bash Command Suggestions](./Applications/System/Bash-Command-Suggestions/Bash-Command-Suggestions.md).
 
-## 9. Telemetry, MOTD, and open-source transparency
+## 10. Telemetry, MOTD, and open-source transparency
 
 - **No MOTD phone-home or Ubuntu Pro ads**: AnduinOS's `base-files` replaces `/etc/update-motd.d/50-motd-news` with an `exit 0` no-op stub so terminal and SSH logins never contact `motd.ubuntu.com` or fetch remote promotional text. Canonical telemetry defaults and Ubuntu Pro promotional notices are not shipped.
 - **End-to-end open-source build chain**: All modular OS packages ([AnduinOS-Packages](https://github.com/AiursoftWeb/AnduinOS-Packages)), the declarative ISO builder ([AnduinOS-2](https://github.com/AiursoftWeb/AnduinOS-2)), and the [APKG](https://github.com/AiursoftWeb/Apkg) packaging toolchain ([APKG guide](./Apkg/Introduction.md)) are publicly open-source.

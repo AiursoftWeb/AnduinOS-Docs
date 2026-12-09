@@ -16,7 +16,7 @@ To view current version release schedules, see the [AnduinOS Version Release Sch
 
 AnduinOS is a modern Linux distribution built and maintained by **[AIURSOFT LIMITED](https://github.com/AiursoftWeb)**. AnduinOS is a custom Ubuntu-based Linux distribution that offers a familiar and easy-to-use experience for anyone moving to Linux.
 
-If you are already familiar with Ubuntu and want a technical breakdown of where AnduinOS behaves differently—covering Snap blocking, Flatpak, Btrfs snapshots, Dracut, GRUB/Secure Boot, Zram, `uresourced`, and sysctl defaults—see [Differences from Ubuntu](./Differences-From-Ubuntu.md).
+If you are already familiar with Ubuntu and want a technical breakdown of where AnduinOS behaves differently—covering the installer, Snap blocking, Flatpak, Btrfs snapshots, Dracut, GRUB/Secure Boot, Zram, `uresourced`, and sysctl defaults—see [Differences from Ubuntu](./Differences-From-Ubuntu.md).
 
 ## How to install AnduinOS?
 
