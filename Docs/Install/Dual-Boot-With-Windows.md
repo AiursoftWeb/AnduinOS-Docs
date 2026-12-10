@@ -109,3 +109,13 @@ checks.
 If the lists remain unavailable, save the installer log and include it with a
 screenshot of the complete Windows Disk Management layout when requesting
 support.
+
+## Hardware Clock (RTC)
+
+Windows stores local time in the motherboard hardware clock (RTC) by default, whereas Linux normally uses UTC. When a fresh UEFI installation detects a Windows Boot Manager on the same disk or a separate disk, the AnduinOS installer automatically configures `/etc/adjtime` to `LOCAL` so the clock stays accurate when switching between Windows and AnduinOS.
+
+Single-OS installations without Windows keep the standard UTC hardware clock. If you have configured Windows to use UTC via the `RealTimeIsUniversal` registry setting, switch AnduinOS back to UTC after installation with:
+
+```bash
+sudo timedatectl set-local-rtc 0
+```
