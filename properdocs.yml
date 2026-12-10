@@ -23,6 +23,9 @@ nav:
   - Home:
     - Documentation: README.md
     - Differences from Ubuntu: Differences-From-Ubuntu.md
+    - Official Website: https://www.anduinos.com/
+    - AnduinOS Pro: https://www.anduinos.com/pro
+    - License Center: https://licenses.anduinos.com/
     - Versions table: https://www.anduinos.com/HistoryBuilds.html
     - News & Updates: https://news.aiursoft.com/
     - License: https://github.com/AiursoftWeb/AnduinOS-2/blob/master/LICENSE

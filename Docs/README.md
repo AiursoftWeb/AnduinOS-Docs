@@ -6,6 +6,9 @@ This is the official repository for AnduinOS documentation.
 
 [Download AnduinOS (ISO)](https://www.anduinos.com/){ .md-button .md-button--primary }
 
+!!! tip "Need a quick answer while reading?"
+    Click **Docs Assistant** in the bottom-right corner on any page to ask questions in plain language—no sign-in required. Every answer is grounded in official documentation with clickable source citations.
+
 ## Choose your AnduinOS version
 
 AnduinOS is available in two version branches: LTS and Standard. The LTS version is recommended for most users, while the Standard version is recommended for developers and tech enthusiasts.
@@ -16,11 +19,11 @@ To view current version release schedules, see the [AnduinOS Version Release Sch
 
 AnduinOS is a modern Linux distribution built and maintained by **[AIURSOFT LIMITED](https://github.com/AiursoftWeb)**. AnduinOS is a custom Ubuntu-based Linux distribution that offers a familiar and easy-to-use experience for anyone moving to Linux.
 
-If you are already familiar with Ubuntu and want a technical breakdown of where AnduinOS behaves differently—covering the installer, Snap blocking, Flatpak, Btrfs snapshots, Dracut, GRUB/Secure Boot, Zram, `uresourced`, and sysctl defaults—see [Differences from Ubuntu](./Differences-From-Ubuntu.md).
+If you are already familiar with Ubuntu and want a technical breakdown of where AnduinOS behaves differently—covering the installer, Snap blocking, Flatpak, Btrfs snapshots, Dracut, GRUB/Secure Boot, Zram, `uresourced`, and sysctl defaults—see [Differences from Ubuntu](./Differences-From-Ubuntu.md) or explore [Under the Hood](https://www.anduinos.com/under-the-hood).
 
 ## How to install AnduinOS?
 
-To install AnduinOS, follow the instructions in the [Installation Guide](https://www.anduinos.com/).
+To install AnduinOS, start with the [Download AnduinOS](./Install/Download-AnduinOS.md) and [Install AnduinOS from USB](./Install/Install-AnduinOS-From-USB.md) guides (or read [Switch from Windows](./Install/Switch-From-Windows.md) if you are migrating from Windows).
 
 ## What needs to be done after installing AnduinOS?
 
@@ -57,10 +60,17 @@ AnduinOS 2 is developed across a layered architecture. Pick the repository that 
 
 ## Discuss with other AnduinOS users
 
-To discuss with other AnduinOS users, join our community on:
+To discuss with other AnduinOS users or follow project updates, join our community and official channels:
 
-* [AnduinOS Discord](https://discord.gg/YGBzvmyBrR)
-* [AnduinOS Revolt](https://rvlt.gg/AE7Kx4qD)
+* [AnduinOS Official Website](https://www.anduinos.com/) · [Under the Hood](https://www.anduinos.com/under-the-hood) · [AnduinOS Pro](https://www.anduinos.com/pro) · [License Center](https://licenses.anduinos.com/)
+* [Official News & Updates](https://news.aiursoft.com/)
+* [Discord](https://discord.gg/YGBzvmyBrR)
+* [GitHub Discussions](https://github.com/Anduin2017/AnduinOS/discussions)
+* [Reddit (Community-run)](https://reddit.com/r/AnduinOS/)
+* [X (Twitter)](https://x.com/anduin17)
+* [LinkedIn (AIURSOFT LIMITED)](https://www.linkedin.com/company/aiursoft-limited/)
+* [Stoat](https://stt.gg/dPwPs8e6)
+* [Mastodon (Community-run)](https://mastodon.social/@AnduinOS)
 
 ## Copyright
 
