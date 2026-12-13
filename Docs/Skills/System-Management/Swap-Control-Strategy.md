@@ -129,8 +129,8 @@ There are **five layers** that can set `vm.swappiness`. Each layer ships or writ
 |-------|------|-------|--------------|
 | ⑤ Live | *(none — `/proc/sys`)* | `sysctl -w` | *immediate, lost at reboot* |
 | ④ Highest priority file | `90-anduinos-swapcontrol.conf` | `anduinos-swapcontrol-gtk` (GUI) | *user's choice* |
-| ③ Zram-optimized | `30-anduinos-swap.conf` | `anduinos-swap-config` | `100` + `page-cluster=0` |
-| ② Last-resort fallback | `20-anduinos-tweaks.conf` | `anduinos-system-tweaks` | `10` *(only if ③ and ④ are both removed)* |
+| ③ Zram-optimized | `70-anduinos-swap.conf` | `anduinos-swap-config` | `100` + `page-cluster=0` |
+| ② Last-resort fallback | `60-anduinos-tweaks.conf` | `anduinos-system-tweaks` | `10` *(only if ③ and ④ are both removed)* |
 | ① Kernel default | *(built-in)* | — | `60` |
 
 ```
@@ -138,9 +138,9 @@ There are **five layers** that can set `vm.swappiness`. Each layer ships or writ
     ↑
 ④  90-anduinos-swapcontrol.conf  ← user's GUI choice
     ↑
-③  30-anduinos-swap.conf         ← Zram-optimized: swappiness=100, page-cluster=0
+③  70-anduinos-swap.conf         ← Zram-optimized: swappiness=100, page-cluster=0
     ↑  (on a normal system, this is the effective layer)
-②  20-anduinos-tweaks.conf       ← last resort: swappiness=10 (only active when ③④ are both gone)
+②  60-anduinos-tweaks.conf       ← last resort: swappiness=10 (only active when ③④ are both gone)
     ↑
 ①  kernel default                ← built-in: swappiness=60
 ```
@@ -188,11 +188,11 @@ sudo rm /etc/sysctl.d/90-anduinos-swapcontrol.conf
 sudo sysctl --system
 ```
 
-The system falls back to `30-anduinos-swap.conf` (swappiness=100).
+The system falls back to `70-anduinos-swap.conf` (swappiness=100).
 
 ### Uninstalling `anduinos-swap-config`
 
-The post-removal script runs `sysctl --system`. With `30-anduinos-swap.conf` gone, the next file wins — `20-anduinos-tweaks.conf` with swappiness=10. The Zram service is also removed, so your Zram devices disappear.
+The post-removal script runs `sysctl --system`. With `70-anduinos-swap.conf` gone, the next file wins — `60-anduinos-tweaks.conf` with swappiness=10. The Zram service is also removed, so your Zram devices disappear.
 
 !!! note "Swappiness=10 is the correct fallback when Zram is gone"
 
