@@ -123,7 +123,7 @@ sudo systemctl enable --now anduinos-zswap.service
 
 ## How the layers work
 
-There are **five layers** that can set `vm.swappiness`. Each layer ships or writes a file under `/etc/sysctl.d/`, and `systemd-sysctl.service` processes them in lexicographic order at boot — later files override earlier ones.
+There are **five layers** that can set `vm.swappiness`. Each layer ships or writes a file under `/etc/sysctl.d/`, and `systemd-sysctl.service` processes them in lexicographic order at boot — later files override earlier ones (for all other `60-anduinos-tweaks.conf` settings such as `inotify` and BBR, see [System Tweaks and Sysctl](System-Tweaks-and-Sysctl.md)).
 
 | Layer | File | Set by | Default value |
 |-------|------|-------|--------------|

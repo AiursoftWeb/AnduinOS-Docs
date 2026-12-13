@@ -184,6 +184,8 @@ See [Desktop Resource Protection](./Skills/System-Management/Desktop-Resource-Pr
 - `preempt=full` — enables full dynamic preemption on the Ubuntu generic/HWE kernel for lower interactive desktop latency without requiring a separate `lowlatency-kernel` package.
 - `plymouth.ignore-serial-consoles` — preserves the graphical boot splash when firmware also exposes a serial console (kernel consoles and serial gettys remain unaffected).
 
+For inspecting or customizing boot-time GRUB parameters, see [Update Kernel Parameters](./Skills/System-Management/Update-Kernel-Parameters.md).
+
 ### Desktop sysctl defaults (`anduinos-system-tweaks`)
 
 `/etc/sysctl.d/60-anduinos-tweaks.conf` applies several notable departures from stock Ubuntu defaults:
@@ -195,7 +197,7 @@ See [Desktop Resource Protection](./Skills/System-Management/Desktop-Resource-Pr
 | `vm.dirty_background_ratio` / `vm.dirty_ratio` / `vm.vfs_cache_pressure` | `5` / `10` / `50` | Flushes dirty pages earlier to prevent UI freezes during heavy background disk writes and retains directory/inode caches longer. |
 | `fs.inotify.max_user_instances` / `max_user_watches` / `max_queued_events` | `524288` | Prevents file-watcher exhaustion in IDEs, build watchers, and file-sync clients. |
 
-*(Note: `vm.swappiness` in `60-anduinos-tweaks.conf` is superseded by higher-numbered Swap Control `sysctl.d` files when Zram is active. Use `grep -r 'swappiness' /etc/sysctl.d/ /usr/lib/sysctl.d/` to inspect the effective override.)*
+*(Note: `vm.swappiness` in `60-anduinos-tweaks.conf` is superseded by higher-numbered Swap Control `sysctl.d` files when Zram is active. See [System Tweaks and Sysctl](./Skills/System-Management/System-Tweaks-and-Sysctl.md) for the full `sysctl.d` priority hierarchy, server profile comparison, and safe `95-` override instructions.)*
 
 ## 9. Desktop session, layout, and first-party tools
 
