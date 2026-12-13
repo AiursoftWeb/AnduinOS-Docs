@@ -186,7 +186,7 @@ See [Desktop Resource Protection](./Skills/System-Management/Desktop-Resource-Pr
 
 ### Desktop sysctl defaults (`anduinos-system-tweaks`)
 
-`/etc/sysctl.d/20-anduinos-tweaks.conf` applies several notable departures from stock Ubuntu defaults:
+`/etc/sysctl.d/60-anduinos-tweaks.conf` applies several notable departures from stock Ubuntu defaults:
 
 | Setting | AnduinOS value | Practical effect compared to Ubuntu |
 | --- | --- | --- |
@@ -195,7 +195,7 @@ See [Desktop Resource Protection](./Skills/System-Management/Desktop-Resource-Pr
 | `vm.dirty_background_ratio` / `vm.dirty_ratio` / `vm.vfs_cache_pressure` | `5` / `10` / `50` | Flushes dirty pages earlier to prevent UI freezes during heavy background disk writes and retains directory/inode caches longer. |
 | `fs.inotify.max_user_instances` / `max_user_watches` / `max_queued_events` | `524288` | Prevents file-watcher exhaustion in IDEs, build watchers, and file-sync clients. |
 
-*(Note: `vm.swappiness` in `20-anduinos-tweaks.conf` is superseded by higher-numbered Swap Control `sysctl.d` files when Zram is active. Use `grep -r 'swappiness' /etc/sysctl.d/ /usr/lib/sysctl.d/` to inspect the effective override.)*
+*(Note: `vm.swappiness` in `60-anduinos-tweaks.conf` is superseded by higher-numbered Swap Control `sysctl.d` files when Zram is active. Use `grep -r 'swappiness' /etc/sysctl.d/ /usr/lib/sysctl.d/` to inspect the effective override.)*
 
 ## 9. Desktop session, layout, and first-party tools
 
