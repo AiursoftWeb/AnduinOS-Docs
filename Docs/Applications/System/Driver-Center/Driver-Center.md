@@ -14,9 +14,11 @@ Open **Graphics** to see the detected GPU, the active driver, the recommended dr
 
 ![Graphics driver selection](images/driver-center-graphics.png)
 
-For NVIDIA hardware, use the entry marked **Recommended for this device** unless you have a specific compatibility requirement. Select the driver, apply the change, and restart the computer when prompted.
+For NVIDIA hardware, use the entry marked **Recommended for this device** unless you have a specific compatibility requirement. Select the driver, apply the change, and restart the computer when prompted. If a kernel update leaves an installed NVIDIA driver without a kernel module for the running kernel, Driver Center flags the device for repair on the home page and **Graphics** page so you can rebuild or reinstall the driver in one click.
 
-Driver Center only offers drivers reported as suitable by Ubuntu's hardware-driver system. It does not download arbitrary installer files from a vendor website.
+On `amd64` computers with Intel integrated graphics or Intel Arc discrete GPUs, the **Intel Graphics** page includes an **Intel acceleration packages** section showing the installation status of optional video and compute acceleration packages (`intel-media-va-driver-non-free`, `libmfx-gen1.2`, and `intel-opencl-icd`) with individual one-click installation and explicit confirmation before replacing or removing any conflicting package.
+
+For hardware-driver selection, Driver Center only offers drivers reported as suitable by Ubuntu's hardware-driver system (alongside the curated Intel acceleration packages above). It does not download arbitrary installer files from a vendor website.
 
 ## Audio support
 
