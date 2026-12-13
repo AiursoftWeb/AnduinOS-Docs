@@ -58,7 +58,7 @@ When online, first make sure the package source is actually reachable, then choo
 ![Optional updates, drivers, and multimedia selections](images/installer/updates-and-drivers.png)
 
 - **Download and install system updates during installation** brings the installed system up to date before its first boot.
-- **Install third-party drivers for this device** runs hardware detection and installs a recommended driver when one is available.
+- **Install third-party drivers for this device** runs hardware detection and installs a recommended driver when one is available. On `amd64` computers with Intel integrated graphics or Intel Arc discrete GPUs, it also installs Intel hardware video acceleration packages (`intel-media-va-driver-non-free` and `libmfx-gen1.2`) without removing existing packages.
 - **Install extended multimedia format support** adds support for additional legacy and specialist media formats.
 - For languages that require an input method, the installer can download the matching input package. For Simplified Chinese, this is AnduinOS Rime.
 

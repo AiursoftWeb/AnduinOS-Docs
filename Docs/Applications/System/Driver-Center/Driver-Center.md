@@ -18,6 +18,8 @@ For NVIDIA hardware, use the entry marked **Recommended for this device** unless
 
 On `amd64` computers with Intel integrated graphics or Intel Arc discrete GPUs, the **Intel Graphics** page includes an **Intel acceleration packages** section showing the installation status of optional video and compute acceleration packages (`intel-media-va-driver-non-free`, `libmfx-gen1.2`, and `intel-opencl-icd`) with individual one-click installation and explicit confirmation before replacing or removing any conflicting package.
 
+![Intel Graphics acceleration packages in Driver Center](images/driver-center-intel-graphics.png)
+
 For hardware-driver selection, Driver Center only offers drivers reported as suitable by Ubuntu's hardware-driver system (alongside the curated Intel acceleration packages above). It does not download arbitrary installer files from a vendor website.
 
 ## Audio support

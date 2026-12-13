@@ -27,25 +27,41 @@ To install the Nvidia graphics driver, please follow the detailed [NVIDIA Driver
 
 ## Intel Graphics Driver
 
-Intel usually will merge latest drivers and packages to the Linux kernel. However, some modules, like `libva`, `vaapi`, `vulkan`, and `intel-media-driver`, may need to be installed separately.
+Intel's display kernel drivers (`i915` and `xe`) are built into the Linux kernel, so basic display output works out of the box. On `amd64` computers with Intel integrated graphics or Intel Arc discrete GPUs, optional packages provide hardware video acceleration and OpenCL compute support:
 
-To install the Intel graphics driver, you need to follow the [Intel Graphics Installer for Linux](https://dgpu-docs.intel.com/driver/client/overview.html) guide.
+- `intel-media-va-driver-non-free` — VA-API hardware video decoding and encoding (non-free)
+- `libmfx-gen1.2` — Intel Quick Sync Video / oneVPL media runtime
+- `intel-opencl-icd` — OpenCL GPU compute runtime
 
-For example:
+If you selected **Install third-party drivers for this device** during an online AnduinOS installation (2.0.7 / 2.1.1 or newer), the installer already installs `intel-media-va-driver-non-free` and `libmfx-gen1.2` automatically without removing existing packages.
 
-```bash title="install the intel-graphics PPA and the necessary compute and media packages"
-# Please refer to the official Intel Graphics Installer for Linux guide for the latest instructions
-sudo apt-get update
+### (Recommended) Using Driver Center
 
-# Add the intel-graphics PPA
-sudo add-apt-repository -y ppa:kobuk-team/intel-graphics
+You can check package status and install any missing Intel acceleration package directly in **Driver Center**:
 
-# Install the compute-related packages
-sudo apt-get install -y libze-intel-gpu1 libze1 intel-ocloc intel-opencl-icd clinfo intel-gsc
+1. Open **Driver Center** from the application menu.
+2. Select **Intel Graphics** in the sidebar.
+3. Review the **Intel acceleration packages** list—installed packages show a green check mark, while missing packages show a yellow warning icon and an **Install** button.
+4. Click **Install** next to any package you want to add. If installing a package requires replacing or removing a conflicting package (such as replacing the free `intel-media-va-driver` package), Driver Center asks for confirmation first.
 
-# Install the media-related packages
-sudo apt-get install -y intel-media-va-driver-non-free libmfx-gen1 libvpl2 libvpl-tools libva-glx2 va-driver-all vainfo
+![Intel Graphics acceleration packages in Driver Center](../Applications/System/Driver-Center/images/driver-center-intel-graphics.png)
+
+### (Alternative) Command Line Installation
+
+If you prefer the command line, you can install the standard Ubuntu/AnduinOS repository packages directly via APT:
+
+```bash title="Install Intel media and OpenCL acceleration packages via APT"
+sudo apt update
+sudo apt install -y intel-media-va-driver-non-free libmfx-gen1.2 intel-opencl-icd
 ```
+
+!!! note "Package replacement"
+
+    Installing `intel-media-va-driver-non-free` replaces the free `intel-media-va-driver` package if it is already installed.
+
+### (Optional) Newer Upstream Intel Compute Stack
+
+Most users do not need a third-party PPA. If you specifically require newer upstream Intel Level Zero or compute tooling beyond the default Ubuntu repositories, follow the official [Intel Graphics Installer for Linux](https://dgpu-docs.intel.com/driver/client/overview.html) guide (`ppa:kobuk-team/intel-graphics`).
 
 ## Intel NPU Driver
 
