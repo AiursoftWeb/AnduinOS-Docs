@@ -1,7 +1,11 @@
 # Update Kernel Parameters
 
-Change kernel parameters only for a specific, diagnosed need. A parameter
+Change boot-time kernel command-line parameters only for a specific, diagnosed need. A parameter
 useful on one machine is not a general performance improvement.
+
+!!! info "Looking for runtime `sysctl` settings (`inotify`, BBR, `vm.swappiness`)?"
+
+    This page covers **GRUB boot-time kernel parameters** (`/proc/cmdline`). For runtime kernel variables configured under `/etc/sysctl.d/`, see [System Tweaks and Sysctl](System-Tweaks-and-Sysctl.md).
 
 !!! warning "Keep a recovery path"
 
@@ -48,8 +52,10 @@ sudo update-grub
 
 If this reports an error, resolve it before rebooting. When ready, reboot and
 check `cat /proc/cmdline` again. Configuration snippets in
-`/etc/default/grub.d/` can also affect generated entries; inspect them if the
-result differs from your edit. Do not edit generated `/boot/grub/grub.cfg`.
+`/etc/default/grub.d/` can also affect generated entries—on AnduinOS desktop installations,
+`anduinos-kernel-parameters` ships `/etc/default/grub.d/99-anduinos-desktop.cfg` to append
+`preempt=full` and `plymouth.ignore-serial-consoles`. Inspect `/etc/default/grub.d/` if the
+result differs from your edit, and do not edit generated `/boot/grub/grub.cfg`.
 
 ## Undo a change
 

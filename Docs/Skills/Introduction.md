@@ -81,6 +81,7 @@ To maintain and optimize your AnduinOS system, it's crucial to understand variou
 - [**Make a RAM Disk**](./File-System-Management/Make-A-RAM-Disk.md): Create temporary storage in RAM for faster data access and improved performance.
 - [**Mounting Remote Folders**](./File-System-Management/Mounting-Remote-Folder.md): Access and integrate remote directories seamlessly into your local filesystem.
 - [**Remove Duplicate APT Sources**](./System-Management/Use-APT-to-manage-packages.md#clean-duplicate-sources): Identify and resolve specific duplicate repository entries.
+- [**System Tweaks and Sysctl**](./System-Management/System-Tweaks-and-Sysctl.md): Inspect and safely override AnduinOS's runtime `sysctl.d` defaults (`inotify`, TCP BBR, writeback ratios, and desktop/server profiles).
 - [**Update Kernel Parameters**](./System-Management/Update-Kernel-Parameters.md): Modify kernel settings to fine-tune system behavior and performance.
 
 ## Building Your Own Kernel
