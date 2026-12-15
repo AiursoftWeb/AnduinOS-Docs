@@ -32,7 +32,7 @@ services:
       - "127.0.0.1:5000:5000"
     environment:
       ConnectionStrings__DbType: Sqlite
-      ConnectionStrings__DefaultConnection: "DataSource=/data/app.db;Cache=Shared"
+      ConnectionStrings__DefaultConnection: "DataSource=/data/app.db"
       Storage__Path: /data
       Storage__ExportPath: /data/export
       AppSettings__Local__AllowRegister: "false"
