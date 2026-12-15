@@ -26,7 +26,7 @@ Example connection values:
 {
   "ConnectionStrings": {
     "DbType": "Sqlite",
-    "DefaultConnection": "DataSource=/data/app.db;Cache=Shared"
+    "DefaultConnection": "DataSource=/data/app.db"
   },
   "Storage": {
     "Path": "/data",
