@@ -23,12 +23,6 @@ nav:
   - Home:
     - Documentation: README.md
     - Differences from Ubuntu: Differences-From-Ubuntu.md
-    - Official Website: https://www.anduinos.com/
-    - AnduinOS Pro: https://www.anduinos.com/pro
-    - License Center: https://licenses.anduinos.com/
-    - Versions table: https://www.anduinos.com/HistoryBuilds.html
-    - News & Updates: https://news.aiursoft.com/
-    - License: https://github.com/AiursoftWeb/AnduinOS-2/blob/master/LICENSE
     - Release Notes:
       - Overview: CHANGELOG.md
       - AnduinOS 2.1.1 (draft): Release-Notes/2.1.1.md
@@ -342,3 +336,11 @@ nav:
     - VMware: Virtualization/VMware.md
     - Boot Physical Disk: Virtualization/Boot-Physical-Disk.md
     - ARM64 in QEMU: Virtualization/ARM64-In-QEMU.md
+
+  - Links:
+    - Official Website: https://www.anduinos.com/
+    - AnduinOS Pro: https://www.anduinos.com/pro
+    - License Center: https://licenses.anduinos.com/
+    - Versions table: https://www.anduinos.com/HistoryBuilds.html
+    - News & Updates: https://news.aiursoft.com/
+    - License: https://github.com/AiursoftWeb/AnduinOS-2/blob/master/LICENSE
