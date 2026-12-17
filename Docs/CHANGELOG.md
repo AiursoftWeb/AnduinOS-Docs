@@ -4,17 +4,21 @@ Release notes are organized by major release line so that each page stays focuse
 
 ## Upcoming releases
 
-* [AnduinOS 2.1.1 Release Notes (draft)](./Release-Notes/2.1.1.md)
+* [AnduinOS 2.1.2 Release Notes (draft)](./Release-Notes/2.1.2.md)
 
-* [AnduinOS 2.0.7 Release Notes (draft)](./Release-Notes/2.0.7.md)
+* [AnduinOS 2.0.8 Release Notes (draft)](./Release-Notes/2.0.8.md)
 
 ## Current releases
+
+* [AnduinOS 2.1.1 Release Notes](./Release-Notes/2.1.1.md)
+
+* [AnduinOS 2.0.7 Release Notes](./Release-Notes/2.0.7.md)
+
+## Previous releases
 
 * [AnduinOS 2.1.0 Release Notes](./Release-Notes/2.1.0.md)
 
 * [AnduinOS 2.0.6 Release Notes](./Release-Notes/2.0.6.md)
-
-## Previous releases
 
 * [AnduinOS 2.0.5 Release Notes](./Release-Notes/2.0.5.md)
 
