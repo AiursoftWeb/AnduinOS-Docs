@@ -25,6 +25,8 @@ nav:
     - Differences from Ubuntu: Differences-From-Ubuntu.md
     - Release Notes:
       - Overview: CHANGELOG.md
+      - AnduinOS 2.1.2 (draft): Release-Notes/2.1.2.md
+      - AnduinOS 2.0.8 (draft): Release-Notes/2.0.8.md
       - AnduinOS 2.1.1: Release-Notes/2.1.1.md
       - AnduinOS 2.0.7: Release-Notes/2.0.7.md
       - AnduinOS 2.1.0: Release-Notes/2.1.0.md
