@@ -79,6 +79,9 @@ sudo nvme format /dev/nvme0n1 --lbaf=1 --ses=0
 
 1. Wait for the format to complete. The device should now be in 4K mode internally.
 
+!!! tip "Troubleshooting: `NVME status: Invalid Format: The LBA Format specified is not supported (0x10a)`"
+    This error means the `--lbaf` index you passed is not supported by your NVMe drive. Run `nvme id-ns /dev/nvme0n1 --human-readable` again and verify the exact `LBA Format` index that lists `Data Size: 4096 bytes`. If your drive only lists `LBA Format 0` (`512 bytes`) and has no `4096 bytes` entry, the drive firmware does not support 4K LBA—this step is completely optional, so you can safely skip formatting and proceed directly to installing AnduinOS.
+
 ---
 
 ## 4. Verify the Result
