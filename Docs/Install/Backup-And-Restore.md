@@ -45,6 +45,15 @@ For comprehensive backups (including automatic scheduling and encryption), we re
    - Choose a destination (an external USB drive, Google Drive, or a network location).
    - Enable automatic scheduling so backups happen silently in the background.
 
+### 3. Export and Import Desktop Settings (AnduinOS Appearance)
+
+If you want to back up or migrate your GNOME desktop settings (wallpapers, themes, taskbar layout, extensions, and app preferences) without using the terminal:
+
+1. Open **AnduinOS Appearance** from the application menu.
+2. Go to **Backup & Advanced** → **Backup and Restore**.
+3. Click **Export…** next to **Export GNOME settings** to save a dconf INI file anywhere you choose (for example, your Home folder or a USB drive).
+4. To restore later, click **Import…** next to **Import GNOME settings**, select your saved file, and choose **Merge Import** or **Strict Restore** (if an import fails, AnduinOS Appearance automatically rolls back to your previous settings).
+
 ---
 
 ## Command Line (For Power Users)
@@ -95,17 +104,23 @@ sudo rsync -Aavx --update --delete /mnt/backup/$USER /home
 
 `dconf` is a low-level configuration system that is used by the GNOME desktop environment. It contains data including wallpapers, themes, extensions, and application settings.
 
-To backup your dconf settings, you can use the `dconf dump` command:
+If you prefer a graphical interface, use **AnduinOS Appearance → Backup & Advanced → Backup and Restore** as described above. From the terminal, you can export and import settings to any existing directory and filename you like (for example, your home directory `~/` or a mounted `/mnt/backup` drive):
+
+To export (backup) your dconf settings:
 
 ```bash
-dconf dump / > /mnt/backup/dconf-settings
+dconf dump / > ~/dconf-settings
 ```
 
-To restore your dconf settings from the backup:
+To import (restore) your dconf settings from that file:
 
 ```bash
-dconf load / < /mnt/backup/dconf-settings
+dconf load / < ~/dconf-settings
 ```
+
+!!! note "Common `dconf` syntax pitfalls"
+    - **Target directory must already exist**: If you write to a custom path such as `/mnt/backup/dconf-settings`, make sure `/mnt/backup` exists and is mounted first—otherwise the shell returns `No such file or directory`.
+    - **Keep the `>` and `<` redirection operators**: `dconf dump` and `dconf load` take **only one argument** (`/`). Omitting `>` or `<` (or leaving an unquoted space in the file path) causes `error: too many arguments`.
 
 ### Backup /etc directory
 
