@@ -212,6 +212,7 @@ nav:
         - WPS Office: Applications/Office/WPS-Office/WPS-Office.md
         - OnlyOffice: Applications/Office/OnlyOffice/OnlyOffice.md
         - LibreOffice: Applications/Office/LibreOffice/LibreOffice.md
+        - NidoOffice: Applications/Office/NidoOffice/NidoOffice.md
         - Obsidian: Applications/Office/Obsidian/Obsidian.md
 
       - Shell Tools:
