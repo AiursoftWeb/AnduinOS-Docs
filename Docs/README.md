@@ -15,6 +15,8 @@ AnduinOS is available in two version branches: LTS and Standard. The LTS version
 
 To view current version release schedules, see the [AnduinOS Version Release Schedule](https://www.anduinos.com/HistoryBuilds.html).
 
+If you are looking for optional extras such as disk encryption, the Independent Recovery Environment, offline update packages, extra wallpapers, official support, or the 30-day Public Preview, see [AnduinOS Pro](./AnduinOS-Pro.md).
+
 ## What is AnduinOS?
 
 AnduinOS is a modern Linux distribution built and maintained by **[AIURSOFT LIMITED](https://github.com/AiursoftWeb)**. AnduinOS is a custom Ubuntu-based Linux distribution that offers a familiar and easy-to-use experience for anyone moving to Linux.
