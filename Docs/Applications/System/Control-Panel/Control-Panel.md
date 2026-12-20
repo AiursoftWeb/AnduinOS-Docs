@@ -1,8 +1,8 @@
 # AnduinOS Control Panel
 
-Control Panel brings system settings, AnduinOS tools, and recovery options into one searchable window. Open **Control Panel** from the application menu, then select a category or search for a setting. Some entries open another application; others, including **Software Source**, **Startup and Boot**, and **Wireless Region**, open a settings window inside Control Panel.
+Control Panel brings system settings, AnduinOS tools, and recovery options into one searchable split-view window. Open **Control Panel** from the application menu, browse the eight categories from the left sidebar or the **Control Panel Home** grid, switch between **Category** and **Large Icons** views, or filter instantly using the sidebar search bar. Some entries open another application; others, including **Software Source**, **Startup and Boot**, and **Wireless Region**, open a settings window inside Control Panel.
 
-![Control Panel with Software Source under Programs and Factory Reset under Backup and Recovery](images/control-panel.png)
+![Control Panel Home with eight organized categories, top system overview bar, and sidebar navigation](images/control-panel.png)
 
 ## Software sources and updates
 
@@ -26,13 +26,13 @@ Use these entries to configure the corresponding feature:
 | Setting | Where to find it |
 | --- | --- |
 | APT mirrors, Flathub source, and system package updates | Programs → Software Source |
-| Default operating system, boot menu wait time, and GRUB display mode | System → Startup and Boot |
-| Desktop memory protection and foreground application priority | System → Virtual Memory Settings, then its **Memory Protection** tab |
+| Default operating system, boot menu wait time, and GRUB display mode | System and Security → Startup and Boot |
+| Desktop memory protection and foreground application priority | System and Security → Virtual Memory Settings, then its **Memory Protection** tab |
 | Bash command suggestions | AI Stack → Bash Command Predictions |
 | Offline voice input | AI Stack → Voice Typing |
 | Local Network Discovery (mDNS) | Network and Internet → Firewall, then its mDNS setting |
 | Wi-Fi regulatory domain (5 GHz / 6 GHz channels) | Network and Internet → Wireless Region |
-| Automatic Btrfs snapshots | Backup and Recovery → System Snapshots, then Automatic Snapshots |
+| Automatic Btrfs snapshots | Backup and Recovery → System Snapshots, then **Auto Snapshot Settings** |
 | Independent Home backups | Backup and Recovery → Back Up Home Folder |
 | Online accounts | GNOME Settings → Online Accounts |
 
