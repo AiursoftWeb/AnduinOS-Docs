@@ -153,3 +153,5 @@ sudo sysctl --system
 ```
 
 If you want to revert to stock Ubuntu/kernel `sysctl` defaults entirely, uninstall `anduinos-system-tweaks` (and optionally `anduinos-swap-config`, see [Swap Control Strategy](Swap-Control-Strategy.md#uninstalling-anduinos-swap-config)) and run `sudo sysctl --system`.
+
+For encrypted SSD/NVMe `dm-crypt` workqueue tuning (`/etc/crypttab`), see [LUKS2 Disk Encryption Performance](LUKS2-Disk-Encryption-Performance.md).
