@@ -24,6 +24,7 @@ The blue switch in the title bar enables Bluetooth. Every listed device in this 
 nmcli device status
 nmcli radio
 rfkill list
+iw reg get
 lspci -nnk
 lsusb
 journalctl -b -u NetworkManager --since '-10 minutes'
@@ -37,6 +38,7 @@ The PCI/USB device ID distinguishes different Realtek or other chipsets sold und
 - **Software blocked:** enable the radio in Settings. `rfkill unblock wifi` or `rfkill unblock bluetooth` can clear the corresponding software block. A hardware block requires the physical switch or firmware setting.
 - **Adapter detected but no driver/firmware:** identify the exact device ID and missing firmware filename. Use an Ethernet connection or supported temporary adapter to apply [system updates](./Update-Your-System.md), then reboot and retest. Follow [Driver Center](../Applications/System/Driver-Center/Driver-Center.md) for supported actions; do not assume it offers a driver for every wireless chipset.
 - **Password or authentication failure:** verify the network name and credentials. Forget only that connection and reconnect if you have its credentials. Enterprise Wi-Fi may require organization-specific certificates and settings.
+- **5 GHz or 6 GHz Wi-Fi network not visible (regulatory domain mismatch):** open **Control Panel → Network and Internet → Wireless Region** to check the active country code and whether it matches your physical location (automatic mode follows your system time zone). If your time zone differs from where you are, switch to a manual country override and apply. See [Wireless Region](../Applications/System/Control-Panel/Control-Panel.md#wireless-region). If `iw reg get` lists `phy#0 (self-managed)` (for example, Intel LAR), the adapter manages its own region in firmware and follows hardware or nearby access-point detection rather than the global setting.
 - **Connected but no Internet:** check the router and captive portal. `ip route` shows the gateway, and `resolvectl status` shows DNS configuration. Compare another device before changing DNS or disabling security settings.
 - **Only fails after suspend:** use [sleep diagnostics](../Skills/System-Management/Diagnose-Sleep.md), retaining the kernel log around the wake event.
 

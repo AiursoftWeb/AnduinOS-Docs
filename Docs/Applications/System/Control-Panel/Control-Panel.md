@@ -1,6 +1,6 @@
 # AnduinOS Control Panel
 
-Control Panel brings system settings, AnduinOS tools, and recovery options into one searchable window. Open **Control Panel** from the application menu, then select a category or search for a setting. Some entries open another application; others, including **Software Source** and **Startup and Boot**, open a settings window inside Control Panel.
+Control Panel brings system settings, AnduinOS tools, and recovery options into one searchable window. Open **Control Panel** from the application menu, then select a category or search for a setting. Some entries open another application; others, including **Software Source**, **Startup and Boot**, and **Wireless Region**, open a settings window inside Control Panel.
 
 ![Control Panel with Software Source under Programs and Factory Reset under Backup and Recovery](images/control-panel.png)
 
@@ -31,11 +31,21 @@ Use these entries to configure the corresponding feature:
 | Bash command suggestions | AI Stack → Bash Command Predictions |
 | Offline voice input | AI Stack → Voice Typing |
 | Local Network Discovery (mDNS) | Network and Internet → Firewall, then its mDNS setting |
+| Wi-Fi regulatory domain (5 GHz / 6 GHz channels) | Network and Internet → Wireless Region |
 | Automatic Btrfs snapshots | Backup and Recovery → System Snapshots, then Automatic Snapshots |
 | Independent Home backups | Backup and Recovery → Back Up Home Folder |
 | Online accounts | GNOME Settings → Online Accounts |
 
 Open **Startup and Boot** in Control Panel to pick the default operating system, set **Boot menu wait time** (**Automatic**, **0–30 seconds**, or **Wait indefinitely**), check effective timeout and boot-failure detection under **System information**, or adjust menu resolution (**High resolution**, **Automatic**, or **Large text mode**). See [GRUB boot menu settings](../../../Skills/System-Management/GRUB-Boot-Menu.md) and [GRUB Display Modes](../../../Skills/System-Management/GRUB-Display-Modes.md).
+
+## Wireless Region
+
+Open **Network and Internet → Wireless Region** in Control Panel (or search for **Wireless Region**) to inspect and manage the Linux kernel's Wi-Fi regulatory domain (`iw reg get`).
+
+- **Automatic from time zone (default):** When `anduinos-network-tweaks` is installed, AnduinOS maps your system time zone (`/etc/localtime`) to an ISO 3166-1 country code on wireless adapter detection (`udev`) and whenever the time zone changes (`iw-set-regdomain.path`). Wired-only systems, virtual machines without Wi-Fi hardware, and non-geographic time zones such as `Etc/UTC` are skipped cleanly without errors.
+- **Manual country override:** If your physical location differs from your system time zone (for example, while traveling or keeping a home time zone), turn off **Set automatically from time zone**, select your current country or region, and select **Apply**. This writes `COUNTRY=<CODE>` to `/etc/iw-regdomain` through PolicyKit and applies the change immediately without restarting. Turn automatic mode back on and apply to remove the override.
+- **Firmware-managed adapters:** Some modern Wi-Fi adapters (such as Intel `iwlwifi` with Location Aware Regulatory, shown as `phy#0 (self-managed)` in `iw reg get`) determine their regulatory domain in firmware or from nearby access points. Control Panel detects these adapters and displays a notice: changing the setting updates the system global domain, while the adapter may continue enforcing its hardware-detected region.
+- **Independent package:** `anduinos-network-tweaks` is recommended rather than required by the desktop metapackage. You can remove it independently with `sudo apt remove anduinos-network-tweaks` without affecting Control Panel or desktop settings. On systems upgraded from earlier releases via `apt upgrade` (where newly added `Recommends` packages are not installed automatically), **Wireless Region** displays an inline **Install** banner so you can enable it in one click.
 
 ## Voice Typing
 
