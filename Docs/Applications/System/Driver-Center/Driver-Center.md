@@ -1,12 +1,30 @@
 # Driver Center
 
-Driver Center is the central place for checking hardware support in AnduinOS 2. It can inspect graphics, audio, printing, Xbox controllers, Secure Boot, and device firmware from one window.
+Driver Center is the central GTK4/Libadwaita application for checking and maintaining hardware support in AnduinOS 2. It organizes its navigation sidebar into three clear groups:
 
-Open the application menu, search for **Driver Center**, and launch it. The home page summarizes each area and shows whether action is required.
+* **Overview:** **Home** (system health dashboard) and **About This Computer** (shareable hardware overview).
+* **Hardware & Drivers:** detected GPUs (**Graphics** / **Intel Graphics**), **Audio**, **Printing Support**, and **Xbox Controller**.
+* **Firmware & Security:** **Device Firmware** (`fwupd`), **Secure Boot**, and—on activated AnduinOS 2 Pro installations—**Disk Encryption** and **Recovery Environment**.
+
+Open the application menu, search for **Driver Center**, and launch it.
 
 ![Driver Center home page](images/driver-center-home.png)
 
-Most checks do not require administrator access. Driver Center asks for authentication only when an operation needs to install a package, change a service, repair driver signing, or update firmware.
+## System Health Spotlight
+
+The top card on **Home** highlights the single highest-priority actionable issue so you immediately know what to do next, with clickable shortcut chips underneath if additional items also need attention:
+
+1. **Blockers and pending restarts:** driver scan errors or pending restarts after graphics or firmware updates.
+2. **Hardware and trust faults:** missing/broken NVIDIA or GPU kernel modules, Secure Boot trust/MOK/DKMS/bootloader issues, audio or CUPS service/package faults, broken installed Xbox drivers, `fwupd` errors, or (on Pro) Recovery Environment faults.
+3. **Recommended installs and updates:** missing or upgradable recommended GPU drivers, incomplete Intel acceleration packages, or available LVFS firmware updates.
+
+When no actionable issue remains, the card turns emerald green (**All Systems Ready**). Optional choices never block the all-green state: plaintext (unencrypted) disks, Community-edition Pro cards, UEFI Secure Boot intentionally disabled in firmware when MOK trust is healthy, paused print queues, and uninstalled optional Xbox drivers are never treated as faults.
+
+Most checks are read-only and do not require administrator access. Driver Center asks for authentication only when an operation needs to install a package, change a service, repair driver signing, read optional SMBIOS memory module specs, or update firmware.
+
+## About This Computer
+
+Under **Overview**, **About This Computer** presents a privacy-safe, screenshot-friendly summary of your CPU, usable memory, GPU, system disk, connected displays, motherboard, and estimated system installation date (omitting hostnames, usernames, IP/MAC addresses, and serial numbers). Expanding **Show detailed specifications** adds full storage volumes, PCI device drivers, desktop/session info, package counts (`dpkg` and Flatpak), live usage snapshots, and an optional **Read memory specifications** button backed by a read-only `dmidecode` helper.
 
 ## Graphics drivers
 
@@ -61,7 +79,7 @@ The **Secure Boot** page separates these conditions for the new AMD64 and ARM64 
 
 ![Secure Boot trust status](images/driver-center-secure-boot.png)
 
-The screenshot shows an earlier interface. New versions add certificate permissions and bootloader checks. Follow the action next to the condition requiring attention; certificate enrollment still requires confirmation in MOKManager after restarting. Once enrolled, the new identity is used without a separate **Use** step.
+Follow the action next to any condition requiring attention; certificate enrollment still requires confirmation in MOKManager after restarting. Once enrolled, the new identity is used without a separate **Use** step.
 
 Ordinary updates do not forcibly replace Ubuntu's signed bootloader in the background, and a module-only certificate or absent AnduinOS GRUB package does not by itself mean that an existing Ubuntu boot chain is immediately broken. However, existing UEFI AMD64 and ARM64 installations are recommended to migrate to the AnduinOS bootloader from this page (or via the Control Panel startup prompt) to avoid upstream Ubuntu GRUB limitations such as future removal of Btrfs `/boot` support. See the [boot-stack guide](../../../Install/Secure-Boot-Signing-Architecture.md) for details, and the [Secure Boot Guide](../../../Install/First-Boot-For-Secure-Boot.md) for enrollment and recovery.
 
@@ -74,6 +92,65 @@ The **Device Firmware** page uses the system `fwupd` service. It lists supported
 ![Device firmware status](images/driver-center-firmware.png)
 
 Not every device supports firmware updates through Linux. A device missing from this list may require an update supplied by its manufacturer. Keep the computer connected to power and do not interrupt a firmware update. Restart when Driver Center requests it.
+
+## Disk Encryption & Recovery Environment (AnduinOS 2 Pro)
+
+When AnduinOS 2 Pro is activated (`/etc/anduinos/license.json`, verified locally via `anduinos-about` with no network call required), two additional pages appear under **Firmware & Security**:
+
+* **Disk Encryption:** Reports encryption coverage for the root volume, Home, and disk swap (distinguishing `zram` from disk swap). Plaintext installations are valid and never flagged as faults. Encrypted installations can change the disk password, rotate the emergency recovery key, reset a forgotten password with the emergency key, and adjust the boot unlock keyboard layout or display mode.
+* **Recovery Environment:** Verifies AnduinOS Bootloader readiness, the dedicated ext4 recovery partition, the `anduinos-recovery-env` package, and the GRUB recovery menu entry, and can prepare or repair the recovery environment on Btrfs installations.
+
+On Community editions, these two pages stay hidden from the sidebar and never trigger System Health Spotlight warnings; clicking their **Pro feature** cards on **Home** opens **About AnduinOS** (`aosver`).
+
+## Advanced Administration, CLI Equivalents & Managed System Files
+
+Advanced users and system administrators can inspect, script, or undo every action Driver Center performs using standard Linux commands—Driver Center writes no opaque binary state database and keeps all mutations inside documented, auditable paths.
+
+### Restricted Polkit Helpers
+
+Privileged actions never run arbitrary shell commands from the GUI; they pass through fixed allowlisted helpers governed by Polkit:
+
+| Helper Path | Purpose |
+| --- | --- |
+| `/usr/libexec/anduinos-driver-center/driver-helper` | Installs/updates allowlisted drivers (`ubuntu-drivers`, `xpadneo-dkms`, audio/printing/Intel acceleration packages), toggles CUPS units, manages Intel GRUB parameters, updates LUKS2 credentials, and runs recovery steps. |
+| `/usr/libexec/anduinos-driver-center/memory-helper` | Read-only SMBIOS DIMM probe (`dmidecode`) returning an allowlist of memory specs without serial numbers. |
+| `/usr/libexec/anduinos-driver-center/recovery-probe` | Read-only probe for recovery partition and GRUB entry state. |
+
+### System Files Read or Modified
+
+| Area | Managed / Inspected Paths | Notes |
+| --- | --- | --- |
+| Intel Graphics parameters | `/etc/default/grub.d/99-anduinos-intel-graphics.cfg`<br>`/var/lib/anduinos-driver-center/intel-graphics/` | Appends validated `i915`/`xe` parameters without replacing `/etc/default/grub`. Reset from recovery console with `sudo /usr/libexec/anduinos-driver-center/driver-helper intel-reset && sudo reboot`. |
+| Secure Boot & DKMS signing | `/var/lib/anduinos-secureboot/`<br>`/var/lib/shim-signed/mok/MOK.{priv,der}`<br>`/etc/dkms/framework.conf.d/anduinos-sb-sign.conf` | Managed by `anduinos-secureboot-toolkit`; original configs are backed up under `/var/lib/anduinos-secureboot/backups/signing-*`. |
+| Boot display / keyboard (Pro) | `/etc/default/grub.d/99-anduinos-control-panel.cfg` | Updated via `/usr/libexec/anduinos-control-panel/boot-settings-helper`. |
+| Disk Encryption (Pro) | LUKS2 header tokens on encrypted partitions<br>`/etc/anduinos-luks/machine.key` (read-only) | Internal startup key is untouched; credential roles are stored in a small LUKS2 token so Btrfs rollbacks preserve policy. |
+| Recovery Environment (Pro) | `/var/lib/anduinos-recovery-env/volume.json`<br>`/var/lib/anduinos-driver-center/recovery-partition/`<br>`/boot/grub/grub.cfg` | Partition and menu metadata for the independent snapshot recovery boot entry. |
+| Pro license status | `/etc/anduinos/license.json` (read-only) | Read locally by `anduinos-about` (`aosver`). |
+| Printing & packages | `cups.service`, `cups.socket`, `cups-browsed.service`, `ipp-usb.service` | Disabling printing masks services without uninstalling packages; re-enabling unmasks and starts them. |
+
+### Command-Line Equivalents
+
+```bash
+# Inspect and install recommended hardware drivers
+ubuntu-drivers devices
+sudo ubuntu-drivers install
+
+# Inspect and apply LVFS device firmware updates
+fwupdmgr get-devices
+fwupdmgr refresh && fwupdmgr get-updates
+sudo fwupdmgr update
+
+# Inspect Secure Boot, MOK enrollment, and DKMS signing status
+mokutil --sb-state
+dkms status
+anduinos-securebootctl status
+
+# Reset Intel Graphics kernel overrides if needed
+sudo /usr/libexec/anduinos-driver-center/driver-helper intel-reset
+
+# Inspect or toggle printing services manually
+systemctl status cups.service
+```
 
 ## Troubleshooting
 
