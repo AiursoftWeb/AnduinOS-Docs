@@ -41,11 +41,11 @@ On encrypted UEFI installations using `anduinos-grub`, GRUB unlocks the LUKS2 ro
 - **Safe `Switch back to graphical unlock`:** The text-mode unlock menu always includes a **Switch back to graphical unlock** entry. Selecting it leaves `anduinos_unlock_mode=text` untouched on disk until a graphical unlock actually succeeds—if graphics fail or you power cycle again, the next boot returns cleanly to text mode with no stuck state.
 - **Keyboard layouts in text mode:** If a non-US unlock keyboard layout (`de`, `fr`, `gb`, or `it`) is configured, text mode still offers both the selected layout and a **firmware keyboard** fallback entry with inline US key-mapping hints (for example, French AZERTY `Q/A`, `W/Z`, `M` on `,`, and unshifted top-row digits).
 
-### Desktop controls and unified state
+### Desktop control and single source of truth
 
-- **Control Panel → Startup and Boot → Boot display** is the single editor for boot display settings. Saving **Text console (compatibility)** or any graphical mode updates `/etc/default/grub.d/99-anduinos-control-panel.cfg`, regenerates `/boot/grub/grub.cfg`, and mirrors `/boot/efi/EFI/AnduinOS/unlock-grubenv` (plus `/boot/efi/EFI/BOOT/unlock-grubenv` when present) in one step.
-- **Driver Center → Disk Encryption → Boot unlock interface** shows the same effective read-only status (on encrypted installations only) with a **Change in Control Panel** button that opens **Control Panel → Startup and Boot** directly.
-- **Out-of-band drift detection:** Both applications query a single shared state reader (`anduinos_secureboot.boot_chain.inspect_boot_display_state()`) that reconciles `/etc/default/grub(.d)` with `/boot/efi/EFI/AnduinOS/unlock-grubenv`. When a boot-time event changes ESP state outside Linux—either the 1-strike blank-screen watchdog switching to text mode, or selecting **Switch back to graphical unlock** in GRUB while saved GRUB settings still specify text mode—the actually effective ESP state takes precedence, and Control Panel displays a clear warning notice with **Apply** ready to persist or align both files in one click.
+- **Control Panel → Startup and Boot → Boot display** is the single place to view and change boot display settings.
+- **On encrypted UEFI installations (`anduinos-grub`):** `/boot/efi/EFI/AnduinOS/unlock-grubenv` (mirrored to `/boot/efi/EFI/BOOT/unlock-grubenv` when present) is the sole source of truth for **text vs. graphical** mode, while `/etc/default/grub.d/99-anduinos-control-panel.cfg` stores only your graphical resolution preference (`High resolution`, `Automatic`, or `Large text`). Switching between **Text console (compatibility)** and your saved graphical mode updates `unlock-grubenv` directly without overwriting `GRUB_GFXMODE` or re-running `update-grub`; selecting **Switch back to graphical unlock** at boot restores both the unlock screen and the post-unlock GRUB menu in your original resolution immediately with no desktop alignment step required.
+- **On unencrypted installations (or legacy raw-`cryptomount` stubs):** `/etc/default/grub.d/99-anduinos-control-panel.cfg` is the sole source of truth and sets `GRUB_TERMINAL_OUTPUT="console"` when **Text console (compatibility)** is chosen.
 
 ### Files created and advanced CLI management
 
@@ -53,7 +53,7 @@ On encrypted UEFI installations using `anduinos-grub`, GRUB unlocks the LUKS2 ro
 | --- | --- | --- |
 | `/boot/efi/EFI/AnduinOS/unlock-grubenv` | `anduinos-secureboot-toolkit` / pre-boot GRUB `save_env` | 1024-byte GRUB environment block storing `anduinos_unlock_mode` (`graphical` or `text`) and `anduinos_unlock_gfx_pending` (`0` or `1`). |
 | `/boot/efi/EFI/BOOT/unlock-grubenv` | `anduinos-secureboot-toolkit` / Control Panel (`boot-settings-helper`) | Portable fallback copy mirrored whenever the boot chain is deployed or updated from Linux. Pre-boot GRUB updates only its active boot directory, so moving a drive to another machine that boots solely through `EFI/BOOT/BOOTX64.EFI` may trigger the 1-strike watchdog once on that host. |
-| `/etc/default/grub.d/99-anduinos-control-panel.cfg` | Control Panel (`boot-settings-helper`) | Stores `GRUB_TERMINAL_OUTPUT="console"` or `GRUB_GFXMODE=...` for the post-unlock GRUB menu. |
+| `/etc/default/grub.d/99-anduinos-control-panel.cfg` | Control Panel (`boot-settings-helper`) | Stores `GRUB_GFXMODE=...` for graphical menu resolution (and `GRUB_TERMINAL_OUTPUT="console"` on unencrypted systems only). |
 | `/boot/grub/grub.cfg` | `update-grub` (`anduinos-grub` `00_header` patch) | Keeps the post-unlock menu on `console` (preserving any `serial` output) whenever pre-boot unlock ran in text mode (`anduinos_unlock_in_text=1` or `anduinos_unlock_mode=text`). |
 
 Advanced users can inspect or reset the pre-boot unlock state directly from Linux or a Rescue Center shell without using the GUI:
