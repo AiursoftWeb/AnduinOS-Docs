@@ -135,6 +135,7 @@ nav:
     - AnduinOS System Tools:
       - Control Panel: Applications/System/Control-Panel/Control-Panel.md
       - Driver Center: Applications/System/Driver-Center/Driver-Center.md
+      - Rescue Center: Applications/System/Rescue-Center/Rescue-Center.md
       - YubiKey Security Center: Applications/System/YubiKey-Security-Center/YubiKey-Security-Center.md
       - Bash Command Suggestions: Applications/System/Bash-Command-Suggestions/Bash-Command-Suggestions.md
       - Disk Snapshots Manager: Applications/System/Disk-Snapshots-Manager/Disk-Snapshots-Manager.md
