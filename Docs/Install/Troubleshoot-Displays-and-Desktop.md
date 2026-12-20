@@ -29,6 +29,7 @@ Inside the affected graphical session, `echo "$XDG_SESSION_TYPE"` reports its se
 - **Only with a second display or dock:** test one monitor at a time and a lower supported refresh rate. Record the working and failing combinations. This also applies to AMD graphics; installing an NVIDIA driver is not a generic display fix.
 - **Only one user's desktop fails:** disable the recently added extension through Extensions and log in again. Re-enable it if it was unrelated. Test a separate user account if available before resetting settings.
 - **After sleep:** collect logs around resume and use [sleep diagnostics](../Skills/System-Management/Diagnose-Sleep.md).
+- **Blank screen at the encrypted disk password prompt (older UEFI firmware):** Power off and restart once without typing. AnduinOS's 1-strike blank-screen watchdog automatically switches the next boot to pure UEFI text mode and keeps the post-unlock GRUB menu in text mode as well. You can also hold **Shift** during startup for one-shot text mode, or toggle **Graphical** / **Text mode (compatibility)** anytime in **Driver Center → Disk Encryption** or **Control Panel → Startup and Boot**. See [GRUB Display Modes](../Skills/System-Management/GRUB-Display-Modes.md#encrypted-uefi-disk-unlock-automatic-text-fallback-and-manual-controls).
 - **No graphical login at all:** try a text console. If the computer cannot boot far enough for one, use [boot recovery](./Troubleshoot-Updates-and-Recovery.md).
 
 ## When to ask for help

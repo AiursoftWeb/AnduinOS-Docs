@@ -36,7 +36,7 @@ Use these entries to configure the corresponding feature:
 | Independent Home backups | Backup and Recovery → Back Up Home Folder |
 | Online accounts | GNOME Settings → Online Accounts |
 
-Open **Startup and Boot** in Control Panel to pick the default operating system, set **Boot menu wait time** (**Automatic**, **0–30 seconds**, or **Wait indefinitely**), check effective timeout and boot-failure detection under **System information**, or adjust menu resolution (**High resolution**, **Automatic**, or **Large text mode**). See [GRUB boot menu settings](../../../Skills/System-Management/GRUB-Boot-Menu.md) and [GRUB Display Modes](../../../Skills/System-Management/GRUB-Display-Modes.md).
+Open **Startup and Boot** in Control Panel to pick the default operating system, set **Boot menu wait time** (**Automatic**, **0–30 seconds**, or **Wait indefinitely**), check effective timeout and boot-failure detection under **System information**, or adjust menu display (**High resolution**, **Automatic**, **Large text mode**, or **Text console (compatibility)**). On encrypted UEFI installations, switching **Boot display** between **Text console (compatibility)** and graphical modes also synchronizes the pre-boot disk unlock interface. See [GRUB boot menu settings](../../../Skills/System-Management/GRUB-Boot-Menu.md) and [GRUB Display Modes](../../../Skills/System-Management/GRUB-Display-Modes.md).
 
 ## Wireless Region
 
