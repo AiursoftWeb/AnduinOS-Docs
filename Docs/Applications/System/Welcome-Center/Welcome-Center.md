@@ -6,7 +6,7 @@ The Welcome Center is not the operating-system installer. It works inside an alr
 
 ![Welcome Home page in AnduinOS Welcome Center](images/welcome-center/welcome-home.png)
 
-The dots at the bottom show how far you have progressed. The exact number of pages can change according to network connectivity, language, CPU architecture, and Secure Boot state.
+The collapsible sidebar on the left tracks your progress across six stages—**Welcome & Network**, **Appearance & System**, **Drivers & Compatibility**, **Productivity & Tools**, **Privacy & Community**, and **All Set**—and lets you jump directly between available stages. The exact set of pages adapts to network connectivity, language, CPU architecture, and Secure Boot state.
 
 ## Choose the desktop appearance
 
@@ -109,7 +109,7 @@ Starting with AnduinOS 2.0.5, **Control Your Computer with Natural Language** fo
 The recommendations depend on the current language:
 
 - **Mainland Simplified Chinese (`zh_CN`):** Kimi Code, DeepSeek Harness, GLM through OpenCode, MiniMax Code, and Qwen Code.
-- **Other languages:** Claude Code, Codex, GitHub Copilot, Antigravity, and OpenCode.
+- **Other languages:** OpenCode (recommended), Claude Code, Codex, GitHub Copilot, Antigravity, and Grok Build.
 
 Select a **Not installed** card to review the installation confirmation. The installer downloads and runs third-party software with your account permissions and may change your user environment. Coding agents can read and modify files, run commands, and send project data to their provider. Review the warning before agreeing, and use agents only in projects you trust.
 

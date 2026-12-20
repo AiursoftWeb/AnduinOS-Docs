@@ -6,13 +6,13 @@ Disk Snapshots Manager provides fast local recovery for supported AnduinOS Btrfs
 
 The application is installed on new Btrfs systems. It is not used on Ext4 installations because Ext4 does not provide the required Btrfs subvolume and snapshot model.
 
-Open **Control Panel → Backup and Recovery → System Snapshots**.
+Open **Control Panel → Backup and Recovery → System Snapshots**. The left sidebar organizes the workspace into two snapshot views (**System Snapshots** and **User Data**) and three management sections (**Auto Snapshot Settings**, **Disk Info**, and **Settings**), with a live **System storage** indicator pinned at the bottom.
 
-## System Recovery
+## System Snapshots
 
-The **System Recovery** page manages read-only snapshots of the operating system. Each row records when and why the snapshot was created, together with information such as the kernel and package count.
+The **System Snapshots** page manages read-only snapshots of the operating system. Each row records when and why the snapshot was created, together with information such as the kernel and package count.
 
-![System Recovery snapshots](images/system-recovery.png)
+![System Snapshots workspace with five-section sidebar and live storage meter](images/system-recovery.png)
 
 Select **Create Snapshot Now** before a risky system change. Automatic and package-management snapshots may also appear here according to the configured policy.
 
@@ -31,7 +31,7 @@ Use **Roll Back** when an update or system configuration change has made AnduinO
 
 Before changing the active system root, the recovery engine creates and protects a fallback snapshot of the current system. The selected snapshot remains reusable after a successful rollback.
 
-**Warning: Personal Files are not rolled back.** An ordinary system rollback changes the operating-system root but deliberately leaves Personal Files unchanged. This prevents a driver or package rollback from silently discarding newer documents. Recover older personal files separately from **Personal Files Recovery**. Use Home snapshot rollback separately when you want to restore all users' files and settings.
+**Warning: Personal Files are not rolled back.** An ordinary system rollback changes the operating-system root but deliberately leaves Personal Files unchanged. This prevents a driver or package rollback from silently discarding newer documents. Recover older personal files separately from **User Data**. Use Home snapshot rollback separately when you want to restore all users' files and settings.
 
 ## Factory reset
 
@@ -72,9 +72,9 @@ This is a snapshot-based reset, not a secure disk wipe or a reset of every data 
 
 If the factory Home baseline is missing or damaged, **Roll back user data** and **Delete all snapshot history** are unavailable. If the system baseline or layout is unsupported, the application explains that factory reset is unavailable. Other preparation errors, such as insufficient space, must be resolved before a restart can be scheduled. See [recovery troubleshooting](../../../Install/Troubleshoot-Updates-and-Recovery.md).
 
-## Personal Files Recovery
+## User Data
 
-The **Personal Files Recovery** page manages snapshots of Home directories independently from the operating system.
+The **User Data** page manages snapshots of Home directories independently from the operating system.
 
 Select **Browse Files** to explore the contents of a snapshot. You can recover a file or folder without replacing the whole Home directory. Recovery writes an ordinary copy chosen by the current user; when necessary, the application uses a distinct recovered name instead of silently overwriting unrelated data.
 
@@ -106,9 +106,9 @@ The File History window lists snapshots containing the selected item:
 
 Only local paths inside the user's Home directory are eligible. Network locations, mounted external paths, and special files are not exported through this workflow.
 
-## Automatic snapshots and cleanup
+## Auto Snapshot Settings
 
-Select **Automatic Snapshots** on either recovery page to configure that scope. System and Personal Files schedules are independent.
+Open **Auto Snapshot Settings** in the sidebar (or select **Auto Snapshot Settings** at the top of either snapshot page) and switch between the **System Snapshots** and **User Data** tabs to configure each scope independently.
 
 You can configure:
 
@@ -123,7 +123,7 @@ If the computer is asleep or powered off when a snapshot was due, the scheduler 
 
 ### Free-space protection
 
-![Automatic System Snapshots settings with Disk Space Protection set to a custom minimum of 37 GiB](images/automatic-snapshots.png)
+![Auto Snapshot Settings showing scheduled snapshots, package-change triggers, and Disk Space Protection](images/automatic-snapshots.png)
 
 The minimum defaults to **40 GiB**. When available filesystem space is below the configured value, the scheduler skips creating new scheduled snapshots. Enabled retention cleanup still runs according to its normal rules; it does not delete protected snapshots to force space above the limit. Creation can resume on a later scheduler check once available space reaches the configured minimum.
 
@@ -133,7 +133,7 @@ System and Home have independent schedules, but share this minimum setting. The 
 
 This setting does not apply to manually requested snapshots, package-transaction snapshots, installer-created factory baselines, or the safety snapshot required for a recovery transaction. Those operations can still fail their own space checks. Pausing scheduled snapshots therefore does not disable all snapshot creation.
 
-AnduinOS also creates a system snapshot before a real DPKG package transaction by default. Advanced Settings controls this behavior and its notifications.
+AnduinOS also creates a system snapshot before a real DPKG package transaction by default. You can configure pre-change and post-change package snapshots under **Auto Snapshot Settings → Package Changes**, and adjust desktop notification preferences under **Settings**.
 
 ## Snapshot protection, deletion, and size
 
@@ -141,35 +141,39 @@ Ordinary protected snapshots are excluded from automatic cleanup while protected
 
 Btrfs snapshots share unchanged data. The apparent size of several snapshots must not be added together as though each were a complete independent copy. Open **Properties** when you need the size information available for one snapshot. Enabling Btrfs quota accounting can provide shared and exclusive subvolume sizes, but its initial scan may take time.
 
-The storage bar at the bottom of the main window reports use of the Btrfs filesystem. If free space becomes low, remove unneeded unprotected snapshots or adjust retention instead of deleting files inside snapshot storage manually.
+The **System storage** card at the bottom of the left sidebar reports live usage of the Btrfs filesystem. If free space becomes low, remove unneeded unprotected snapshots or adjust retention instead of deleting files inside snapshot storage manually.
 
-## File system information
+## Disk Info
 
-Open the application menu and select **Information** to inspect the mounted root Btrfs filesystem.
+Open **Disk Info** in the sidebar to access three dedicated sub-tabs at the top of the page: **Maintenance** (on-demand Btrfs Scrub, Balance, and Home Defragmentation), **Disk Health** (integrity check schedule and hardware S.M.A.R.T. reporting), and **File System** (live mounted Btrfs properties).
 
-![Btrfs file system information](images/filesystem-information.png)
+### File system information
+
+Select **Disk Info → File System** to inspect the mounted root Btrfs filesystem.
+
+![Disk Info File System tab showing live mounted Btrfs properties](images/filesystem-information.png)
 
 The page explains physical data redundancy, duplicated file-system metadata, transparent compression, SSD discard behavior, quota accounting, and whether content-based deduplication is managed. These are live properties of the mounted filesystem, not generic recommendations for another disk.
 
-## Disk health
+### Disk health and maintenance
 
-The **Disk Health** tab brings together two complementary reliability views for the system drive: **File System Integrity** (Btrfs checksum verification) and **System Drive Health** (hardware S.M.A.R.T. reporting).
+Select **Disk Info → Maintenance** to start manual online integrity checks (**Start Scrub**), reclaim underused block groups (**Start Balance**), or defragment `/home` files (**Defragment…**). Select **Disk Info → Disk Health** for two complementary reliability views for the system drive: **File System Integrity** (Btrfs checksum verification) and **System Drive Health** (hardware S.M.A.R.T. reporting).
 
-### File system integrity
+#### File system integrity
 
 On supported Btrfs installations, AnduinOS periodically verifies the checksums of allocated data and metadata on the root Btrfs filesystem and automatically repairs damaged copies when a valid redundant copy exists (such as duplicated metadata or RAID1 data).
 
 - **Scope:** Automatic checks cover only the root Btrfs filesystem (deduplicated once per filesystem UUID across `/`, `/home`, `/.snapshots`, and `/var/log`). Separate Btrfs data disks, external drives, and non-Btrfs (such as Ext4) installations are never scanned automatically.
 - **Schedule and initial grace period:** Automatic integrity checks are enabled by default on a **30-day** cycle. Newly installed systems wait through the initial 30-day grace period and display a neutral **Not checked yet** status rather than claiming a healthy result before the first full check finishes.
-- **Low background impact:** Background checks enforce a per-device read speed limit (default **50 MiB/s**, adjustable from 10 to 500 MiB/s in **Advanced settings**) and defer on battery power by default. If a computer switches to battery power or goes to sleep during a check, the check pauses safely and resumes automatically later. Explicitly cancelling a check waits until the next scheduled cycle. Turning off automatic checks never disables manual checks.
+- **Low background impact:** Background checks enforce a per-device read speed limit (default **50 MiB/s**, adjustable from 10 to 500 MiB/s under **Disk Info → Disk Health**) and defer on battery power by default. If a computer switches to battery power or goes to sleep during a check, the check pauses safely and resumes automatically later. Explicitly cancelling a check waits until the next scheduled cycle. Turning off automatic checks never disables manual checks.
 - **Notifications:** Clean checks, battery deferrals, sleep interruptions, and user cancellations stay silent. If corrupted data is detected and automatically repaired, Disk Snapshots Manager displays a notification because data corruption is still an early hardware reliability warning. If uncorrectable errors are found, a persistent critical notification advises backing up important files and checking the drive. Alerts from checks that finish while no desktop session is active are delivered once on the next login. Historical integrity alerts are bounded to at most 8 retained entries (prioritizing higher-severity events) rather than unlimited history.
 - **Limits:** Online integrity checks cannot repair data when no valid redundant copy exists (for example, single-copy user data on a single drive), do not provide ordinary data checksum verification for files marked `NODATASUM` (such as `nocow` files), never remount a read-only filesystem writable, and never run offline repair tools automatically. Integrity checks and S.M.A.R.T. monitoring complement each other, but neither replaces an independent backup.
 
-### System drive health (S.M.A.R.T.)
+#### System drive health (S.M.A.R.T.)
 
-The **Disk Health** tab reports physical drives backing the current root Btrfs filesystem. It summarizes S.M.A.R.T. health, temperature, power history, SSD endurance, NVMe warnings, data read and written, and relevant error counters when the device supplies them.
+The **Disk Info → Disk Health** tab reports physical drives backing the current root Btrfs filesystem. It summarizes S.M.A.R.T. health, temperature, power history, SSD endurance, NVMe warnings, data read and written, and relevant error counters when the device supplies them.
 
-![System drive health](images/disk-health.png)
+![Disk Info Disk Health tab showing S.M.A.R.T. health for the system NVMe drive](images/disk-health.png)
 
 A healthy result means no important warning was reported at the time of the check. It does not replace backups or guarantee that a drive cannot fail. Unsupported, unavailable, and incomplete S.M.A.R.T. reports are shown separately rather than treated as healthy values.
 

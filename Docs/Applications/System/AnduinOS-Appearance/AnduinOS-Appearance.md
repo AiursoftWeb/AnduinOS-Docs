@@ -1,49 +1,47 @@
 # AnduinOS Appearance
 
-AnduinOS Appearance configures the taskbar, panel widgets, desktop icons, login-screen wallpaper, and related GNOME Shell extensions without requiring users to edit extension settings individually.
+AnduinOS Appearance configures the desktop theme, accent color, wallpaper, taskbar layout, panel widgets, desktop icons, login-screen wallpaper, and settings backup without requiring users to edit GNOME Shell extension preferences individually.
 
-Open the application menu and search for **AnduinOS Appearance**.
+Open **Control Panel → Appearance → AnduinOS Appearance Settings**, or open the application menu and search for **AnduinOS Appearance**. The split-view sidebar organizes controls into five sections: **Theme & Wallpaper**, **Desktop Layout**, **Taskbar**, **Desktop & Windows**, and **Backup & Advanced**.
 
-## Choose a taskbar style
+## Choose a desktop layout
 
-The **Taskbar Style** page previews the selected layout before applying it.
+The **Desktop Layout** page shows a live miniature preview of the selected layout before applying it.
 
-![Taskbar style settings](images/taskbar-style.png)
+![Desktop Layout page with live taskbar preview, 2x2 layout cards, and position bar](images/taskbar-style.png)
 
-Three layouts are available:
+Four layouts are available in a 2×2 preview grid:
 
-- **Classic** places the start button and applications in a traditional taskbar arrangement.
-- **Seperated** visually separates taskbar areas.
-- **Centered** centers the application area for a Windows 11-like arrangement.
+- **Classic** places the start button and applications in a traditional left-aligned taskbar arrangement.
+- **Separated** keeps the start button on the corner while centering application icons.
+- **Centered** centers both the start button and application area for a Windows 11-like arrangement.
+- **GNOME** restores the standard GNOME top bar layout.
 
-The label **Seperated** is the spelling currently shown by the application.
-
-You can place the taskbar at the bottom, top, left, or right of the display. Options that apply only to one layout appear when that layout is selected. For example, Classic can combine multiple windows from the same application into one icon.
+You can place the taskbar at the **Bottom**, **Top**, **Left**, or **Right** of the display using the position bar beneath the layout cards.
 
 Changing the layout also adjusts the start-menu height to fit the smallest connected display. The calculation uses the display's logical height, so it accounts for Wayland scaling and helps keep the menu usable on smaller or scaled screens.
 
-## Control panel widgets and desktop icons
+## Configure the taskbar and panel widgets
 
-Open **Panel Widgets** to show or hide optional information and built-in panel elements.
+Open **Taskbar** to tune taskbar sizing, monitor behavior, auto-hide, window grouping, and optional panel widgets.
 
-![Panel widget settings](images/panel-widgets.png)
+![Taskbar settings showing Size & Monitors, Behavior, and Panel Elements & Widgets](images/panel-widgets.png)
 
-The page controls:
+The **Taskbar** page controls:
 
-- **Show Weather** for the weather extension;
-- **Show Network** for live network statistics;
-- **Show Desktop Icons** for icons and files on the desktop;
-- **Show Activities Button** for GNOME's Activities entry.
+- **Size & Monitors:** choose **Compact**, **Standard**, or **Spacious** taskbar size and toggle **Show Taskbar on All Monitors**.
+- **Behavior:** toggle **Automatically hide the taskbar**, **Show taskbar when pointer reaches screen edge**, and **Group apps** (combine multiple windows of one app into a single icon).
+- **Panel Elements & Widgets:** toggle **Show Activities Button**, **Show Weather** (with inline location settings), and **Show Network** (live upload/download speeds).
 
 Turning off a widget disables its GNOME Shell extension for the current user; it does not uninstall the extension. Turning it on makes the extension available again.
 
-When **Show Desktop Icons** is enabled, files in the user's Desktop directory appear on the desktop. Applications can also be pinned to the desktop from the application menu or by placing a trusted `.desktop` launcher in that directory.
+Open **Desktop & Windows** to configure desktop icon visibility (files in your `Desktop` folder and pinned `.desktop` launchers), window title-bar buttons, and related desktop behaviors.
 
-## Change the GDM wallpaper
+## Theme, accent color, and wallpapers
 
-Open **GDM Wallpaper** to choose the image displayed on the sign-in screen. Applying the change requires administrator authentication because the GDM theme is shared by all users.
+Open **Theme & Wallpaper** to switch between **Light** and **Dark** appearance cards (synchronized with the Fluent shell theme), pick one of the nine GNOME accent colors, select an application icon pack, or change the **Desktop Wallpaper** and **Login Screen Wallpaper** (GDM).
 
-Use an image that remains readable behind the login controls. The desktop wallpaper and the GDM wallpaper are separate settings; changing one does not automatically replace the other.
+Applying a login-screen wallpaper requires administrator authentication because the GDM theme is shared by all users. Use an image that remains readable behind the login controls. The desktop wallpaper and the login-screen wallpaper are separate settings; changing one does not automatically replace the other.
 
 ## Light and dark themes in Flatpak applications
 
@@ -59,10 +57,10 @@ If a compatible Flatpak application keeps the old theme, close every window belo
 systemctl --user status theme-sync.service
 ```
 
-## Advanced settings
+## Backup and advanced settings
 
-The **Advanced** page provides shortcuts for the regular wallpaper settings and the GNOME Shell extensions used by the AnduinOS desktop. Use these controls when you need to adjust an extension beyond the common switches exposed on the main pages.
+The **Backup & Advanced** page lets you **Export GNOME settings** to an `.ini` file, **Import GNOME settings** on another session or installation, reset desktop appearance defaults, or jump directly to **GNOME Tweaks** and **Extension Manager** when you need fine-grained control beyond the built-in switches.
 
-If the panel disappears or an extension behaves unexpectedly, reopen AnduinOS Appearance, restore the intended taskbar layout, and verify that the required extension is enabled. Signing out and back in reloads the complete GNOME Shell session.
+If the panel disappears or an extension behaves unexpectedly, reopen AnduinOS Appearance, restore the intended layout under **Desktop Layout**, and verify that the required extension is enabled. Signing out and back in reloads the complete GNOME Shell session.
 
 For advanced launcher-file management, see [Manage App Icons](../../../Skills/System-Management/Manage-App-Icons.md).
