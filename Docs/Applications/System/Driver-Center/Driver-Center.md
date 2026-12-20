@@ -40,6 +40,25 @@ On `amd64` computers with Intel integrated graphics or Intel Arc discrete GPUs, 
 
 For hardware-driver selection, Driver Center only offers drivers reported as suitable by Ubuntu's hardware-driver system (alongside the curated Intel acceleration packages above). It does not download arbitrary installer files from a vendor website.
 
+### Dual-GPU discrete graphics launch (`switcheroo-control`)
+
+On laptops and desktops with both an integrated GPU and a discrete GPU (for example, Intel/AMD + NVIDIA), AnduinOS preinstalls `switcheroo-control` (recommended by `anduinos-desktop-core`) so you can right-click an application in the Start menu, taskbar, GNOME Overview, or desktop icons and choose **Launch using Discrete Graphics Card**, while honoring `.desktop` launchers that set `PrefersNonDefaultGPU=true`.
+
+On single-GPU computers, the menu item stays hidden automatically (`HasDualGpu=false`). The service is standard upstream `switcheroo-control` and can be inspected, used from the terminal, or removed cleanly without affecting Driver Center:
+
+```bash title="Inspect and test dual-GPU offloading with switcherooctl"
+# List detected GPUs and which one is marked default
+switcherooctl list
+
+# Launch a specific application on the discrete GPU from the terminal
+switcherooctl launch glxinfo -B
+
+# Check the D-Bus service powering the right-click menu
+systemctl status switcheroo-control.service
+```
+
+If **Launch using Discrete Graphics Card** does not appear on a dual-GPU system, confirm that `switcheroo-control.service` is active, that `switcherooctl list` reports two GPUs (meaning both kernel graphics drivers loaded properly), and—on older systems upgraded through APT—that the `switcheroo-control` package is installed (`sudo apt install switcheroo-control`).
+
 ## Audio support
 
 The **Audio Support** page checks the firmware, ALSA profiles, kernel modules, and active audio driver used by the computer. If an AnduinOS audio support package is missing, Driver Center can install the known package set for you.
@@ -135,6 +154,7 @@ Privileged actions never run arbitrary shell commands from the GUI; they pass th
 | Recovery Environment (Pro) | `/var/lib/anduinos-recovery-env/volume.json`<br>`/var/lib/anduinos-driver-center/recovery-partition/`<br>`/boot/grub/grub.cfg` | Partition and menu metadata for the independent snapshot recovery boot entry. |
 | Pro license status | `/etc/anduinos/license.json` (read-only) | Read locally by `anduinos-about` (`aosver`). |
 | Printing & packages | `cups.service`, `cups.socket`, `cups-browsed.service`, `ipp-usb.service` | Disabling printing masks services without uninstalling packages; re-enabling unmasks and starts them. |
+| Dual-GPU offload | `switcheroo-control.service` (`switcheroo-control` package) | Recommended by `anduinos-desktop-core`; exposes D-Bus `net.hadess.SwitcherooControl` (`HasDualGpu`) for on-demand discrete GPU launches and can be cleanly removed via `sudo apt remove switcheroo-control`. |
 
 ### Command-Line Equivalents
 
@@ -158,6 +178,10 @@ sudo /usr/libexec/anduinos-driver-center/driver-helper intel-reset
 
 # Inspect or toggle printing services manually
 systemctl status cups.service
+
+# Inspect detected GPUs and dual-GPU offload service
+switcherooctl list
+systemctl status switcheroo-control.service
 ```
 
 ## Troubleshooting

@@ -35,7 +35,7 @@ The **Taskbar** page controls:
 
 Turning off a widget disables its GNOME Shell extension for the current user; it does not uninstall the extension. Turning it on makes the extension available again.
 
-Open **Desktop & Windows** to configure desktop icon visibility (files in your `Desktop` folder and pinned `.desktop` launchers), window title-bar buttons, and related desktop behaviors.
+Open **Desktop & Windows** to configure desktop icons (**Show Desktop Icons**, **Show Home Folder**, **Show Trash**, **Show External Drives**, and **Icon Size**), **Window Buttons** (**Right Side** or **Left Side**), **Center New Windows**, and window tiling (**Show Top Window Layout Menu** and **Prompt for Second Window When Snapping**).
 
 ## Theme, accent color, and wallpapers
 
@@ -62,5 +62,40 @@ systemctl --user status theme-sync.service
 The **Backup & Advanced** page lets you **Export GNOME settings** to an `.ini` file, **Import GNOME settings** on another session or installation, reset desktop appearance defaults, or jump directly to **GNOME Tweaks** and **Extension Manager** when you need fine-grained control beyond the built-in switches.
 
 If the panel disappears or an extension behaves unexpectedly, reopen AnduinOS Appearance, restore the intended layout under **Desktop Layout**, and verify that the required extension is enabled. Signing out and back in reloads the complete GNOME Shell session.
+
+## Advanced Administration, Underlying Settings & Managed Files
+
+AnduinOS Appearance writes no proprietary configuration database—every control maps directly to standard GNOME GSettings schemas, `dconf` keys, or the GDM wallpaper tool so advanced users can inspect, script, or override settings cleanly from the terminal.
+
+### Settings, Schemas & System Files Touched
+
+| Area | Schema / Path | Keys / Files |
+| --- | --- | --- |
+| Color scheme, accent & icons | `org.gnome.desktop.interface` | `color-scheme`, `accent-color`, `gtk-theme`, `icon-theme` |
+| Window buttons & placement | `org.gnome.desktop.wm.preferences`<br>`org.gnome.mutter` | `button-layout` (`:minimize,maximize,close` or `close,minimize,maximize:`)<br>`center-new-windows` |
+| Desktop layout & taskbar | `/org/gnome/shell/extensions/dash-to-panel/`<br>`/org/gnome/shell/extensions/arcmenu/` | `panel-positions`, `panel-sizes`, `panel-element-positions`, `dot-position`, `multi-monitors`, `intellihide`, `intellihide-use-pressure`, `group-apps`, `group-apps-use-launchers`<br>`menu-layout`, `menu-height`, `force-menu-location`, `menu-button-icon-size`, `show-activities-button` |
+| Desktop icons (DING) | `org.gnome.shell.extensions.ding` | `show-home`, `show-trash`, `show-volumes`, `icon-size` (`small`, `standard`, `large`) |
+| Window tiling | `org.gnome.shell.extensions.tiling-assistant` | `enable-layout-picker`, `enable-tiling-popup` |
+| Panel & widget extensions | `org.gnome.shell` | `enabled-extensions`, `disabled-extensions` (manages `dash-to-panel@jderose9.github.com`, `arcmenu@arcmenu.com`, `blur-my-shell@aunetx`, `ding@rastersoft.com`, `simple-weather@romanlefler.com`, `network-stats@gnome.noroadsleft.xyz`) |
+| Login screen (GDM) wallpaper | `/var/lib/anduinos-gdm3-wallpaper/anduinos-theme.gresource` | Updated via `pkexec anduinos-gdm-set-wallpaper --wallpaper <image> --output /var/lib/anduinos-gdm3-wallpaper/anduinos-theme.gresource` |
+| Settings transfer & Flatpak bridge | `~/.config/dconf/user`<br>`theme-sync.service` (user unit) | Export/import dumps or loads `/org/gnome/` as plain INI and saves an automatic pre-import safety backup before **Merge Import** or **Strict Restore**. |
+
+### Command-Line Equivalents
+
+```bash title="Inspect and manage desktop appearance from the terminal"
+# Inspect current theme, accent color, and window buttons
+gsettings get org.gnome.desktop.interface color-scheme
+gsettings get org.gnome.desktop.interface accent-color
+gsettings get org.gnome.desktop.interface gtk-theme
+gsettings get org.gnome.desktop.wm.preferences button-layout
+gsettings get org.gnome.mutter center-new-windows
+
+# Inspect taskbar sizes and enabled GNOME Shell extensions
+dconf read /org/gnome/shell/extensions/dash-to-panel/panel-sizes
+gnome-extensions list --enabled
+
+# Export a readable backup of all GNOME settings
+dconf dump /org/gnome/ > ~/AnduinOS-GNOME-settings.ini
+```
 
 For advanced launcher-file management, see [Manage App Icons](../../../Skills/System-Management/Manage-App-Icons.md).
