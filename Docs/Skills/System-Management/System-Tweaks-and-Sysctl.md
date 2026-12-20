@@ -49,7 +49,9 @@ Desktop installations ship `/etc/sysctl.d/60-anduinos-tweaks.conf` with the foll
 | `net.ipv4.tcp_congestion_control` | `bbr` | Enables BBR congestion control for better throughput and lower latency under packet loss. |
 | `net.ipv4.tcp_fastopen` | `3` | Enables TCP Fast Open for both client and server sockets. |
 | `net.core.rmem_max` / `net.core.wmem_max` | `2500000` | Raises maximum socket receive and send buffer sizes to ~2.5 MB (useful for QUIC/HTTP3 and high-BDP links). |
-| `vm.dirty_background_ratio` / `vm.dirty_ratio` | `5` / `10` | Starts flushing dirty pages earlier so heavy background disk writes do not stall desktop UI responsiveness. |
+| `vm.dirty_background_bytes` / `vm.dirty_bytes` | `67108864` (64 MiB) / `268435456` (256 MiB) | Replaces percentage-based dirty ratios (`vm.dirty_*_ratio = 0`) with fixed byte ceilings so large-RAM machines flush writes steadily instead of stalling desktop UI responsiveness. |
+| `vm.watermark_boost_factor` / `vm.watermark_scale_factor` | `0` / `125` | Disables bursty watermark boosting and keeps slightly more proactive memory reclaim headroom to reduce interactive desktop stutters. |
+| `vm.max_map_count` | `2147483642` | Raises virtual memory mapping limit for modern Steam/Proton games, databases, and large development workloads. |
 | `vm.vfs_cache_pressure` | `50` | Keeps directory and inode caches in memory longer for snappier file browsing and builds. |
 | `vm.swappiness` | `10` | Disk-swap fallback; overridden to `100` by `70-anduinos-swap.conf` when `anduinos-swap-config` (Zram) is installed. |
 | `kernel.apparmor_restrict_unprivileged_userns` | `0` | Allows Electron apps and AppImages to create unprivileged user namespaces without per-app AppArmor profiles. |
@@ -67,6 +69,11 @@ In addition to `60-anduinos-tweaks.conf`, the desktop `anduinos-system-tweaks` p
 
 * **Faster user-session logout/shutdown:** `/usr/lib/systemd/user.conf.d/20-anduinos-shutdown-timeout.conf` sets `DefaultTimeoutStopSec=10s` for desktop user sessions (and a matching drop-in for `spice-vdagentd`) so unresponsive desktop apps do not stall logout or shutdown for 90 seconds. System-level services (`PID 1`) keep the upstream 90-second default.
 * **Btrfs NoCOW for high-write storage:** `/usr/lib/tmpfiles.d/20-anduinos-btrfs-nocow.conf` applies `chattr +C` (without creating missing directories) to `/var/lib/libvirt/images`, `/var/tmp`, `/var/lib/postgresql`, `/var/lib/mariadb`, and `/var/lib/mysql` on Btrfs filesystems, while leaving container image stores and user home directories on standard copy-on-write.
+* **Per-device I/O schedulers:** `/usr/lib/udev/rules.d/60-anduinos-io-scheduler.rules` selects `none` for NVMe drives, `mq-deadline` for non-rotational SATA/SCSI/MMC flash drives, and `bfq` for rotational HDDs to preserve desktop responsiveness under heavy disk I/O.
+* **Background maintenance throttling:** systemd drop-ins lower `CPUWeight=20` and `IOWeight=20` (with `Nice=10` for `apt-daily`, `apt-daily-upgrade`, and `dpkg-db-backup`, and preserving `Nice=19` / idle I/O class for `man-db`) so unattended maintenance stays out of the way of foreground apps.
+* **Persistent `journald` disk cap:** `/usr/lib/systemd/journald.conf.d/20-anduinos.conf` sets `SystemMaxUse=1000M` so system logs do not grow unbounded on small disks.
+* **Wine/Proton `ntsync` autoload (AnduinOS 2.0.8+ / 2.1.2+):** `/usr/lib/modules-load.d/anduinos-ntsync.conf` loads the kernel `ntsync` module at boot on Resolute/Stonking kernels so `/dev/ntsync` is immediately available to unprivileged Wine/Proton games.
+* **Wi-Fi regulatory domain (separate package):** automatic timezone-based Wi-Fi regulatory domain configuration is shipped in its own removable package, `anduinos-network-tweaks`, and managed in [Control Panel → Wireless Region](../../Applications/System/Control-Panel/Control-Panel.md#wireless-region).
 
 ## Server profile (`anduinos-system-tweaks-server`)
 
@@ -76,7 +83,10 @@ For headless or server workloads, `anduinos-system-tweaks-server` replaces `andu
 |---|---|---|
 | `vm.swappiness` *(fallback)* | `10` | `60` |
 | `vm.vfs_cache_pressure` | `50` | `100` |
-| `vm.dirty_background_ratio` / `vm.dirty_ratio` | `5` / `10` | `10` / `20` |
+| `vm.dirty_background_bytes` / `vm.dirty_bytes` | `64 MiB` / `256 MiB` (`ratio = 0`) | *(uses ratio `10` / `20`)* |
+| `vm.watermark_boost_factor` / `vm.watermark_scale_factor` | `0` / `125` | *(kernel default)* |
+| `vm.max_map_count` | `2147483642` | *(kernel default)* |
+| `vm.dirty_background_ratio` / `vm.dirty_ratio` | `0` / `0` *(byte ceilings active)* | `10` / `20` |
 | `net.core.somaxconn` | *(kernel default)* | `4096` |
 | `fs.file-max` / `fs.aio-max-nr` | *(kernel default)* | `2097152` / `2097152` |
 | `kernel.apparmor_restrict_unprivileged_userns` | `0` *(Electron/AppImage compatible)* | `1` *(strict AppArmor restriction)* |
