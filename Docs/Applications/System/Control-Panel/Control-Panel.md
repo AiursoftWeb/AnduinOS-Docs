@@ -47,6 +47,8 @@ Open **Network and Internet → Wireless Region** in Control Panel (or search fo
 - **Firmware-managed adapters:** Some modern Wi-Fi adapters (such as Intel `iwlwifi` with Location Aware Regulatory, shown as `phy#0 (self-managed)` in `iw reg get`) determine their regulatory domain in firmware or from nearby access points. Control Panel detects these adapters and displays a notice: changing the setting updates the system global domain, while the adapter may continue enforcing its hardware-detected region.
 - **Independent package:** `anduinos-network-tweaks` is recommended rather than required by the desktop metapackage. You can remove it independently with `sudo apt remove anduinos-network-tweaks` without affecting Control Panel or desktop settings. On systems upgraded from earlier releases via `apt upgrade` (where newly added `Recommends` packages are not installed automatically), **Wireless Region** displays an inline **Install** banner so you can enable it in one click.
 
+For the full list of installed/generated files, CLI diagnostics (`iw reg get`, `systemctl`, `journalctl`), manual `/etc/iw-regdomain` administration, and clean removal verification, see [Wi-Fi Regulatory Domain](../../../Skills/System-Management/Wi-Fi-Regulatory-Domain.md).
+
 ## Voice Typing
 
 Voice Typing is an optional, local speech-to-text feature for AnduinOS 2. Open **AI Stack → Voice Typing** in Control Panel, or search for **Voice Typing**.

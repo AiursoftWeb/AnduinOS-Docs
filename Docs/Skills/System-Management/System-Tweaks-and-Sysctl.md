@@ -73,7 +73,7 @@ In addition to `60-anduinos-tweaks.conf`, the desktop `anduinos-system-tweaks` p
 * **Background maintenance throttling:** systemd drop-ins lower `CPUWeight=20` and `IOWeight=20` (with `Nice=10` for `apt-daily`, `apt-daily-upgrade`, and `dpkg-db-backup`, and preserving `Nice=19` / idle I/O class for `man-db`) so unattended maintenance stays out of the way of foreground apps.
 * **Persistent `journald` disk cap:** `/usr/lib/systemd/journald.conf.d/20-anduinos.conf` sets `SystemMaxUse=1000M` so system logs do not grow unbounded on small disks.
 * **Wine/Proton `ntsync` autoload (AnduinOS 2.0.8+ / 2.1.2+):** `/usr/lib/modules-load.d/anduinos-ntsync.conf` loads the kernel `ntsync` module at boot on Resolute/Stonking kernels so `/dev/ntsync` is immediately available to unprivileged Wine/Proton games.
-* **Wi-Fi regulatory domain (separate package):** automatic timezone-based Wi-Fi regulatory domain configuration is shipped in its own removable package, `anduinos-network-tweaks`, and managed in [Control Panel → Wireless Region](../../Applications/System/Control-Panel/Control-Panel.md#wireless-region).
+* **Wi-Fi regulatory domain (separate package):** automatic timezone-based Wi-Fi regulatory domain configuration is shipped in its own removable package, `anduinos-network-tweaks`, managed in [Control Panel → Wireless Region](../../Applications/System/Control-Panel/Control-Panel.md#wireless-region) and documented in full in [Wi-Fi Regulatory Domain](Wi-Fi-Regulatory-Domain.md).
 
 ## Server profile (`anduinos-system-tweaks-server`)
 
