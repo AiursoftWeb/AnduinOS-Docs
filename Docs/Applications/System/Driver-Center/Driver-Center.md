@@ -67,6 +67,16 @@ Ordinary updates do not forcibly replace Ubuntu's signed bootloader in the backg
 
 Signing readiness is not a hardware functionality test. A signed module may still need a restart, device pairing, or hardware-specific configuration.
 
+## Disk encryption
+
+On installations with disk encryption enabled, the **Disk Encryption** page reports encryption status for system files, personal files (Home), and swap, and provides management controls under **Unlock credentials**:
+
+- **Boot unlock keyboard layout:** Choose between the firmware default (usually US) or a supported European pre-boot layout (`de`, `fr`, `gb`, `it`). When a non-US layout is selected, the boot menu still offers a firmware-keyboard fallback with inline US key-mapping hints.
+- **Boot unlock interface:** Switch between **Graphical** and **Text mode (compatibility)** if older UEFI firmware renders a blank screen at the disk password prompt. Changing this setting updates `/boot/efi/EFI/AnduinOS/unlock-grubenv` (and `/boot/efi/EFI/BOOT/unlock-grubenv` when present) and synchronizes **Control Panel → Startup and Boot → Boot display**.
+- **Password and emergency recovery key actions:** Change your disk password, replace the emergency recovery key, or reset a forgotten disk password using the recovery key.
+
+On unencrypted installations, **Boot unlock interface** and credential controls are hidden to keep the page uncluttered. See [GRUB Display Modes](../../../Skills/System-Management/GRUB-Display-Modes.md#encrypted-uefi-disk-unlock-automatic-text-fallback-and-manual-controls) for automatic blank-screen recovery, the `Shift` hotkey, and command-line inspection.
+
 ## Device firmware
 
 The **Device Firmware** page uses the system `fwupd` service. It lists supported devices, refreshes firmware metadata, installs available updates, reports progress, and records update history.
