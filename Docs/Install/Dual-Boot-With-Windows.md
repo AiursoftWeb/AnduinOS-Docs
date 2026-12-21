@@ -57,58 +57,47 @@ some firmware or bootloader changes. Keep that key available.
 
 ## One physical disk
 
-The guided coexistence procedure below preserves existing partitions and uses
-only space that is **already unallocated**. It deliberately does not shrink or
-move the Windows filesystem.
+When the AnduinOS installer detects Windows on a UEFI/GPT disk, it adds a dedicated **Install alongside Windows** option on the storage strategy screen (disks without Windows keep the standard three options).
 
-!!! note "Guided coexistence versus manual partitioning"
+### Option A: Use existing unallocated space (safest on one disk)
 
-    These instructions use guided coexistence, not the manual partition editor. Prepare unallocated space in Windows before starting the installer.
+If you already freed unallocated space in Windows Disk Management (**25 GiB minimum**, **50 GiB or more recommended**), **Install alongside Windows** detects that space automatically and installs AnduinOS without touching any Windows partition.
 
 1. Back up all important data and the BitLocker recovery key.
-2. Finish pending Windows updates.
-3. Disable Windows Fast Startup and hibernation. From an Administrator command
-   prompt, you can disable hibernation with:
+2. Disable Windows Fast Startup and hibernation from an Administrator terminal:
 
 ```powershell title="Windows Administrator terminal"
 powercfg /h off
 ```
 
-4. Suspend BitLocker protection before resizing partitions or changing the
-   boot configuration. Do not proceed unless you can recover the Windows disk
-   with its recovery key.
-5. Open **Disk Management** in Windows, right-click the Windows partition
-   (usually `C:`), and select **Shrink Volume**.
-6. Reserve space for AnduinOS: **25 GiB minimum**, **50 GiB or more recommended**
-   for normal use. Leave the result as **Unallocated**. Do not create or format
-   a new Windows volume in that space.
-7. Fully shut down Windows, then boot the AnduinOS installation media in UEFI
-   mode.
-8. Select the Windows disk, choose **Advanced: Install Alongside**, and select
-   the prepared unallocated extent. Review every disk and partition shown on
-   the confirmation page before starting installation.
+3. Suspend BitLocker protection before resizing partitions or changing boot entries.
+4. Open **Disk Management** in Windows, right-click `C:`, choose **Shrink Volume**, and leave the reclaimed space **Unallocated** (do not format it).
+5. Fully shut down Windows (`shutdown /s /t 0`), boot the AnduinOS USB in UEFI mode, select the Windows disk, and choose **Install alongside Windows**.
+6. Verify the live partition bar shows your Windows partitions untouched and AnduinOS placed in the unallocated space, then click **Next**.
 
-### If the storage lists are disabled
+### Option B: Guided NTFS shrink inside the installer
 
-If **Unallocated space** displays `(None)`, the installer has not found a safe
-extent large enough for AnduinOS. The EFI System Partition list consequently
-remains unavailable as well.
+If no large unallocated space exists yet, **Install alongside Windows** runs a read-only safety check (`ntfsresize --info`) on the primary Windows NTFS volume (automatically skipping the small WinRE recovery partition):
 
-Return to Windows Disk Management and confirm that the space is genuinely
-shown as **Unallocated**, rather than as a new partition or volume. Then fully
-shut down Windows, return to the installer, and select **Rescan and Reselect
-Disk**.
+- **Strict safety gates:** If BitLocker / Device Encryption is active, Windows is hibernated or Fast Startup is enabled, the NTFS volume is unclean (needs `chkdsk`), or shrinking would require unsafe MFT metadata relocation, the installer **refuses to shrink** and displays step-by-step repair instructions. There is no force-continue bypass.
+- **Single-slider split:** When every check passes, the installer shows a single slider with a live `Windows · AnduinOS` readout and proportional disk preview bar. You must explicitly confirm that your files are backed up before **Next** becomes enabled.
+- **Need full control?** Click **Open Advanced Partitioning** at any time to switch to the manual partition editor (which also supports resizing plain NTFS/ext4 volumes and inspecting exact MiB offsets).
 
-The guided coexistence path also requires UEFI boot, a GPT disk, stable
-partition identities, and a supported storage layout. It will refuse to
-continue if a target partition is mounted or if the disk uses an unsupported
-mapper, array, or nested block-device layout. This refusal is intentional: the
-installer does not provide a force-continue option around storage safety
-checks.
+## How It Works Under the Hood (For Power Users)
 
-If the lists remain unavailable, save the installer log and include it with a
-screenshot of the complete Windows Disk Management layout when requesting
-support.
+**Install alongside Windows** is a thin guided frontend that generates a standard `ManualStorageSelection` and passes through the exact same validation, write-set, ESP conflict check, and executor pipeline as Advanced Partitioning:
+
+- **Partition layering & ESP reuse:**
+  - Reuses the existing healthy Windows EFI System Partition without formatting it. AnduinOS installs its signed shim and GRUB under `/boot/efi/EFI/AnduinOS/` while leaving `/boot/efi/EFI/Microsoft/Boot/bootmgfw.efi` untouched.
+  - Preserves the Microsoft Reserved Partition (MSR) and Windows Recovery Environment (WinRE) untouched.
+  - Carves an automatic Swap partition (according to RAM/disk policy) and a Btrfs root partition (`@root` and `@home` subvolumes) inside the unallocated or newly reclaimed space.
+- **Files & firmware entries written:**
+  - `/etc/fstab` mounts the reused ESP at `/boot/efi` and the new Btrfs subvolumes at `/` and `/home`.
+  - `/etc/adjtime` is set to `LOCAL` when Windows Boot Manager is detected, keeping clocks aligned across both OSes.
+  - Registers an `AnduinOS` UEFI NVRAM boot entry pointing to `\EFI\AnduinOS\shimx64.efi` (or `shimaa64.efi` on ARM64) and generates a direct UEFI `BootNext` Windows handoff entry in GRUB so booting Windows does not chainload through GRUB or disturb BitLocker TPM measurements.
+- **Recovery & removal:**
+  - You can always boot Windows directly from your motherboard's UEFI boot menu (`F12` / `F8` / `Esc`) at any time.
+  - To remove AnduinOS later, boot into Windows, delete only the Linux Swap and Btrfs partitions in Disk Management, remove `/EFI/AnduinOS` from the ESP if desired, and set `Windows Boot Manager` first in UEFI firmware settings.
 
 ## Hardware Clock (RTC)
 
