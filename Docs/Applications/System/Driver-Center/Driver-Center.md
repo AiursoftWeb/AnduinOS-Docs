@@ -75,15 +75,24 @@ The **Printing Support** page reports whether printing is enabled, whether CUPS 
 
 The **Printing available on this computer** switch controls the printing services without uninstalling them. Turn it off only if you do not use printing and want the services disabled. Legacy printer drivers and scanning tools are optional on computers that use modern driverless IPP printers.
 
-## Xbox controllers
+## Xbox controllers and universal controller permissions
 
-The **Xbox Controller Support** page manages the optional xpadneo driver used by newer Xbox Bluetooth controllers.
+The **Xbox Controller Support** page manages two complementary layers of game-controller support:
+
+* **Xbox Bluetooth driver (`anduinos-xbox-controller-driver` / `xpadneo`):** Optional DKMS kernel module improving Bluetooth mapping, rumble, battery reporting, and compatibility for modern Xbox controllers. After installing or changing this driver, restart the computer; if a previously paired controller behaves incorrectly, remove it from Bluetooth settings and pair it again. When Secure Boot is enabled, the DKMS module must be signed by a certificate enrolled in the machine's MOK trust store—Driver Center checks this before installing and directs you to **Secure Boot** when action is needed.
+* **Universal controller permissions (`steam-devices`):** Preinstalled by default via `anduinos-desktop` (and also recommended by `anduinos-xbox-controller-driver`). This lightweight upstream Debian/Ubuntu udev-rules package installs only `/usr/lib/udev/rules.d/60-steam-input.rules` and `/usr/lib/udev/rules.d/60-steam-vr.rules`—it does not install Steam itself, runs zero background daemons, and requires no kernel module or Secure Boot signing. These rules grant the active local desktop session (`TAG+="uaccess"`) raw HID and `/dev/uinput` access for PlayStation, Nintendo Switch, Valve, VR, and third-party controllers, and allow Flatpak Steam (`com.valvesoftware.Steam`) to start without prompting users to install `steam-devices` via APT.
 
 ![Xbox controller support](images/driver-center-xbox.png)
 
-After installing or changing the driver, restart the computer. If a previously paired controller behaves incorrectly, remove it from Bluetooth settings and pair it again.
+### Managing and opting out
 
-When Secure Boot is enabled, the controller driver must also be signed by a certificate enrolled in the machine's MOK trust store. Driver Center checks this before installing the driver and directs you to the Secure Boot page when action is needed.
+Because `steam-devices` is installed as a `Recommends` package, users who install Valve's standalone `steam-launcher` `.deb` have `steam-devices` seamlessly replaced by `steam-launcher`'s equivalent rules (and Driver Center recognizes both packages as installed). Users who prefer not to grant active console sessions `/dev/uinput` or raw HID controller access can remove it without affecting `anduinos-desktop`:
+
+```bash
+sudo apt remove steam-devices
+```
+
+If it is ever removed manually, Driver Center's **Home** page remains green (**All Systems Ready**), while the **Universal controller permissions** card on this page offers a one-click **Install Rules** button to restore only `steam-devices` without installing the Xbox DKMS driver.
 
 ## Secure Boot and driver signing
 
