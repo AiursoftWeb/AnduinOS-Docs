@@ -2,7 +2,7 @@
 
 !!! note "Check the current firewall state"
 
-    Run `sudo ufw status verbose` before changing settings. The firewall can be disabled on a fresh installation; previous configuration or setup choices may change its state. The screenshot below shows an enabled firewall.
+    Run `sudo ufw status verbose` before changing settings. The firewall can be disabled on a fresh installation; previous configuration or setup choices may change its state. The screenshots below show an enabled firewall.
 
 !!! danger "Do Not Lock Out Your SSH Session"
 
@@ -31,32 +31,41 @@ For most users, the easiest way to manage your firewall without touching the com
 
 The Welcome Center will securely enable the firewall in the background.
 
-To configure local discovery, open **Control Panel → Network and Internet → Firewall** and use **Local Network Discovery (mDNS)**.
+To configure local discovery, open **Control Panel → Network and Internet → Firewall** and use **Local Network Discovery (mDNS)** on the **Overview** page.
 
 ## (Recommended) Advanced Configuration via Firewall App
 
-While the Welcome Center provides a convenient on/off switch, you will often need to create specific rules (such as allowing SSH, or opening a port for a web server). For this, AnduinOS includes a dedicated, user-friendly graphical application called **Firewall** (based on `ufwall-gtk`).
+While the Welcome Center provides a convenient on/off switch, you will often need to create specific rules (such as allowing SSH, or opening a port for a web server), inspect live connections, or review listening ports and blocked events. For this, AnduinOS includes a dedicated graphical application called **Firewall** (`anduinos-ufwall-gtk`), organized into two sidebar groups:
 
-1. Open your application menu and search for **Firewall**.
-   *(If it's not installed, you can easily install it via the App Store or terminal: `sudo apt install anduinos-ufwall-gtk`)*.
-2. Enter your password to unlock the interface.
-3. Open **Status** and turn the **Firewall** switch on. If you are working remotely, allow your actual SSH port as described above first.
+- **Protection:** **Overview**, **Rules**, and **Profiles**
+- **Monitoring:** **Live Traffic** and **Ports & Logs**
 
-![Firewall Status page with the Firewall switch on and Active status](images/firewall-active-status.png){ width=840 }
+1. Open your application menu and search for **Firewall** (or launch it from **Control Panel → Network and Internet → Firewall**).
+   *(If it is not installed, install it from the App Store or terminal: `sudo apt install anduinos-ufwall-gtk`.)*
+2. Enter your password when prompted to authorize read-only firewall inspection.
+3. On **Overview**, turn the top **Protection Spotlight** switch on. If you are working remotely, allow your actual SSH port as described above first.
 
-The top **Firewall** switch is on and its status reads **Active**. The example uses **Incoming: Deny** and **Outgoing: Allow** under **Default Policies**. **Local Network Discovery (mDNS)** has its own switch; changing it is separate from turning firewall filtering on or off. **Log Level: Off** refers to logging, not firewall status.
+![AnduinOS Firewall Overview page showing Protected status, summary KPI cards, Default Policies, mDNS, and Log Level](images/firewall-active-status.png){ width=840 }
 
-### Allow a service or add a rule
+- **Protection Spotlight:** Shows **Protected** (emerald green) when UFW is active and default incoming traffic is denied or rejected. If UFW is active while **Incoming** is set to **Allow**, the spotlight and sidebar status pill downgrade to an amber **Permissive Incoming** warning so you can spot an overly open policy immediately.
+- **Summary cards:** Click **Active Rules**, **Listening Ports**, or **Blocked Events** to jump directly to the corresponding section. When UFW is off, **Active Rules** and **Blocked Events** display **Inactive** instead of stale counts.
+- **Default Policies:** Sets how traffic is handled when no custom rule matches (typically **Incoming: Deny** and **Outgoing: Allow**). Switching **Outgoing** to **Deny** or **Reject** asks for confirmation first to prevent accidental loss of network connectivity.
+- **Local Network Discovery (mDNS):** Managed independently of UFW filtering via Avahi.
+- **Logging:** Controls UFW kernel log verbosity (`Off`, `Low`, `Medium`, `High`, `Full`) without changing whether the firewall itself is active.
 
-Open **Profiles** and turn on **OpenSSH** if this computer should accept SSH connections. Open **Rules** to review the resulting rules or choose **Add Rule** for a specific service. The ports shown below are examples, not rules every computer needs.
+### Allow a service or manage rules
 
-![AnduinOS Firewall Rules Page](images/ufwall-gtk-add-rule.png){ width=840 }
+- Open **Profiles** to toggle predefined application profiles (such as **OpenSSH**, **Samba**, or **Warpinator**). Use the search bar to filter by application name, port number (for example `22` or `445`), or description, or use **Quick Allow Port** at the top to open custom ports or port ranges directly.
+- Open **Rules** to search, add, edit, or remove individual UFW rules. The sidebar rule and enabled-profile counts stay synchronized whenever rules change.
 
-### Inspect network activity
+![AnduinOS Firewall Rules page showing searchable UFW rules with edit and delete actions](images/ufwall-gtk-add-rule.png){ width=840 }
 
-Open **Audit** to inspect current network activity. Use the direction and protocol filters above the process list to focus on a connection you are troubleshooting.
+### Inspect live traffic, listening ports, and blocked logs
 
-![AnduinOS Firewall Network Audit](images/ufwall-gtk-main.png){ width=840 }
+- Open **Live Traffic** to watch real-time per-process network activity with a unified color scheme (emerald green for **Upload**, blue for **Download**), a responsive search and direction/protocol filter bar, domain resolution toggle, pause control, and one-click IP blocking (with confirmation and an **Undo** toast).
+- Open **Ports & Logs** to review active local **Listening Ports** (port, protocol, bind address, and process), **Top Blocked Connections**, **Top Blocked Ports**, and **Recent Blocked Events** (newest first).
+
+![AnduinOS Firewall Live Traffic page with real-time upload/download graph and per-process connections](images/ufwall-gtk-main.png){ width=840 }
 
 See [Enable SSH](./Enable-SSH.md) for instructions on controlling the SSH listener through GNOME Settings. A firewall rule permits traffic but does not start SSH by itself.
 
@@ -73,7 +82,7 @@ Which connections are allowed depends on the configured rules and policies. Enab
 
 ## Turn off the firewall and confirm its status
 
-To disable filtering, open **Firewall → Status** and turn off the top **Firewall** switch, shown on in the example above. Authenticate if requested. Use this main switch rather than the separate mDNS switch. In a terminal, the equivalent is:
+To disable filtering, open **Firewall → Overview** and turn off the top **Protection Spotlight** switch. Authenticate if requested. Use this main switch rather than the separate mDNS switch. In a terminal, the equivalent is:
 
 ```bash
 sudo ufw disable
