@@ -4,11 +4,16 @@
 
     Why AI is an AnduinOS verified app and it runs awesome on AnduinOS, with easy installation and automatic updates.
 
-`anduinos-why-ai` is a **zero-daemon, 100% offline CLI AI tool** built into AnduinOS 2.0+. Powered by `llama.cpp` and shipping with a pre-tuned Google Gemma 4 E2B (Q4_K_M) model, it delivers private, on-device AI inference with no internet connection, no background services, and zero privacy risk.
+`anduinos-why-ai` is an optional **zero-daemon, 100% offline on-device AI tool** for AnduinOS 2.0+. Powered by `llama.cpp` and shipping with a pre-tuned Google Gemma 4 E2B (Q4_K_M) model, it delivers private, local AI inference with no internet connection, no background services, and zero privacy risk.
+
+Looking for AnduinOS's other on-device AI tools? See [Control Panel — On-device AI](../../System/Control-Panel/Control-Panel.md#on-device-ai) for **Offline Voice Typing** and **Bash Command Predictions**.
 
 ## Install Why AI
 
-Why AI is available in the AnduinOS repository. Install it with:
+You can enable Why AI either graphically from Control Panel or from Terminal:
+
+- **Control Panel (recommended):** Open **Control Panel → AI Stack → On-device AI** and enable **Why AI** to download and install the local model and runtime automatically.
+- **Terminal:** Install the package directly from the AnduinOS repository:
 
 ```bash
 sudo apt install anduinos-why-ai

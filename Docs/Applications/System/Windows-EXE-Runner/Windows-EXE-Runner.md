@@ -2,6 +2,10 @@
 
 Windows EXE Runner lets you open compatible Windows `.exe` programs and `.msi` installers from Files. It validates that the selected file is a real Windows executable, prepares a Bottles compatibility environment when needed, and then launches the program in a reusable bottle named **Default**.
 
+!!! info "Built into AnduinOS 2 — no separate download needed"
+
+    Windows EXE Runner is preinstalled as part of AnduinOS 2 (there is no standalone installer to download from this page). To use it, simply double-click any `.exe` or `.msi` file in **Files**—on first launch, AnduinOS will offer to download and configure Bottles automatically.
+
 This is a compatibility feature, not a Windows virtual machine. Some programs work well, some need manual Bottles configuration, and software that depends on Windows kernel drivers or unrestricted hardware access may not work correctly.
 
 ## Open a Windows program

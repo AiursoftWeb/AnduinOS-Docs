@@ -28,6 +28,7 @@ Use these entries to configure the corresponding feature:
 | APT mirrors, Flathub source, and system package updates | Programs → Software Source |
 | Default operating system, boot menu wait time, and GRUB display mode | System and Security → Startup and Boot |
 | Desktop memory protection and foreground application priority | System and Security → Virtual Memory Settings, then its **Memory Protection** tab |
+| On-device local AI (`Why AI`) | AI Stack → On-device AI |
 | Bash command suggestions | AI Stack → Bash Command Predictions |
 | Offline voice input | AI Stack → Voice Typing |
 | Local Network Discovery (mDNS) | Network and Internet → Firewall, then its mDNS setting |
@@ -48,6 +49,14 @@ Open **Network and Internet → Wireless Region** in Control Panel (or search fo
 - **Independent package:** `anduinos-network-tweaks` is recommended rather than required by the desktop metapackage. You can remove it independently with `sudo apt remove anduinos-network-tweaks` without affecting Control Panel or desktop settings. On systems upgraded from earlier releases via `apt upgrade` (where newly added `Recommends` packages are not installed automatically), **Wireless Region** displays an inline **Install** banner so you can enable it in one click.
 
 For the full list of installed/generated files, CLI diagnostics (`iw reg get`, `systemctl`, `journalctl`), manual `/etc/iw-regdomain` administration, and clean removal verification, see [Wi-Fi Regulatory Domain](../../../Skills/System-Management/Wi-Fi-Regulatory-Domain.md).
+
+## On-device AI
+
+AnduinOS 2 groups its private, local AI features under **AI Stack** in Control Panel—all running on your own hardware without cloud accounts or background daemons:
+
+- **On-device AI (`Why AI`)**: Open **AI Stack → On-device AI** (or search for **On-device AI**) to toggle the local [Why AI](../../Development/Why-AI/Why-AI.md) assistant (`anduinos-why-ai`), powered by `llama.cpp` with a bundled Google Gemma 4 E2B model. Turning it on downloads and installs the package automatically (this can take several minutes depending on your connection); once installed, run `why` in Terminal or start a local OpenAI-compatible server with `why -s`.
+- **Bash Command Predictions**: Open **AI Stack → Bash Command Predictions** to configure local terminal command suggestions. See [Bash Command Suggestions](../Bash-Command-Suggestions/Bash-Command-Suggestions.md).
+- **Voice Typing**: Open **AI Stack → Voice Typing** to install and configure offline speech-to-text, described below.
 
 ## Voice Typing
 

@@ -5,7 +5,7 @@
 Standard **AnduinOS 2** remains free, open-source software (GPLv3) with the full desktop environment, built-in applications, ordinary security and software updates, Btrfs snapshots, factory reset, online scrub, and Secure Boot. Both **AnduinOS 2** and **AnduinOS 2 Pro** use the **exact same ISO image**—you do not need a separate download or an account to install AnduinOS.
 
 [Explore AnduinOS Pro](https://www.anduinos.com/pro){ .md-button .md-button--primary }
-[License Center](https://licenses.anduinos.com/){ .md-button }
+[Licensing Center](https://licenses.anduinos.com/){ .md-button }
 
 ## What AnduinOS 2 Pro Includes
 
@@ -52,9 +52,9 @@ Get direct help with installing, activating, updating, and using official, unmod
 - **Extensions**: Purchasing again under the same AIURSOFT account automatically extends your official support period by one additional year (without stacking same-year ticket quotas).
 - **Scope**: Official support covers official, unmodified AnduinOS packaging and does not guarantee resolving every issue, adding new features, or covering third-party software outside official AnduinOS packaging.
 
-## Feature Comparison
+## Free vs. Pro Comparison
 
-Both editions share the same free ISO image and core open-source desktop experience:
+Standard **AnduinOS 2** is free and open source forever (GPLv3); **AnduinOS 2 Pro** is an optional add-on tier (currently free to try for 30 days via the [Public Preview](#30-day-pro-public-preview)). Both editions share the same free ISO image and core open-source desktop experience:
 
 | Feature | AnduinOS 2 | AnduinOS 2 Pro |
 | --- | :---: | :---: |

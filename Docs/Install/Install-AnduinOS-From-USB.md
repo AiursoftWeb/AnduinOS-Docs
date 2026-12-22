@@ -89,9 +89,12 @@ The installer also creates the required boot and Swap layout. Swap size is selec
 
 ### Keep another operating system
 
-The advanced coexistence route uses existing **unallocated space** and, on UEFI systems, a suitable EFI System Partition. It does not shrink Windows for you.
+The advanced coexistence route installs into existing **unallocated space** and, on UEFI systems, an existing EFI System Partition. It does not shrink Windows or another Linux distribution's partitions for you automatically.
 
-If **Unallocated space** or **EFI System Partition** displays **(None)**, the installer has not found a safe candidate. Go back instead of forcing the operation. Finish pending Windows maintenance, create genuine unallocated space using an appropriate partitioning tool, verify the EFI layout, and select **Rescan and Reselect Disk**. The detailed risks and preparation steps are in [Dual Boot with Windows](./Dual-Boot-With-Windows.md).
+- **Dual-booting with Windows:** Finish pending Windows maintenance, create genuine unallocated space from Windows Disk Management, verify the EFI layout, and select **Rescan and Reselect Disk**. See [Dual Boot with Windows](./Dual-Boot-With-Windows.md) for the complete preparation checklist and risks.
+- **Dual-booting with another Linux distribution:** The same rule applies—either install AnduinOS onto a **separate physical disk** (strongly recommended), or shrink your existing Linux partition offline first (for example from a Live USB) to leave at least **25 GiB** (50 GiB+ recommended) of unallocated space, then choose the coexistence route and verify the existing EFI System Partition is detected. You can switch between Linux installations from GRUB or your computer's UEFI boot menu; if you use a custom partition layout, confirm the exact target partitions carefully on the **Review** page before clicking **Install**.
+
+If **Unallocated space** or **EFI System Partition** displays **(None)**, the installer has not found a safe candidate. Go back instead of forcing the operation, prepare genuine unallocated space, and select **Rescan and Reselect Disk**.
 
 !!! warning "Prefer separate physical disks"
 
