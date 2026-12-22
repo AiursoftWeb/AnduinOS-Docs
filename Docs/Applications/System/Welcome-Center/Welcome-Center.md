@@ -37,9 +37,9 @@ The switches change real system or user settings; they are not merely preference
 
 ## Verify Secure Boot trust
 
-When Secure Boot is enabled, the Welcome Center shows the machine's signing and enrollment state.
+Secure Boot trust verification and MOK certificate management now live permanently in **Driver Center → Secure Boot** (see the [Driver Center Guide](../Driver-Center/Driver-Center.md)).
 
-![Secure Boot trust fully established in AnduinOS Welcome Center](images/welcome-center/secure-boot-trust.png)
+![Secure Boot trust fully established in AnduinOS Driver Center](../Driver-Center/images/driver-center-secure-boot.png)
 
 A healthy state confirms that:
 
@@ -50,7 +50,6 @@ A healthy state confirms that:
 
 If enrollment or repair is still needed, follow the actions offered on this page and complete the firmware-side enrollment during restart. See the [Secure Boot Guide](../../../Install/First-Boot-For-Secure-Boot.md) for the exact MOK process.
 
-The page is omitted when Secure Boot is known to be disabled or unsupported. Its absence does not mean Welcome Center failed to detect the rest of the system.
 
 ## Finish or return later
 
