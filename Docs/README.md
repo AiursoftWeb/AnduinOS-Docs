@@ -37,6 +37,7 @@ After installing AnduinOS, you may want to review the following guides:
 * [Update your system](./Install/Update-Your-System.md)
 * [Update firmware](./Install/Upgrade-Firmware.md)
 * [Configure power settings](./Install/Configure-Power-Settings.md)
+* [Try On-device AI (Why AI & Offline Voice Typing)](./Applications/System/Control-Panel/Control-Panel.md#on-device-ai)
 * [Install applications](./Applications/Introduction.md)
 
 ## How to install applications on AnduinOS?
@@ -64,7 +65,7 @@ AnduinOS 2 is developed across a layered architecture. Pick the repository that 
 
 To discuss with other AnduinOS users or follow project updates, join our community and official channels:
 
-* [AnduinOS Official Website](https://www.anduinos.com/) · [Under the Hood](https://www.anduinos.com/under-the-hood) · [AnduinOS Pro](https://www.anduinos.com/pro) · [License Center](https://licenses.anduinos.com/)
+* [AnduinOS Official Website](https://www.anduinos.com/) · [Under the Hood](https://www.anduinos.com/under-the-hood) · [AnduinOS Pro](https://www.anduinos.com/pro) · [Licensing Center](https://licenses.anduinos.com/)
 * [Official News & Updates](https://news.aiursoft.com/)
 * [Discord](https://discord.gg/YGBzvmyBrR)
 * [GitHub Discussions](https://github.com/Anduin2017/AnduinOS/discussions)

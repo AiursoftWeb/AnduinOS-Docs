@@ -67,11 +67,15 @@ Alternatively, advanced macOS users can use the built-in `dd` command in the Ter
 
 ---
 
-If you frequently install operating systems or want to keep your USB drive usable for normal file storage while still being bootable, **Ventoy** is highly recommended.
+If you frequently test multiple operating systems or want to keep a USB drive usable for normal file storage while still bootable, [Ventoy](https://www.ventoy.net/) lets you copy ISO files directly onto a Ventoy-formatted drive without re-flashing each time.
+
+!!! warning "Ventoy and UEFI Secure Boot"
+
+    Ventoy uses its own custom boot chain rather than booting the AnduinOS ISO directly. On UEFI computers with **Secure Boot** enabled, Ventoy often fails to boot unless you either **disable Secure Boot** in firmware or enroll Ventoy's separate MOK key—which weakens Secure Boot security and adds extra boot-time steps.
+
+    If you plan to keep **Secure Boot enabled** (recommended for AnduinOS 2 and required for full Secure Boot protection with Disk Encryption), flash the ISO directly using **Rufus (`dd` mode)**, **Impression**, **BalenaEtcher**, or **`dd`** instead of Ventoy.
 
 1. Install [Ventoy](https://www.ventoy.net/) onto your USB drive.
 2. Once installed, your USB drive will have an empty partition.
 3. Simply **copy and paste** the AnduinOS ISO file directly into the USB drive as a normal file.
 4. Boot from the USB drive, and Ventoy will present a menu allowing you to choose the AnduinOS ISO to boot from.
-
-This method completely avoids the need to repeatedly flash or wipe your USB drive!

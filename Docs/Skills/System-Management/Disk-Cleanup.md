@@ -44,6 +44,26 @@ sudo apt autoremove
 
 Do not add `-y` or manually delete kernel files. APT transactions can themselves create a pre-change system snapshot, so the immediate space gain may be smaller than expected.
 
+## Manage old Linux kernels
+
+Over time, system updates install newer Linux kernels while keeping older kernels as fallbacks. You can check which kernel is currently running and list installed kernel packages:
+
+```bash
+uname -r
+dpkg --list 'linux-image-*' | awk '/^ii/ {print $2}'
+```
+
+To safely remove superseded kernels that APT no longer needs, preview first and then run `autoremove`:
+
+```bash
+sudo apt --simulate autoremove
+sudo apt autoremove
+```
+
+APT automatically retains your currently running kernel and recent fallback kernel(s). **Never delete files under `/boot` manually**—on Btrfs installations, `/boot` resides inside the root subvolume alongside system snapshots, and manual deletion can break boot entries or snapshot rollbacks.
+
+## Remove unused Flatpak runtimes
+
 For Flatpak applications installed for your user, review and remove unused runtimes:
 
 ```bash
