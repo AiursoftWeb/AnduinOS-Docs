@@ -1,30 +1,56 @@
 # Virtual Memory Control
 
-Virtual Memory Control shows how AnduinOS uses RAM, Zram, Zswap, and disk-backed Swap. It also manages supported virtual-memory settings and checks whether the system is ready for hibernation.
+Virtual Memory Control (`anduinos-swapcontrol-gtk`) visualizes how AnduinOS uses physical RAM, ZRAM, Zswap, and disk-backed Swap, shows which applications are consuming memory right now, manages supported virtual-memory settings, and checks hibernation readiness.
 
-Open the application menu and search for **Virtual Memory Control**, or open **Control Panel → System → Virtual Memory Settings** (searching Control Panel for **Memory Protection** or **Resource Allocation** also leads here).
+Open the application menu and search for **Virtual Memory Control** (or **Swap Control**), or open **Control Panel → System → Virtual Memory Settings** (searching Control Panel for **Memory Protection** or **Resource Allocation** also leads here).
+
+The sidebar is organized into three groups:
+
+- **Monitor**: **Overview** and **Memory Usage**
+- **Configuration**: **Memory Compression**, **Disk Swap**, and **Memory Protection** (shown automatically when `anduinos-uresourced` is installed)
+- **Tools**: **Stress Test**
 
 ## Memory overview
 
-The Dashboard separates active memory, cache, free RAM, compressed-memory devices, and disk-backed Swap. It also reports total RAM, memory type and speed when available, hibernation readiness, and the active swappiness value.
+**Overview** opens cleanly without prompting for administrator authentication. It presents:
 
-![Virtual Memory Control dashboard](images/memory-overview.png)
+- **Memory Health Spotlight**: surfaces the highest-priority actionable configuration issue (such as conflicting ZRAM + Zswap, missing disk Swap, or suboptimal swappiness) with a direct navigation button, or turns emerald-green (**Optimal memory configuration**) when compression and disk Swap are tuned and consistent.
+- **Live Hardware Memory Map**: automatically detects your machine topology (**Laptop**, **Desktop**, **SoC unified memory**, or **Virtual Machine**) from world-readable `/sys` and `/proc` data, drawing live per-module RAM usage (`Apps`, `ZRAM`, and reclaimable `Cache` without double-counting ZRAM inside active RAM) alongside **dual storage bars** on each drive—**Swap** usage on top and deduplicated **Disk** filesystem space below (counting multi-subvolume Btrfs layouts once). Hover over any CPU, RAM module, drive, fan, or battery to inspect detailed telemetry.
+- **Unlock DIMM details**: click this optional button in the header to authenticate once via `dmidecode` if you want physical DIMM speed (`MT/s`), vendor, and part numbers populated in the hardware tooltips.
+- **Top Memory Consumers**: previews the top three applications consuming physical RAM and Swap, with a **View all** link to **Memory Usage**.
+
+![Virtual Memory Control overview](images/memory-overview.png)
 
 A green **Optimal memory configuration** result means the detected compression and disk-Swap arrangement is internally consistent. It does not mean that every workload will fit in memory, and it is not a disk-health check.
 
+## Memory Usage (per-application monitor)
+
+Open **Memory Usage** to inspect live per-application memory consumption without root privileges (aggregated from `/proc/<pid>/status`):
+
+- Displays physical RAM (`VmRSS`), total swapped pages (`VmSwap`), and—when ZRAM is active—the estimated physical RAM footprint occupied inside ZRAM based on the live compression ratio.
+- Supports real-time keyword filtering and sorting by **Physical RAM**, **Swapped**, or **Total Footprint**.
+
 ## Understand the three Swap mechanisms
 
-- **Zram** creates a compressed block device in RAM. AnduinOS enables it by default for responsive desktop behavior under memory pressure.
+- **ZRAM** creates a compressed block device in RAM. AnduinOS enables it by default for responsive desktop behavior under memory pressure.
 - **Disk Swap** uses a partition or compatible Swap file as slower overflow storage.
 - **Zswap** compresses pages in a RAM cache before writing them to an existing disk-backed Swap device.
 
-Use Zram or Zswap, not both. Running both creates two compressed-memory layers and wastes memory and CPU.
+Use ZRAM or Zswap, not both. Running both creates two competing compressed-memory layers and wastes memory and CPU.
 
-## Configure disk-backed Swap
+## Configure Memory Compression (ZRAM & Zswap)
 
-The **Swap** page shows the installer-managed Swap partition and supports a supplementary `/swapfile` on compatible filesystems.
+Open **Memory Compression** to inspect existing ZRAM devices, view live compression savings, or create/remove ZRAM devices. Changes are stored declaratively in `/etc/default/anduinos-zram` and applied by `anduinos-swap-config` at boot.
 
-![Virtual memory and Swap configuration](images/swap-configuration.png)
+The AnduinOS default uses ZRAM (`lz4`, 50% of RAM, priority `100`) and recommends `vm.swappiness=100`. With fast compressed RAM available, this value allows the kernel to move idle anonymous pages into ZRAM while retaining useful filesystem cache.
+
+Below the ZRAM list, the collapsible **Zswap (Alternative Compressed Cache)** section manages `/etc/default/anduinos-zswap` for workloads that prefer disk-backed compressed cache instead of ZRAM. Enable Zswap only when an active disk-backed Swap partition or file exists, and disable ZRAM first so the two mechanisms do not compete.
+
+## Configure Disk Swap, Hibernation, and Swappiness
+
+The **Disk Swap** page shows the installer-managed Swap partition, supports a supplementary `/swapfile` on compatible filesystems, reports hibernation readiness, and exposes kernel `vm.swappiness` tuning (with a one-click **Use recommended** shortcut).
+
+![Virtual memory and Disk Swap configuration](images/swap-configuration.png)
 
 ### Swap partition
 
@@ -34,38 +60,28 @@ The installer chooses the size according to available disk space and memory whil
 
 ### Swap file
 
-On compatible filesystems, Virtual Memory Control can enable, disable, or resize `/swapfile` and keeps `/etc/fstab` consistent.
+On compatible filesystems (`ext2`, `ext3`, `ext4`, `xfs`), Virtual Memory Control can enable, disable, or resize `/swapfile` and keeps `/etc/fstab` consistent.
 
 On the default Btrfs layout, an additional Swap file inside the root subvolume is disabled because an active Swap file would prevent Disk Snapshots Manager from creating system recovery points. The dedicated installer-managed Swap partition does not have this conflict.
 
-## Configure Zram
+### Hibernation readiness
 
-Open **Zram** to inspect existing compressed-memory devices or create a supported configuration. Changes are stored declaratively and applied by `anduinos-swap-config` at boot.
+The **Hibernation** section reports suspend-to-disk as **Ready** only when all required parts agree:
 
-The AnduinOS default uses Zram and recommends `vm.swappiness=100`. With fast compressed RAM available, this value allows the kernel to move idle anonymous pages into Zram while retaining useful filesystem cache. It does not mean that the system immediately fills disk Swap.
+- the kernel supports suspend-to-disk and firmware/lockdown permits it;
+- a resume target is configured;
+- the target resolves to a real, active Swap device;
+- the target has enough capacity for the installed RAM (`ceil(RAM) + 1 GiB`).
 
-## Configure Zswap
-
-Enable Zswap only when an active disk-backed Swap partition or file exists. Zswap does not create Swap storage by itself. Disable Zram first, then configure Zswap's compression pool if that model better suits the workload.
+A large Swap device alone is not proof that hibernation is configured, and unconfigured hibernation is treated as optional rather than an error. If a Swap file is the active resume target, resizing is locked because changing the file could change its physical resume offset.
 
 ## Memory Protection
 
-When `anduinos-uresourced` is installed, the sidebar includes a **Memory Protection** tab backed by `/etc/uresourced.conf`. When the backend package is not installed, the tab is hidden automatically.
+When `anduinos-uresourced` is installed, the **Configuration** group includes a **Memory Protection** tab backed by `/etc/uresourced.conf`. When the backend package is not installed, the tab is hidden automatically.
 
 Leave **Prioritize resources needed by the desktop (recommended)** enabled for normal use. The setting applies to all graphical users and uses cgroup memory-reclamation protection and foreground CPU/I/O priority rather than statically locking RAM.
 
 Expand **Advanced settings** to adjust **Desktop memory protection** (default `250 MiB`, subject to a shared 10% physical RAM budget), **Foreground application priority** (**Normal**, **Recommended**, or **Higher**), **Restore Recommended Settings**, or inspect **Advanced Output**. Select **Apply Settings** to authorize and save changes across restarts. See [Desktop Resource Protection](../../../Skills/System-Management/Desktop-Resource-Protection.md) for full details and troubleshooting.
-
-## Hibernation status
-
-The Dashboard reports hibernation as ready only when all required parts agree:
-
-- the kernel supports suspend-to-disk;
-- a resume target is configured;
-- the target resolves to a real, active Swap device;
-- the target has enough capacity for the installed RAM.
-
-A large Swap device alone is not proof that hibernation is configured. If a Swap file is the active resume target, resizing is blocked because changing the file could change its physical resume offset.
 
 ## Run a memory stress test
 
@@ -88,4 +104,4 @@ zramctl
 sysctl vm.swappiness
 ```
 
-For the configuration layers and manual overrides, see [Swap Control Strategy](../../../Skills/System-Management/Swap-Control-Strategy.md).
+For the configuration layers, generated files (`/etc/default/anduinos-zram`, `/etc/default/anduinos-zswap`, `/etc/sysctl.d/90-anduinos-swapcontrol.conf`, `/etc/uresourced.conf`), and manual overrides, see [Swap Control Strategy](../../../Skills/System-Management/Swap-Control-Strategy.md).
