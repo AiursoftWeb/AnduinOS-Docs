@@ -15,13 +15,17 @@ The sidebar is organized into three groups:
 **Overview** opens cleanly without prompting for administrator authentication. It presents:
 
 - **Memory Health Spotlight**: surfaces the highest-priority actionable configuration issue (such as conflicting ZRAM + Zswap, missing disk Swap, or suboptimal swappiness) with a direct navigation button, or turns emerald-green (**Optimal memory configuration**) when compression and disk Swap are tuned and consistent.
-- **Live Hardware Memory Map**: automatically detects your machine topology (**Laptop**, **Desktop**, **SoC unified memory**, or **Virtual Machine**) from world-readable `/sys` and `/proc` data, drawing live per-module RAM usage (`Apps`, `ZRAM`, and reclaimable `Cache` without double-counting ZRAM inside active RAM) alongside **dual storage bars** on each drive—**Swap** usage on top and deduplicated **Disk** filesystem space below (counting multi-subvolume Btrfs layouts once). Hover over any CPU, RAM module, drive, fan, or battery to inspect detailed telemetry.
-- **Unlock DIMM details**: click this optional button in the header to authenticate once via `dmidecode` if you want physical DIMM speed (`MT/s`), vendor, and part numbers populated in the hardware tooltips.
+- **Live Hardware Memory Map**: automatically detects your machine topology (**Laptop**, **Desktop**, **SoC unified memory**, or **Virtual Machine**) from world-readable `/sys` and `/proc` data, scaling edge-to-edge across the card and drawing live per-module RAM usage (`Apps`, `ZRAM`, and reclaimable `Cache` without double-counting ZRAM inside active RAM) alongside **dual storage bars** on each drive—**Swap** usage on top and deduplicated **Disk** filesystem space below (counting multi-subvolume Btrfs layouts once). Hover over any CPU, RAM module, drive, fan, or battery to inspect detailed telemetry.
+- **Unlock DIMM details**: click this optional button in the header to authenticate once via `dmidecode` if you want exact SMBIOS physical DIMM slot order (preserving empty slots on 2-slot and 4-slot motherboards), memory speed (`MT/s`), vendor, and part numbers populated in the hardware map and tooltips.
 - **Top Memory Consumers**: previews the top three applications consuming physical RAM and Swap, with a **View all** link to **Memory Usage**.
 
 ![Virtual Memory Control overview](images/memory-overview.png)
 
 A green **Optimal memory configuration** result means the detected compression and disk-Swap arrangement is internally consistent. It does not mean that every workload will fit in memory, and it is not a disk-health check.
+
+!!! note "Hardware map scope"
+
+    Because Linux user space cannot attribute individual physical pages to a specific DIMM module, the `Apps / ZRAM / Cache` fill inside each populated RAM slot distributes total system memory usage proportionally across populated modules. On 8-slot workstation or HEDT motherboards, total installed RAM and DIMM summaries reflect all modules, while the desktop chassis schematic renders the first four physical slots.
 
 ## Memory Usage (per-application monitor)
 
