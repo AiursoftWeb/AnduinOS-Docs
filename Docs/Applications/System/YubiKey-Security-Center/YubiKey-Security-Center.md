@@ -2,9 +2,16 @@
 
 YubiKey Security Center connects a supported FIDO security key to AnduinOS sign-in, `sudo`, SSH authentication, Git commit signing, and passkey workflows.
 
-Open the application menu, search for **Security Center**, and insert the YubiKey. The home page shows the connected keys and the protection enabled for the current user.
+Open the application menu, search for **YubiKey Security Center** (or **Security Center**), and insert the YubiKey.
 
-![YubiKey Security Center home page](images/security-center-home.png)
+The sidebar is organized into two groups, with live enrollment and warning badges alongside a bottom hardware connection pill that updates across all pages as you plug or unplug keys:
+
+- **System protection**: **Overview**, **Sign-in**, and **Administrator (sudo)**
+- **Credentials & web**: **SSH keys**, **Git signing**, and **Passkeys**
+
+**Overview** presents a top hardware Spotlight card (highlighting an amber **Attention needed** alert whenever passwordless `sudo` bypasses security-key protection), live connected devices, and quick capability cards for each area.
+
+![YubiKey Security Center overview](images/security-center-home.png)
 
 The application does not store your FIDO PIN or copy private SSH credentials from the YubiKey. Administrator authentication is requested only when a system authentication policy must be changed.
 
@@ -12,11 +19,11 @@ The application does not store your FIDO PIN or copy private SSH credentials fro
 
     Do not make one physical key your only way to access an important computer or account. Keep the account password enabled, enroll a second security key where possible, and preserve the recovery methods supplied by online services.
 
-## Unlock the desktop with a YubiKey
+## Sign in and unlock the desktop with a YubiKey
 
-Open **Unlock GDM** to choose which connected keys may sign in or unlock the current user's desktop.
+Open **Sign-in** to choose how enrolled keys participate in desktop sign-in and screen unlock for the current user.
 
-![Allow a YubiKey to unlock GDM](images/unlock-gdm.png)
+![Allow a YubiKey to unlock desktop sign-in](images/unlock-gdm.png)
 
 Turn on the switch beside the intended key. During enrollment:
 
@@ -25,13 +32,17 @@ Turn on the switch beside the intended key. During enrollment:
 3. Touch the key when it flashes.
 4. Test the result by locking the desktop with `Super+L`.
 
-The normal account password remains available. YubiKey authentication is an additional sign-in method, not a replacement that removes password recovery.
+You can choose among three sign-in modes once a key is enrolled:
+
+- **Lock screen only** *(default)*: sign in after boot with your account password (unlocking GNOME Keyring automatically), then unlock a locked screen with a YubiKey touch or password fallback.
+- **Two-factor**: require both your account password and an enrolled YubiKey touch on the sign-in screen (recommended only when you keep a backup key or recovery plan).
+- **Passwordless**: allow a YubiKey touch (with password fallback) for both initial sign-in and screen unlock.
 
 To enroll another key, repeat the process with only that key connected. Removing one enrollment does not remove other users or other enrolled keys.
 
 ## Authorize sudo with a YubiKey
 
-Open **Unlock sudo** to allow an enrolled YubiKey to authorize administrator commands for the current user.
+Open **Administrator (sudo)** to allow an enrolled YubiKey to authorize administrator commands for the current user.
 
 ![Allow a YubiKey to authorize sudo](images/unlock-sudo.png)
 
@@ -105,7 +116,7 @@ Desktop/sudo enrollment, resident SSH credentials, and website passkeys are inde
 
 When replacing a YubiKey:
 
-1. Enroll the new key for **Unlock GDM** and **Unlock sudo**.
+1. Enroll the new key for **Sign-in** and **Administrator (sudo)**.
 2. Create or load a resident SSH credential and authorize its public key on every server.
 3. Register the new public key separately for Git commit signing.
 4. Add a new passkey to each online account.
