@@ -4,7 +4,7 @@ Steam is a digital distribution platform developed by Valve Corporation, which o
 
 ## Flatpak install (Recommended)
 
-You can install Steam via Flatpak by running the following commands in your terminal:
+You can install Steam directly from **Control Panel → Hardware and Drivers → Gaming** (which also lets you check graphics/controller/`ntsync` readiness, enable **Feral GameMode**, and toggle Intel split-lock throttling without adding host `i386` packages; see [Control Panel](../../System/Control-Panel/Control-Panel.md#gaming)), or install it from the terminal:
 
 ```bash
 flatpak install flathub com.valvesoftware.Steam

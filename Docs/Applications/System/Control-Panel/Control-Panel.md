@@ -33,6 +33,7 @@ Use these entries to configure the corresponding feature:
 | Offline voice input | AI Stack → Voice Typing |
 | Local Network Discovery (mDNS) | Network and Internet → Firewall, then its mDNS setting |
 | Wi-Fi regulatory domain (5 GHz / 6 GHz channels) | Network and Internet → Wireless Region |
+| Gaming readiness, Steam/Bottles/ProtonUp-Qt, GameMode, and Intel split-lock tuning | Hardware and Drivers → Gaming |
 | Automatic Btrfs snapshots | Backup and Recovery → System Snapshots, then **Auto Snapshot Settings** |
 | Independent Home backups | Backup and Recovery → Back Up Home Folder |
 | Online accounts | GNOME Settings → Online Accounts |
@@ -49,6 +50,22 @@ Open **Network and Internet → Wireless Region** in Control Panel (or search fo
 - **Independent package:** `anduinos-network-tweaks` is recommended rather than required by the desktop metapackage. You can remove it independently with `sudo apt remove anduinos-network-tweaks` without affecting Control Panel or desktop settings. On systems upgraded from earlier releases via `apt upgrade` (where newly added `Recommends` packages are not installed automatically), **Wireless Region** displays an inline **Install** banner so you can enable it in one click.
 
 For the full list of installed/generated files, CLI diagnostics (`iw reg get`, `systemctl`, `journalctl`), manual `/etc/iw-regdomain` administration, and clean removal verification, see [Wi-Fi Regulatory Domain](../../../Skills/System-Management/Wi-Fi-Regulatory-Domain.md).
+
+## Gaming
+
+Open **Hardware and Drivers → Gaming** in Control Panel (or search for **Gaming** or **GameMode**) to inspect gaming readiness, install optional sandboxed gaming tools, and configure Game Mode.
+
+The window is organized into two tabs:
+
+- **Readiness & Tools:** Displays a live readiness overview covering graphics and hybrid GPU switching (linking directly to Driver Center when needed), universal controller permissions (`steam-devices`, with one-click reinstall if removed), optional Xbox wireless controller support (`xpadneo`), and kernel features (`/dev/ntsync` and `vm.max_map_count`). Below the readiness checks, **Platforms & Tools** provides one-click Flathub installation and launch buttons for **Steam**, **Bottles**, and **ProtonUp-Qt**. Because these Flatpak applications bundle their own 32-bit Vulkan and GPU drivers, enabling host `i386` multiarch packages is not required.
+- **Game Mode:** Lets you install or remove **Feral GameMode** (`gamemode`, installed with `--no-install-recommends` so no `i386` packages are pulled, while automatically adding your account to the `gamemode` group for CPU governor and priority permissions) and toggle **Disable Intel split-lock throttling** (`kernel.split_lock_mitigate=0`).
+
+### Managed files and CLI control
+
+- **Split-lock drop-in:** Turning **Disable Intel split-lock throttling** on writes `/etc/sysctl.d/80-anduinos-gaming.conf` (`kernel.split_lock_mitigate = 0`, mode `0644`) via the restricted PolicyKit helper `/usr/libexec/anduinos-control-panel/gaming-helper` (`com.anduinos.ControlPanel.manage-gaming`) and applies it immediately via `sysctl -w`. Turning it off removes `/etc/sysctl.d/80-anduinos-gaming.conf` and restores `kernel.split_lock_mitigate = 1`. On ARM64 or kernels without `/proc/sys/kernel/split_lock_mitigate`, the switch is marked unavailable automatically.
+- **GameMode permissions:** Adding your user to the `gamemode` group takes effect after signing out and back in once. Flatpak Steam connects automatically through the `org.freedesktop.portal.GameMode` portal; other games can invoke `gamemoderun %command%`. Inspect live status anytime with `gamemoded -s`, or remove it cleanly via Control Panel or `sudo apt remove gamemode gamemode-daemon`.
+
+See [Steam](../../Games/Steam/Steam.md) for Steam and Proton setup details.
 
 ## On-device AI
 
