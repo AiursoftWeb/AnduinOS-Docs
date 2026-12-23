@@ -4,6 +4,8 @@ AnduinOS Appearance configures the desktop theme, accent color, wallpaper, taskb
 
 Open **Control Panel → Appearance → AnduinOS Appearance Settings**, or open the application menu and search for **AnduinOS Appearance**. The split-view sidebar organizes controls into five sections: **Theme & Wallpaper**, **Desktop Layout**, **Taskbar**, **Desktop & Windows**, and **Backup & Advanced**.
 
+![AnduinOS Appearance Theme & Wallpaper home page with Light/Dark cards, accent colors, icon pack, and login screen wallpaper](images/theme-and-wallpaper.png)
+
 ## Choose a desktop layout
 
 The **Desktop Layout** page shows a live miniature preview of the selected layout before applying it.
