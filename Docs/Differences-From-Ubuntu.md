@@ -88,10 +88,10 @@ Alongside standard Ubuntu mirrors, AnduinOS configures its own signed APT reposi
 
 ### Scoped `unattended-upgrades` policy
 
-AnduinOS configures `unattended-upgrades` through `anduinos-apt-config` (or `anduinos-apt-config-dev` on testing channels) with an explicit source policy:
+AnduinOS configures `unattended-upgrades` through `anduinos-apt-config` (`anduinos-apt-config-for-china` on the China mirror, or `anduinos-apt-config-dev` on testing channels) in `/etc/apt/apt.conf.d/52anduinos-unattended-upgrades` with an explicit source policy matching the default OS repositories:
 
-- **Allowed automatically**: Ubuntu base and `-security` archives for the current release, plus the current release's AnduinOS `-addon` and `-webapps` channels.
-- **Not added to the automatic policy**: Ubuntu `-updates`, `-backports`, `-proposed`, and unrelated third-party repositories.
+- **Allowed automatically**: Ubuntu base, `-security`, `-updates`, and `-backports` archives for the current release (Ubuntu `-backports` keeps APT's `NotAutomatic: yes` / `ButAutomaticUpgrades: yes` pinning, so it only updates packages explicitly opted into from backports), plus the current release's AnduinOS `-addon` and `-webapps` channels.
+- **Not added to the automatic policy**: Ubuntu `-proposed` and unrelated third-party repositories.
 
 Manual `sudo apt update && sudo apt upgrade` commands and GNOME Software updates still consider all enabled repositories according to standard APT rules. See [Update your system](./Install/Update-Your-System.md).
 
