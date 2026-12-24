@@ -19,7 +19,7 @@ Multi-tasking on AnduinOS relies heavily on workspaces. You can effortlessly gli
 
 * **Scroll**: Swipe **UP/DOWN/LEFT/RIGHT** with **two fingers** to scroll through web pages, documents, and lists.
 * **Zoom**: **Pinch** to zoom in, and **spread** to zoom out with **two fingers**. This is incredibly smooth in Wayland-native applications like the web browser or image viewer.
-* **Right Click**: Tap with **two fingers** to simulate a right-click.
+* **Right Click**: Press the **bottom-right corner** of the touchpad or tap with **two fingers** to trigger a right-click. You can switch physical clicks back to two-finger push anytime in **Settings** -> **Mouse & Touchpad** -> **Touchpad** -> **Secondary Click**.
 
 !!! tip "Natural Scrolling"
 
