@@ -10,17 +10,20 @@ The `unattended-upgrades` background service can install eligible updates withou
 
 ### Repository policy
 
-The default policy is provided by `anduinos-apt-config` or `anduinos-apt-config-dev`:
+The default policy is provided by `anduinos-apt-config` (global production), `anduinos-apt-config-for-china` (China mirror), or `anduinos-apt-config-dev` (testing) via `/etc/apt/apt.conf.d/52anduinos-unattended-upgrades`:
 
-| Package source | Production configuration | Testing configuration |
-| --- | --- | --- |
-| Ubuntu base and `-security` archives for the current release | Allowed | Allowed |
-| `packages.anduinos.com`, current release's `-addon` and `-webapps` channels | Allowed | Not added |
-| `apkg-dev.aiursoft.com`, current release's `-addon` and `-webapps` channels | Not added | Allowed |
-| Ubuntu `-updates`, `-backports`, and `-proposed` archives | Not added | Not added |
-| Unrelated third-party repositories | Not added | Not added |
+| Package source | Production (`anduinos-apt-config`) | China mirror (`anduinos-apt-config-for-china`) | Testing (`anduinos-apt-config-dev`) |
+| --- | --- | --- | --- |
+| Ubuntu base, `-security`, `-updates`, and `-backports` archives for the current release | Allowed | Allowed | Allowed |
+| `packages.anduinos.com`, current release's `-addon` and `-webapps` channels | Allowed | Not added | Not added |
+| `packages.aiursoft.cn`, current release's `-addon` and `-webapps` channels | Not added | Allowed | Not added |
+| `apkg-dev.aiursoft.com`, current release's `-addon` and `-webapps` channels | Not added | Not added | Allowed |
+| Ubuntu `-proposed` archive | Not added | Not added | Not added |
+| Unrelated third-party repositories | Not added | Not added | Not added |
 
-The production package is `anduinos-apt-config`; the testing package is `anduinos-apt-config-dev`. The AnduinOS rules require the corresponding hostname, `Origin: Aiursoft Apkg`, and the current release channel to match together. They do not bypass APT's repository-signature checks. Testing-source users receive testing packages, which may be less stable than production packages.
+The AnduinOS rules require the corresponding hostname, `Origin: Aiursoft Apkg`, and the current release channel to match together. They do not bypass APT's repository-signature checks. Testing-source users receive testing packages, which may be less stable than production packages.
+
+Including Ubuntu `-updates` and `-backports` aligns background `unattended-upgrades` with the exact set of default Ubuntu and AnduinOS repositories used by manual `apt upgrade`, preventing split-archive mismatches where newly recommended components depend on `-updates` package versions (such as `systemd-oomd`). Because Ubuntu's `-backports` archive sets `NotAutomatic: yes` and `ButAutomaticUpgrades: yes`, APT never installs new packages from `-backports` unasked while still upgrading any backported packages you explicitly opted into.
 
 AnduinOS repository updates include application and system-integration fixes and features, not only security patches. Merely adding a third-party APT source does not add it to this default unattended-update policy. However, these defaults are additive: they do not remove administrator-defined allowances in other APT configuration files.
 
