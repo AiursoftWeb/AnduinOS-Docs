@@ -29,12 +29,12 @@ If memory pressure becomes severe, the system may stop an application. GNOME sho
 
 Machine settings are stored in **`/etc/uresourced.conf`**. The **Memory Protection** tab and manual edits use this same file. After a manual edit, select **Apply Settings** on the tab or restart the computer.
 
-Removing Virtual Memory Control leaves the protection service and its settings in place. Removing `anduinos-uresourced` stops the service, hides the **Memory Protection** tab automatically, and retains the configuration for reinstalling. Purging the package also removes its configuration. Package upgrades follow the usual dpkg rules for locally edited configuration files.
+Removing Virtual Memory Control leaves the protection service and its settings in place. Removing `anduinos-uresourced` stops the service and retains `/etc/uresourced.conf` for reinstalling; opening the **Memory Protection** tab then offers a one-click **Install Memory Protection** recovery button (with live progress bar and expandable **Advanced Output**). Purging the package also removes its configuration. Package upgrades follow the usual dpkg rules for locally edited configuration files.
 
 <details markdown="1">
 <summary>Advanced: configuration and troubleshooting</summary>
 
-These settings require `anduinos-uresourced` 0.5.5-2 or later and `anduinos-swapcontrol-gtk` 2.0.5-7 or later. The desktop installation recommends `anduinos-uresourced`; when it is not installed, the **Memory Protection** tab is hidden automatically.
+These settings require `anduinos-uresourced` 0.5.5-2 or later and `anduinos-swapcontrol-gtk` 2.0.5-7 or later (`2.1.1-7` or later for always-visible tab and in-app installation). The desktop installation recommends `anduinos-uresourced`; when it is not installed, the **Memory Protection** tab shows an **Install Memory Protection** action backed by `/usr/lib/anduinos-swapcontrol/helper install-memory-protection`.
 
 **Advanced Output** shows saved values, configuration paths and service errors. Saving formats the INI file and can change comments. A successful save remains in place if applying it to a service fails.
 
