@@ -7,7 +7,7 @@ Open the application menu and search for **Virtual Memory Control** (or **Swap C
 The sidebar is organized into three groups:
 
 - **Monitor**: **Overview** and **Memory Usage**
-- **Configuration**: **Memory Compression**, **Disk Swap**, and **Memory Protection** (shown automatically when `anduinos-uresourced` is installed)
+- **Configuration**: **Memory Compression**, **Disk Swap**, and **Memory Protection**
 - **Tools**: **Stress Test**
 
 ## Memory overview
@@ -81,7 +81,7 @@ A large Swap device alone is not proof that hibernation is configured, and uncon
 
 ## Memory Protection
 
-When `anduinos-uresourced` is installed, the **Configuration** group includes a **Memory Protection** tab backed by `/etc/uresourced.conf`. When the backend package is not installed, the tab is hidden automatically.
+The **Configuration** group always includes a **Memory Protection** tab backed by `anduinos-uresourced` and `/etc/uresourced.conf`. If `anduinos-uresourced` is not installed (for example, after manual removal or an interrupted upgrade), the tab explains that the recommended component is missing and provides a one-click **Install Memory Protection** button that opens a live progress dialog with an expandable **Advanced Output** log (authorized through `/usr/lib/anduinos-swapcontrol/helper install-memory-protection`) and automatically loads the controls once installed.
 
 Leave **Prioritize resources needed by the desktop (recommended)** enabled for normal use. The setting applies to all graphical users and uses cgroup memory-reclamation protection and foreground CPU/I/O priority rather than statically locking RAM.
 
