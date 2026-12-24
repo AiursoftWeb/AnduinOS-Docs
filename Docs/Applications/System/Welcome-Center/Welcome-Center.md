@@ -95,6 +95,12 @@ The page only teaches the shortcuts; it does not silently replace custom binding
 
 **Productive From Day One** presents a curated set of browsers, developer tools, communication clients, office applications, media tools, and creative software. Selecting an application opens its detail page in the App Store; it does not install every recommendation automatically.
 
+When you open this page with an active Internet connection, Welcome Center automatically refreshes the system Flathub catalog in the background (`flatpak --system update --appstream --noninteractive flathub`, authorized silently for active local sessions via Polkit's `org.freedesktop.Flatpak.appstream-update` rule) so fresh installations do not encounter missing-reference errors when installing Flathub applications such as Steam. A compact spinner (**Fetching app list…**) appears at the top of the page without blocking navigation and disappears automatically once the catalog under `/var/lib/flatpak/appstream/flathub` and the remote OSTree summary are updated. If the refresh fails (for example, due to an unreachable mirror or captive portal), the top bar turns red with a **Retry** button; power users can inspect or run the refresh manually with:
+
+```bash
+flatpak --system update --appstream -v flathub
+```
+
 The list can include region-specific applications. For example, Simplified Chinese users can see WeChat, QQ, and WPS Office alongside the general recommendations. Already installed Flatpak applications are marked accordingly.
 
 This page requires an Internet connection and disappears from the current run after you choose **Continue Offline**.

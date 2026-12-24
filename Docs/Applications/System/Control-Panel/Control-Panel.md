@@ -6,16 +6,16 @@ Control Panel brings system settings, AnduinOS tools, and recovery options into 
 
 ## Software sources and updates
 
-Under **Programs**, select **Software Source**, the first entry in that category. The window has **Automatic**, **Advanced**, and **Flatpak** tabs. Automatic shows the current Ubuntu mirror and provides two actions:
+Under **Programs**, select **Software Source**, the first entry in that category. The window is organized into four tabs—**APT · Automatic**, **APT · Advanced**, **Flathub · Automatic**, and **Flathub · Advanced**. **APT · Automatic** shows the current Ubuntu mirror and provides two actions:
 
-- **Switch to Fastest Mirror** tests available mirrors and asks before applying a different one. Applying a mirror requires administrator authorization and refreshes package indexes. If the refresh fails, the helper restores the original source and retries the refresh.
+- **Switch to Fastest Mirror** tests available mirrors and asks before applying a different one. Applying a mirror requires administrator authorization through `/usr/libexec/anduinos-control-panel/software-source-helper` (`com.anduinos.ControlPanel.manage-software-sources`), updates `/etc/apt/sources.list.d/ubuntu.sources`, and refreshes package indexes. If the refresh fails, the helper restores the original source and retries the refresh.
 - **Check for Updates** refreshes package information and checks for available APT package upgrades. When updates are available, select **Install Updates** to install them.
 
 ![Software Source window showing the current mirror, Switch to Fastest Mirror, and Check for Updates](images/software-source.png)
 
-**Advanced** lets you select an Ubuntu mirror or enter a custom address. Starting with 2.0.5, **Flatpak** shows the current system-wide Flathub address and provides a dropdown for **Official Flathub** or **USTC (China)**, followed by **Apply**. Applying a choice asks for administrator authorization and switches the system Flathub remote. A current custom address is shown as it is and requires an explicit choice before replacement. If Flathub is missing, it is added through the official repository descriptor before applying the selected source.
+**APT · Advanced** lets you select an Ubuntu mirror or enter a custom address. **Flathub · Automatic** and **Flathub · Advanced** display the current system-wide Flathub address (`/var/lib/flatpak/repo/config`), let you test speeds or switch between **Official Flathub**, **SJTU**, **USTC (China)**, or a custom URL, and refresh the Flathub AppStream catalog afterward. Applying a choice asks for administrator authorization while preserving installed applications and signing keys. If Flathub is missing, it is initialized from the official repository descriptor before applying the selected source.
 
-Expand **Terminal Output** to inspect progress and errors. Switching a mirror does not itself install package upgrades. Flatpak application updates are managed separately through App Store.
+While a speed test, mirror switch, or update is running, the window locks interactive controls, shows a spinner and pulsing progress bar, and streams live command output inside **Terminal Output**. When an operation completes cleanly, the progress bar disappears, a green confirmation status and bottom toast appear, and **Terminal Output** collapses automatically (while remaining expandable on click for inspection). If an operation fails, a red error status and toast appear and **Terminal Output** stays expanded so error details remain immediately visible. Switching a mirror does not itself install package upgrades; Flatpak application updates are managed separately through App Store.
 
 You can test mirrors after moving or changing networks. See [Select best APT source](../../../Install/Select-Best-Apt-Source.md) and [Update your system](../../../Install/Update-Your-System.md).
 
