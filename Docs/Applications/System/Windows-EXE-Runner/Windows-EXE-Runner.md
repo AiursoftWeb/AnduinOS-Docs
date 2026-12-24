@@ -77,6 +77,28 @@ Programs are least likely to work when they require:
 
 For games and complex applications, open Bottles directly and create a dedicated bottle instead of placing everything in **Default**. For complete Windows compatibility and stronger isolation, use a virtual machine.
 
+## Files and layering (Advanced users)
+
+Windows EXE Runner keeps host system files separate from user compatibility data and never installs host `i386` packages or system-wide Wine.
+
+| Layer | Path | Purpose |
+| --- | --- | --- |
+| System launcher | `/usr/bin/anduinos-exe-runner` | GTK4/Libadwaita launcher that validates PE (`.exe`) and OLE (`.msi`) headers, checks native recommendations, and dispatches to Flatpak Bottles. |
+| Recommendations database | `/usr/share/anduinos-exe-runner/recommendations.json` | Read-only database of 415 curated rules covering over 500 popular Windows installers, rendered in all 29 supported languages via `/usr/share/locale/*/LC_MESSAGES/anduinos-exe-runner.mo`. |
+| Bottles configurator | `/usr/share/anduinos-exe-runner/configure-bottles.py` | Helper run inside the Bottles Flatpak sandbox during first-time setup to install `cjkfonts` and `allfonts` into the **Default** bottle. |
+| Desktop & MIME defaults | `/usr/share/applications/com.anduinos.ExeRunner.desktop`<br>`/usr/share/applications/anduinos-mimeapps.list` | Registers `anduinos-exe-runner` as the default handler for `application/x-msdownload`, `application/vnd.microsoft.portable-executable`, and `application/x-msi`. |
+| Flatpak runtime | `/var/lib/flatpak/app/com.usebottles.bottles` (or `~/.local/share/flatpak/app/com.usebottles.bottles`) | Sandboxed Bottles Flatpak installed on demand when you choose **Install and Configure**. |
+| User bottle data | `~/.var/app/com.usebottles.bottles/data/bottles/bottles/Default` | Reusable Windows prefix (**Default** bottle) created for your user account. |
+| Launch logs | `~/.cache/anduinos/exe-runner/anduinos-exe-runner-<pid>.log` | Per-launch runner output captured for troubleshooting. |
+
+To inspect or override the default `.exe` handler for your user account without modifying system files:
+
+```bash
+xdg-mime query default application/x-msdownload
+# Override for the current user in ~/.config/mimeapps.list:
+xdg-mime default com.usebottles.bottles.desktop application/x-msdownload
+```
+
 ## Troubleshooting
 
 ### Double-clicking does nothing
