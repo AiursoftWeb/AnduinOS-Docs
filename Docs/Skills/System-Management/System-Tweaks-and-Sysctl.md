@@ -63,6 +63,19 @@ Desktop installations ship `/etc/sysctl.d/60-anduinos-tweaks.conf` with the foll
 * For most users (4 GB–16 GB RAM, general desktop and full-stack development), **`524288` requires no changes**.
 * On **32 GB+ RAM workstations** running multiple IDEs, large monorepos, parallel worktrees, or heavy sync clients simultaneously, you can safely raise `max_user_watches` to `1048576` using a `95-` override below. Before raising the limit, make sure your IDE and build tools exclude generated directories such as `node_modules`, `target`, `dist`, and `.venv`.
 
+### Why MGLRU `min_ttl_ms` stays at `0` (kernel default)
+
+Ubuntu 26.04/26.10 kernels ship with Multi-Gen LRU enabled (`/sys/kernel/mm/lru_gen/enabled` = `0x0007`) and `/sys/kernel/mm/lru_gen/min_ttl_ms` set to `0`. While some browser-centric systems (such as ChromeOS) set `min_ttl_ms = 1000` to trigger immediate kernel OOM kills under thrashing, AnduinOS intentionally keeps the upstream default `0` (matching Ubuntu and Fedora Workstation) because desktop responsiveness is already protected by [Desktop Resource Protection](Desktop-Resource-Protection.md) (`uresourced` reserving `session.slice` `MemoryMin` + cgroup-scoped `systemd-oomd`) together with Zram and disk swap:
+
+* **Avoids killing the wrong application:** `min_ttl_ms` invokes the global single-PID kernel OOM killer (`out_of_memory()`), which scores individual processes rather than application cgroups. In testing, a single innocent IDE or VM can be killed ahead of a multi-process browser leaking far more total RAM across many smaller renderer processes, and GNOME desktop apps (`oom_score_adj=200`) are preferentially sacrificed ahead of background terminal jobs (`oom_score_adj=0`).
+* **Preserves bursty workloads and swap headroom:** Fast legitimate allocations (parallel builds, large datasets, local models, or Virtual Memory Control's stress test above 100% RAM) can fill physical RAM faster than `min_ttl_ms` allows pages to age, triggering premature kernel OOM kills even while gigabytes of disk swap remain free and memory PSI is still low.
+* **Optional for power users:** If you run a very low-RAM, browser-only machine without disk swap and specifically want immediate kernel OOM relief over swap tolerance, you can opt in locally without modifying packaged files:
+
+```bash
+printf 'w- /sys/kernel/mm/lru_gen/min_ttl_ms - - - - 1000\n' | sudo tee /etc/tmpfiles.d/90-custom-mglru.conf >/dev/null
+sudo systemd-tmpfiles --create /etc/tmpfiles.d/90-custom-mglru.conf
+```
+
 ### Other desktop policies in `anduinos-system-tweaks`
 
 In addition to `60-anduinos-tweaks.conf`, the desktop `anduinos-system-tweaks` package also ships:

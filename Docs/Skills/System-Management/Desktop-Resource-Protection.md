@@ -44,6 +44,8 @@ Upstream also recognizes a personal `~/.config/uresourced.conf` (or its XDG equi
 
 The fixed memory-pressure policy monitors application and background groups at 80% memory PSI for 20 seconds. PSI measures stalled time, not RAM utilization. The desktop-session group is outside those two monitored groups; administrator changes can alter the scope. The kernel OOM handler remains the final fallback. Use `oomctl` and the system journal when investigating memory-pressure termination.
 
+AnduinOS intentionally keeps Linux MGLRU `/sys/kernel/mm/lru_gen/min_ttl_ms` at the upstream default `0` so the global single-PID kernel OOM killer does not preempt cgroup-scoped `systemd-oomd` handling or available swap capacity; see [System Tweaks and Sysctl](System-Tweaks-and-Sysctl.md#why-mglru-min_ttl_ms-stays-at-0-kernel-default).
+
 For swap diagnostics, see [Swap Control Strategy](Swap-Control-Strategy.md).
 
 </details>
