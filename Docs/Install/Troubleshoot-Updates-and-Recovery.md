@@ -45,7 +45,7 @@ If GRUB offers **Advanced options**, try an older already-installed kernel and r
 
 If a suitable snapshot exists, follow [Disk Snapshots Manager](../Applications/System/Disk-Snapshots-Manager/Disk-Snapshots-Manager.md). Availability depends on the filesystem and prior snapshot configuration. A local snapshot is not an independent backup, and rollback can discard changes within its scope.
 
-![System Recovery listing snapshots with timestamps and Roll Back buttons](./images/system-recovery-snapshot-list.png){ width=633 }
+![System Recovery listing snapshots with timestamps and Roll Back buttons](../Applications/System/Disk-Snapshots-Manager/images/system-recovery.png){ width=633 }
 
 In **System Recovery**, each row has a snapshot name, timestamp and **Roll Back** button. The example contains several entries named **Before package changes**; use their timestamps to find one from before the failure. **Search snapshots** can help narrow the list. The adjacent **Personal Files Recovery** tab serves a different recovery task. Read the linked recovery guide before choosing **Roll Back**.
 

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Check for broken internal links and unused images in the docs."""
 
+import hashlib
 import os
 import re
 import sys
@@ -275,8 +276,29 @@ def main():
     else:
         print(f"\n  Total: {corrupted_images} corrupted image(s)")
 
+    # --- Duplicate Images (Identical SHA-256) ---
+    duplicate_groups = 0
+    print("\n" + "=" * 60)
+    print("DUPLICATE IMAGES (Identical SHA-256)")
+    print("=" * 60)
+    images_by_hash: dict[str, list[Path]] = defaultdict(list)
+    for img in sorted(all_images_on_disk):
+        if img.stat().st_size > 0:
+            digest = hashlib.sha256(img.read_bytes()).hexdigest()
+            images_by_hash[digest].append(img)
+    for digest, group in sorted(images_by_hash.items()):
+        if len(group) > 1:
+            rels = ", ".join(str(p.relative_to(DOCS_DIR)) for p in group)
+            print(f"  ✗ [{digest[:12]}] {rels}")
+            duplicate_groups += 1
+
+    if duplicate_groups == 0:
+        print("  ✓ No duplicate images found.")
+    else:
+        print(f"\n  Total: {duplicate_groups} duplicate image group(s)")
+
     print()
-    return 0 if (broken + unused + orphans + empty_docs + missing_alt_count + corrupted_images) == 0 else 1
+    return 0 if (broken + unused + orphans + empty_docs + missing_alt_count + corrupted_images + duplicate_groups) == 0 else 1
 
 if __name__ == "__main__":
     sys.exit(main())

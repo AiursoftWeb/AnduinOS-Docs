@@ -28,7 +28,7 @@ Input and output are selected separately; reconnecting devices may change the se
 2. Try another headset/speaker to isolate a device or cable problem.
 3. Open [Driver Center](../Applications/System/Driver-Center/Driver-Center.md) → **Audio**, apply offered fixes and reboot if requested. Green checks confirm software components; test the sound separately.
 
-![Driver Center Audio Support showing support packages and runtime checks](./images/driver-center-audio-ready.png){ width=840 }
+![Driver Center Audio Support showing support packages and runtime checks](../Applications/System/Driver-Center/images/driver-center-audio.png){ width=840 }
 
 **Dummy Output** means no usable output is exposed to the sound server. Check services as your desktop user, without `sudo`:
 
