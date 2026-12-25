@@ -5,6 +5,7 @@
 Standard **AnduinOS 2** remains free, open-source software (GPLv3) with the full desktop environment, built-in applications, ordinary security and software updates, Btrfs snapshots, factory reset, online scrub, and Secure Boot. Both **AnduinOS 2** and **AnduinOS 2 Pro** use the **exact same ISO image**—you do not need a separate download or an account to install AnduinOS.
 
 [Explore AnduinOS Pro](https://www.anduinos.com/pro){ .md-button .md-button--primary }
+[Buy AnduinOS Pro](https://licenses.anduinos.com/Buy){ .md-button }
 [Licensing Center](https://licenses.anduinos.com/){ .md-button }
 
 ## What AnduinOS 2 Pro Includes
@@ -46,7 +47,7 @@ Includes an extra curated collection of high-resolution wallpapers (`anduinos-wa
 Get direct help with installing, activating, updating, and using official, unmodified AnduinOS from the AIURSOFT team.
 
 - **Device coverage**: Covers one individual user on up to **7 active devices** under one AIURSOFT account. You can view and manage active devices anytime at [licenses.anduinos.com/MyLicenses](https://licenses.anduinos.com/MyLicenses).
-- **Ticket quotas**: Submit tickets through the official support portal at [licenses.anduinos.com](https://licenses.anduinos.com/) (follow-up may also take place by email or Discord). Each active support year includes:
+- **Ticket quotas**: Submit tickets through the official support portal at [licenses.anduinos.com/MySupport](https://licenses.anduinos.com/MySupport) (follow-up may also take place by email or Discord). Each active support year includes:
   - Up to **4 Urgent tickets** (24/7 coverage, 25-minute initial response target)
   - Up to **25 Standard tickets** (24-hour initial response target)
 - **Extensions**: Purchasing again under the same AIURSOFT account automatically extends your official support period by one additional year (without stacking same-year ticket quotas).
@@ -73,7 +74,7 @@ Standard **AnduinOS 2** is free and open source forever (GPLv3); **AnduinOS 2 Pr
 - **One-time purchase (not a subscription)**: **US$29** plus applicable VAT, GST, or sales tax calculated at checkout by Paddle.
 - **Release coverage**: Covers the **AnduinOS 2.x** release series (such as 2.0, 2.1, and subsequent 2.x updates) with permanent offline local Pro features, continued access to official offline update packages throughout the corresponding 2.x LTS lifecycle, and one year of official support. Future major generations (such as AnduinOS 3 Pro) may be sold separately.
 - **Same ISO download**: Download AnduinOS 2 from [www.anduinos.com](https://www.anduinos.com/) without paying or signing in, then choose your edition during installation or activate Pro later inside **About AnduinOS**.
-- **Refunds**: Website purchases completed through Paddle follow Paddle's Refund Policy, Paddle's Buyer Terms, and applicable consumer law (see the [Refund Policy](https://www.anduinos.com/refund) and [Terms of Service](https://www.anduinos.com/terms#11-anduinos-pro-purchases-and-official-support)). Revoking Pro entitlements after a refund will **never** lock you out of your locally encrypted files.
+- **Refunds**: Website purchases completed through Paddle follow Paddle's Refund Policy, Paddle's Buyer Terms, and applicable consumer law (see the [Refund Policy](https://www.anduinos.com/refund.html) and [Terms of Service](https://www.anduinos.com/terms.html#11-anduinos-pro-purchases-and-official-support)). Revoking Pro entitlements after a refund will **never** lock you out of your locally encrypted files.
 
 ## 30-Day Pro Public Preview
 

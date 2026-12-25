@@ -4,7 +4,7 @@
 
 This is the official repository for AnduinOS documentation.
 
-[Download AnduinOS (ISO)](https://www.anduinos.com/){ .md-button .md-button--primary }
+[Download AnduinOS (ISO)](https://www.anduinos.com/#download-links){ .md-button .md-button--primary }
 
 !!! tip "Need a quick answer while reading?"
     Click **Docs Assistant** in the bottom-right corner on any page to ask questions in plain language—no sign-in required. Every answer is grounded in official documentation with clickable source citations.
@@ -57,7 +57,7 @@ The [Apkg guide](./Apkg/Introduction.md) explains how to turn your scripts or ap
 AnduinOS 2 is developed across a layered architecture. Pick the repository that matches what you want to work on:
 
 * **[AnduinOS-2](https://github.com/AiursoftWeb/AnduinOS-2)** — The core build system: the `debootstrap` + `chroot` pipeline, ISO assembly, and the declarative specification that defines the operating system itself.
-* **[AnduinOS-Packages](https://github.com/AiursoftWeb/AnduinOS-Packages)** — The 56 modular `.deb` packages that control the desktop experience, system behavior, and branding. If you want to improve the UI, tweak a system default, or fix a desktop integration, this is where you send your PR.
+* **[AnduinOS-Packages](https://github.com/AiursoftWeb/AnduinOS-Packages)** — The modular `.deb` packages that control the desktop experience, system behavior, and branding. If you want to improve the UI, tweak a system default, or fix a desktop integration, this is where you send your PR.
 
 1.x source remains available at the [GitHub Repository](https://github.com/anduin2017/anduinos).
 
