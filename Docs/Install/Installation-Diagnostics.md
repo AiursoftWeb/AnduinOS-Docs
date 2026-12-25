@@ -100,7 +100,7 @@ lsblk -o NAME,SIZE,TYPE,FSTYPE,MOUNTPOINTS,MODEL
 
 If the intended disk is absent, check whether firmware detects it and collect `journalctl -b -k`. If the disk is present but the coexistence page shows **(None)** for unallocated space or an EFI partition, the installer has not found a suitable layout for that route.
 
-Use **Rescan and Reselect Disk** after preparing genuine unallocated space and the appropriate EFI layout. The installer does not shrink Windows for you. Follow [USB installation](./Install-AnduinOS-From-USB.md#keep-another-operating-system) and [Dual boot with Windows](./Dual-Boot-With-Windows.md) before changing partitions; a missing candidate is not a reason to format an existing Windows or EFI partition.
+Use **Rescan and Reselect Disk** after preparing genuine unallocated space and the appropriate EFI layout. Starting with AnduinOS 2.0.8 / 2.1.2, **Install alongside Windows** can offer guided NTFS shrinking only when read-only `ntfsresize` checks confirm there is no BitLocker/Device Encryption, hibernation/Fast Startup, or unclean NTFS filesystem; otherwise it refuses to shrink and asks you to prepare unallocated space in Windows Disk Management first. Follow [USB installation](./Install-AnduinOS-From-USB.md#keep-another-operating-system) and [Dual boot with Windows](./Dual-Boot-With-Windows.md) before changing partitions; a missing candidate is not a reason to format an existing Windows or EFI partition.
 
 ## External-drive installation stops with `Storage graph operations drifted`. What should I do? { #external-drive-preflight }
 
