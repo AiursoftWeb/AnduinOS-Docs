@@ -164,3 +164,7 @@ Ubuntu 26.04/26.10 kernels enable MGLRU (`0x0007`) with `min_ttl_ms = 0`. Anduin
 printf 'w- /sys/kernel/mm/lru_gen/min_ttl_ms - - - - 1000\n' | sudo tee /etc/tmpfiles.d/90-custom-mglru.conf >/dev/null
 sudo systemd-tmpfiles --create /etc/tmpfiles.d/90-custom-mglru.conf
 ```
+
+### Why `kernel.nmi_watchdog` stays at `1` (kernel default)
+
+AnduinOS keeps the x86 hard-lockup detector at `1` (like Ubuntu, Fedora, and Pop!_OS; KVM guests auto-disable it). Because `watchdog_perf` counts **unhalted** CPU cycles, it never wakes cores from deep C-states and saves negligible power (~0–0.1 W) on modern CPUs, while keeping `hardlockup_panic = 0` so driver hard lockups still log stack traces without forcing reboots. To free a PMU counter for `perf`, add `-kernel.nmi_watchdog = 0` in `/etc/sysctl.d/95-custom.conf`.
