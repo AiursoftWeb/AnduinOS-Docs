@@ -3,7 +3,7 @@
 Driver Center is the central GTK4/Libadwaita application for checking and maintaining hardware support in AnduinOS 2. It organizes its navigation sidebar into three clear groups:
 
 * **Overview:** **Home** (system health dashboard) and **About This Computer** (shareable hardware overview).
-* **Hardware & Drivers:** detected GPUs (**Graphics** / **Intel Graphics**), **Audio**, **Printing Support**, and **Xbox Controller**.
+* **Hardware & Drivers:** detected GPUs (**Graphics** / **Intel Graphics**), additional `ubuntu-drivers` hardware (such as Intel IPU6/IPU7/USBIO/Vision MIPI cameras, Broadcom/Realtek Wi-Fi or Ethernet adapters, VMware/VirtualBox guest drivers, and DMI system OEM packages), **Audio**, **Printing Support**, and **Xbox Controller**.
 * **Firmware & Security:** **Device Firmware** (`fwupd`), **Secure Boot**, and—on activated AnduinOS 2 Pro installations—**Disk Encryption** and **Recovery Environment**.
 
 Open the application menu, search for **Driver Center**, and launch it.
@@ -41,6 +41,31 @@ On `amd64` computers with Intel integrated graphics or Intel Arc discrete GPUs, 
 ![Intel Graphics acceleration packages in Driver Center](images/driver-center-intel-graphics.png)
 
 For hardware-driver selection, Driver Center only offers drivers reported as suitable by Ubuntu's hardware-driver system (alongside the curated Intel acceleration packages above). It does not download arbitrary installer files from a vendor website.
+
+## Additional hardware drivers (cameras, Wi-Fi, Ethernet, VM & OEM support)
+
+On systems where `ubuntu-drivers devices` reports non-GPU hardware—such as Intel IPU6/IPU7 MIPI cameras (`intel-ipu6-dkms`, `intel-ipu7-dkms`), Meteor Lake camera bridges (`intel-usbio-dkms`, `intel-vision-dkms`), Broadcom/Realtek network adapters (`bcmwl-kernel-source`, `r8168-dkms`), virtualization guest packages (`open-vm-tools-desktop`, `virtualbox-guest-x11`), or DMI-matched OEM support packages (`lenovo-cfgservice`, `lenovo-fccunlock`)—Driver Center classifies each device by package family, bus, and PCI class with a distinct sidebar icon and descriptive name (for example, **Intel Camera (IPU6)** instead of a duplicate **Intel** monitor entry), while keeping **Intel Graphics** visible alongside it on both **Home** and the sidebar.
+
+* **Clean state cards for single-package and DMI OEM devices:** Instead of forcing a single-option or multi-package OEM device into a mutually exclusive radio selector, Driver Center renders clean status rows—showing only green check marks when active and healthy, and offering **Install Driver**, **Update**, or **Repair & Reinstall** only when action is needed.
+* **Direct APT and DKMS management without private state files:** Because upstream `ubuntu-drivers install <package>` ignores non-recommended packages, `/usr/libexec/anduinos-driver-center/driver-helper` installs or reinstalls allowlisted non-NVIDIA packages directly through APT. Only packages that declare a `dkms` dependency install `linux-headers-$(uname -r)`, run `dkms autoinstall` and `depmod`, and require Secure Boot MOK enrollment; pure userspace and DMI OEM packages (such as `open-vm-tools-desktop` and `lenovo-cfgservice`) install without requiring Secure Boot MOK setup or a kernel module.
+* **Non-PCI sysfs inspection:** USB and ACPI devices inspect only their own sysfs `driver` symlink (never an ancestor PCI host controller), and known DKMS auxiliary modules (such as `intel-ipu6-psys` alongside the in-tree `intel-ipu6` PCI driver) are verified against the running kernel with `modinfo`.
+* **Managing or removing from the terminal:** Driver Center intentionally omits one-click uninstall buttons for non-GPU hardware packages to prevent accidentally removing network or platform support. Advanced users can inspect, install, rebuild, or remove any of these packages directly with standard APT and DKMS tools:
+
+```bash title="Inspect, install, or remove non-GPU ubuntu-drivers packages manually"
+# List hardware and allowlisted driver packages detected on this machine
+ubuntu-drivers devices
+
+# Install a specific non-GPU driver package directly via APT
+sudo apt update
+sudo apt install -y intel-ipu6-dkms
+
+# Verify DKMS module build and signature for the running kernel
+dkms status
+modinfo intel-ipu6-psys
+
+# Remove a non-GPU driver package cleanly
+sudo apt remove intel-ipu6-dkms
+```
 
 ### Dual-GPU discrete graphics launch (`switcheroo-control`)
 
@@ -151,7 +176,7 @@ Privileged actions never run arbitrary shell commands from the GUI; they pass th
 
 | Helper Path | Purpose |
 | --- | --- |
-| `/usr/libexec/anduinos-driver-center/driver-helper` | Installs/updates allowlisted drivers (`ubuntu-drivers`, `xpadneo-dkms`, audio/printing/Intel acceleration packages), toggles CUPS units, manages Intel GRUB parameters, updates LUKS2 credentials, and runs recovery steps. |
+| `/usr/libexec/anduinos-driver-center/driver-helper` | Installs/updates allowlisted drivers (NVIDIA via `ubuntu-drivers`, non-NVIDIA `ubuntu-drivers` packages directly via APT + DKMS when applicable, `xpadneo-dkms`, and audio/printing/Intel acceleration packages), toggles CUPS units, manages Intel GRUB parameters, updates LUKS2 credentials, and runs recovery steps. |
 | `/usr/libexec/anduinos-driver-center/memory-helper` | Read-only SMBIOS DIMM probe (`dmidecode`) returning an allowlist of memory specs without serial numbers. |
 | `/usr/libexec/anduinos-driver-center/recovery-probe` | Read-only probe for recovery partition and GRUB entry state. |
 
@@ -173,6 +198,10 @@ Privileged actions never run arbitrary shell commands from the GUI; they pass th
 # Inspect and install recommended hardware drivers
 ubuntu-drivers devices
 sudo ubuntu-drivers install
+
+# Install or remove a specific non-recommended ubuntu-drivers package (e.g. Intel IPU6 camera or Lenovo OEM)
+sudo apt install -y intel-ipu6-dkms
+sudo apt remove intel-ipu6-dkms
 
 # Inspect and apply LVFS device firmware updates
 fwupdmgr get-devices
