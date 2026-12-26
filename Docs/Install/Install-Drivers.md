@@ -120,6 +120,17 @@ After installation, reboot your system. If you have previously connected the Xbo
 
     If you have Secure Boot enabled and want to understand how module signing, DKMS, and the OOBE repair buttons work, see the [Secure Boot Signing Architecture](./Secure-Boot-Signing-Architecture.md) reference.
 
+## Fingerprint Reader
+
+AnduinOS ships with the standard upstream fingerprint stack (`fprintd`, `libpam-fprintd`, `libfprint-2-2`, and `libfprint-2-tod1`) preinstalled. Supported fingerprint sensors appear automatically in **Settings → System → Users** without manual driver installation.
+
+If your fingerprint option does not appear in **Settings → System → Users**, open **Driver Center** and check the **Fingerprint Reader** page:
+
+- When hardware is supported, Driver Center verifies all four packages and `fprintd.service`, offers one-click repair if anything is missing, and links straight to **Settings → System → Users**.
+- When a sensor is detected on USB but not recognized by `libfprint` (common on proprietary encrypted laptop sensors without an official Linux driver from the manufacturer), Driver Center displays its USB `VID:PID` with one-click copy and links to `libfprint`'s official lists and `linux-hardware.org`.
+
+See [Driver Center — Fingerprint readers](../Applications/System/Driver-Center/Driver-Center.md#fingerprint-readers) for architecture details and terminal diagnostics (`lsusb`, `busctl`, and `fprintd-enroll`).
+
 ## Build the Kernel
 
 In case you bought very latest hardware, you may need to build the kernel from source to get the latest drivers. Please refer to the [Kernel Compilation](../Skills/Developing/Build-Your-Own-Kernel.md) guide for more information.

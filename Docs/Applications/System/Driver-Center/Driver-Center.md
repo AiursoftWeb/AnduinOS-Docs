@@ -3,7 +3,7 @@
 Driver Center is the central GTK4/Libadwaita application for checking and maintaining hardware support in AnduinOS 2. It organizes its navigation sidebar into three clear groups:
 
 * **Overview:** **Home** (system health dashboard) and **About This Computer** (shareable hardware overview).
-* **Hardware & Drivers:** detected GPUs (**Graphics** / **Intel Graphics**), additional `ubuntu-drivers` hardware (such as Intel IPU6/IPU7/USBIO/Vision MIPI cameras, Broadcom/Realtek Wi-Fi or Ethernet adapters, VMware/VirtualBox guest drivers, and DMI system OEM packages), **Audio**, **Printing Support**, and **Xbox Controller**.
+* **Hardware & Drivers:** detected GPUs (**Graphics** / **Intel Graphics**), additional `ubuntu-drivers` hardware (such as Intel IPU6/IPU7/USBIO/Vision MIPI cameras, Broadcom/Realtek Wi-Fi or Ethernet adapters, VMware/VirtualBox guest drivers, and DMI system OEM packages), **Audio**, **Printing Support**, **Xbox Controller**, and (when fingerprint hardware is present) **Fingerprint Reader**.
 * **Firmware & Security:** **Device Firmware** (`fwupd`), **Secure Boot**, and—on activated AnduinOS 2 Pro installations—**Disk Encryption** and **Recovery Environment**.
 
 Open the application menu, search for **Driver Center**, and launch it.
@@ -121,6 +121,37 @@ sudo apt remove steam-devices
 
 If it is ever removed manually, Driver Center's **Home** page remains green (**All Systems Ready**), while the **Universal controller permissions** card on this page offers a one-click **Install Rules** button to restore only `steam-devices` without installing the Xbox DKMS driver.
 
+## Fingerprint readers
+
+The **Fingerprint Reader** page appears automatically under **Hardware & Drivers** whenever a fingerprint sensor is detected on the system (and stays hidden on desktops or virtual machines without fingerprint hardware).
+
+AnduinOS preinstalls the standard upstream fingerprint stack (`fprintd`, `libpam-fprintd`, `libfprint-2-2`, and `libfprint-2-tod1`). Driver Center classifies hardware dynamically without maintaining a hardcoded vendor list:
+
+* **Supported hardware (recognized by `fprintd`):** Displays the detected sensor, the status of the four upstream support packages, and `fprintd.service` health (typically `Available (on-demand)` via D-Bus activation). When everything is healthy, click **Open User Settings** to enroll fingerprints directly in **Settings → System → Users**. If a package was removed or `fprintd.service` is broken, Driver Center offers one-click **Install Fingerprint Support** / **Repair & Reinstall** via `/usr/libexec/anduinos-driver-center/driver-helper`.
+* **Missing packages or broken `fprintd` service:** If a USB fingerprint sensor is present while any required package is missing or `fprintd.service` is in a failed state, Driver Center surfaces a repair prompt rather than misreporting the hardware as unsupported.
+* **Unsupported hardware (detected on USB, not recognized by `fprintd`):** Many laptop sensors (for example, certain Goodix or FocalTech chips) use proprietary encrypted protocols without official Linux drivers from the manufacturer. Driver Center displays the device name and USB `VID:PID` (with one-click **Copy USB ID**), explains that the limitation is upstream driver availability rather than missing AnduinOS packages, and provides direct links to the upstream `libfprint` Supported/Unsupported lists, the `linux-hardware.org` entry for that exact USB ID, and a pre-filled web search. Driver Center intentionally does not download or compile unofficial reverse-engineered drivers because they can break system `libfprint` updates or fail to provide a real security barrier.
+
+Driver Center never modifies `/etc/pam.d/common-auth`, `sudo`, or Polkit PAM configurations automatically.
+
+### Managing and troubleshooting from the terminal
+
+```bash title="Inspect fingerprint hardware, fprintd status, and enroll from the terminal"
+# Check USB vendor/product IDs (VID:PID) for built-in or external sensors
+lsusb | grep -iE 'finger|biometric'
+
+# Query devices recognized by fprintd over D-Bus
+busctl call net.reactivated.Fprint /net/reactivated/Fprint/Manager net.reactivated.Fprint.Manager GetDevices
+
+# Check the four standard fingerprint packages and on-demand service
+dpkg -l fprintd libpam-fprintd libfprint-2-2 libfprint-2-tod1
+systemctl status fprintd.service
+
+# Enroll, list, or verify fingerprints on a supported reader
+fprintd-enroll
+fprintd-list "$USER"
+fprintd-verify
+```
+
 ## Secure Boot and driver signing
 
 The **Secure Boot** page separates these conditions for the new AMD64 and ARM64 boot stack:
@@ -176,7 +207,7 @@ Privileged actions never run arbitrary shell commands from the GUI; they pass th
 
 | Helper Path | Purpose |
 | --- | --- |
-| `/usr/libexec/anduinos-driver-center/driver-helper` | Installs/updates allowlisted drivers (NVIDIA via `ubuntu-drivers`, non-NVIDIA `ubuntu-drivers` packages directly via APT + DKMS when applicable, `xpadneo-dkms`, and audio/printing/Intel acceleration packages), toggles CUPS units, manages Intel GRUB parameters, updates LUKS2 credentials, and runs recovery steps. |
+| `/usr/libexec/anduinos-driver-center/driver-helper` | Installs/updates allowlisted drivers (NVIDIA via `ubuntu-drivers`, non-NVIDIA `ubuntu-drivers` packages directly via APT + DKMS when applicable, `xpadneo-dkms`, and audio/printing/fingerprint/Intel acceleration packages), toggles CUPS units, manages Intel GRUB parameters, updates LUKS2 credentials, and runs recovery steps. |
 | `/usr/libexec/anduinos-driver-center/memory-helper` | Read-only SMBIOS DIMM probe (`dmidecode`) returning an allowlist of memory specs without serial numbers. |
 | `/usr/libexec/anduinos-driver-center/recovery-probe` | Read-only probe for recovery partition and GRUB entry state. |
 
@@ -191,6 +222,7 @@ Privileged actions never run arbitrary shell commands from the GUI; they pass th
 | Pro license status | `/etc/anduinos/license.json` (read-only) | Read locally by `anduinos-about` (`aosver`). |
 | Printing & packages | `cups.service`, `cups.socket`, `cups-browsed.service`, `ipp-usb.service` | Disabling printing masks services without uninstalling packages; re-enabling unmasks and starts them. |
 | Dual-GPU offload | `switcheroo-control.service` (`switcheroo-control` package) | Recommended by `anduinos-desktop-core`; exposes D-Bus `net.hadess.SwitcherooControl` (`HasDualGpu`) for on-demand discrete GPU launches and can be cleanly removed via `sudo apt remove switcheroo-control`. |
+| Fingerprint support | `fprintd.service`, `fprintd`, `libpam-fprintd`, `libfprint-2-2`, `libfprint-2-tod1` (read-only `/sys/bus/usb/devices` & D-Bus `net.reactivated.Fprint`) | No custom config files are created and PAM files (`/etc/pam.d/common-auth`) are never modified automatically; repair actions reinstall the four standard packages, unmask, and restart `fprintd.service`. |
 
 ### Command-Line Equivalents
 
@@ -222,6 +254,10 @@ systemctl status cups.service
 # Inspect detected GPUs and dual-GPU offload service
 switcherooctl list
 systemctl status switcheroo-control.service
+
+# Inspect fingerprint reader status and service
+fprintd-list "$USER"
+systemctl status fprintd.service
 ```
 
 ## Troubleshooting
