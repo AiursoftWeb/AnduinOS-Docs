@@ -45,18 +45,20 @@ Open **Theme & Wallpaper** to switch between **Light** and **Dark** appearance c
 
 Applying a login-screen wallpaper requires administrator authentication because the GDM theme is shared by all users. Use an image that remains readable behind the login controls. The desktop wallpaper and the login-screen wallpaper are separate settings; changing one does not automatically replace the other.
 
-## Light and dark themes in Flatpak applications
+## Automatic accent synchronization and Flatpak GTK3 themes
 
-AnduinOS automatically exposes the selected host GTK3 theme to Flatpak GTK3 applications. When you switch between light and dark appearance, newly opened compatible Flatpak applications should follow the same choice without a manual Flatpak override.
+The native `anduinos-theme-sync` user service (`theme-sync.service`, `/usr/bin/anduinos-theme-sync`) runs outside GNOME Shell and handles two related tasks:
 
-The `anduinos-theme-sync` user service provides this bridge. It does not force a theme through the global `GTK_THEME` environment variable and leaves unrelated user-defined Flatpak overrides unchanged.
+1. **Fluent accent & color-scheme synchronization:** Watches `org.gnome.desktop.interface` (`color-scheme` and `accent-color`) and keeps Fluent GTK3 (`gtk-theme`), Fluent icons (`icon-theme`), and the GNOME Shell theme (`org.gnome.shell.extensions.user-theme::name`) synchronized across all nine GNOME accent colors and Light/Dark modes—whether changed from AnduinOS Appearance, GNOME Settings, or the Quick Settings Dark Style toggle. Because it runs as a systemd user service rather than a GNOME Shell extension, lock/unlock transitions never tear down or reset themes. Custom non-Fluent themes (such as `Adwaita`, `Papirus`, or third-party GTK/shell themes) are left untouched.
+2. **Flatpak GTK3 theme bridge:** Automatically exposes the selected host GTK3 theme as a user-local Flatpak extension under `~/.local/share/flatpak/extension/org.gtk.Gtk3theme.<theme>/<arch>/3.22/` without forcing a global `GTK_THEME` environment variable, leaving unrelated user-defined Flatpak overrides unchanged.
 
 GTK4 and libadwaita applications follow the standard desktop appearance portal instead. Qt applications, websites, and applications with their own theme selector may use separate settings and are not controlled by the GTK3 bridge.
 
-If a compatible Flatpak application keeps the old theme, close every window belonging to that application and open it again. You can inspect the bridge with:
+If a compatible Flatpak application keeps the old theme, close every window belonging to that application and open it again. You can inspect the service or run a one-shot sync check with:
 
-```bash title="Check Flatpak GTK3 theme synchronization"
+```bash title="Inspect or test theme synchronization"
 systemctl --user status theme-sync.service
+anduinos-theme-sync --once
 ```
 
 ## Backup and advanced settings
@@ -73,14 +75,14 @@ AnduinOS Appearance writes no proprietary configuration database—every control
 
 | Area | Schema / Path | Keys / Files |
 | --- | --- | --- |
-| Color scheme, accent & icons | `org.gnome.desktop.interface` | `color-scheme`, `accent-color`, `gtk-theme`, `icon-theme` |
+| Color scheme, accent, icons & Shell theme | `org.gnome.desktop.interface`<br>`org.gnome.shell.extensions.user-theme` | `color-scheme`, `accent-color`, `gtk-theme`, `icon-theme`, `name` (automatically kept in sync for Fluent themes by `theme-sync.service`) |
 | Window buttons & placement | `org.gnome.desktop.wm.preferences`<br>`org.gnome.mutter` | `button-layout` (`:minimize,maximize,close` or `close,minimize,maximize:`)<br>`center-new-windows` |
 | Desktop layout & taskbar | `/org/gnome/shell/extensions/dash-to-panel/`<br>`/org/gnome/shell/extensions/arcmenu/` | `panel-positions`, `panel-sizes`, `panel-element-positions`, `dot-position`, `multi-monitors`, `intellihide`, `intellihide-use-pressure`, `group-apps`, `group-apps-use-launchers`<br>`menu-layout`, `menu-height`, `force-menu-location`, `menu-button-icon-size`, `show-activities-button` |
 | Desktop icons (DING) | `org.gnome.shell.extensions.ding` | `show-home`, `show-trash`, `show-volumes`, `icon-size` (`small`, `standard`, `large`) |
 | Window tiling | `org.gnome.shell.extensions.tiling-assistant` | `enable-layout-picker`, `enable-tiling-popup` |
 | Panel & widget extensions | `org.gnome.shell` | `enabled-extensions`, `disabled-extensions` (manages `dash-to-panel@jderose9.github.com`, `arcmenu@arcmenu.com`, `blur-my-shell@aunetx`, `ding@rastersoft.com`, `simple-weather@romanlefler.com`, `network-stats@gnome.noroadsleft.xyz`) |
 | Login screen (GDM) wallpaper | `/var/lib/anduinos-gdm3-wallpaper/anduinos-theme.gresource` | Updated via `pkexec anduinos-gdm-set-wallpaper --wallpaper <image> --output /var/lib/anduinos-gdm3-wallpaper/anduinos-theme.gresource` |
-| Settings transfer & Flatpak bridge | `~/.config/dconf/user`<br>`theme-sync.service` (user unit) | Export/import dumps or loads `/org/gnome/` as plain INI and saves an automatic pre-import safety backup before **Merge Import** or **Strict Restore**. |
+| Settings transfer & theme sync daemon | `~/.config/dconf/user`<br>`theme-sync.service` (user unit)<br>`~/.local/share/flatpak/extension/` | Export/import dumps or loads `/org/gnome/` as plain INI and saves an automatic pre-import safety backup before **Merge Import** or **Strict Restore**; `theme-sync.service` syncs Fluent accent variants and Flatpak GTK3 theme extensions. |
 
 ### Command-Line Equivalents
 
