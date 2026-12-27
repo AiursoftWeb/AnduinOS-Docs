@@ -9,7 +9,7 @@ Control Panel brings system settings, AnduinOS tools, and recovery options into 
 Under **Programs**, select **Software Source**, the first entry in that category. The window is organized into four tabs—**APT · Automatic**, **APT · Advanced**, **Flathub · Automatic**, and **Flathub · Advanced**. **APT · Automatic** shows the current Ubuntu mirror and provides two actions:
 
 - **Switch to Fastest Mirror** tests available mirrors and asks before applying a different one. Applying a mirror requires administrator authorization through `/usr/libexec/anduinos-control-panel/software-source-helper` (`com.anduinos.ControlPanel.manage-software-sources`), updates `/etc/apt/sources.list.d/ubuntu.sources`, and refreshes package indexes. If the refresh fails, the helper restores the original source and retries the refresh.
-- **Check for Updates** refreshes package information and checks for available APT package upgrades. When updates are available, select **Install Updates** to install them.
+- **Check for Updates** refreshes package indexes (`software-source-helper refresh` → `apt-get update`) and previews pending system upgrades with `LC_ALL=C apt-get --simulate dist-upgrade`, matching the exact `apt-get dist-upgrade --yes` operation executed when you select **Install Updates**. It counts packages to be upgraded, newly installed (such as new Ubuntu kernel images or newly required dependencies), reinstalled, or removed, while ignoring phased or `apt-mark hold` packages (`not upgraded`) and never counting automatic downgrades (which `apt-get dist-upgrade --yes` refuses by default).
 
 ![Software Source window showing the current mirror, Switch to Fastest Mirror, and Check for Updates](images/software-source.png)
 
