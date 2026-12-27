@@ -152,6 +152,36 @@ fprintd-list "$USER"
 fprintd-verify
 ```
 
+## Displays and refresh rate
+
+The **Displays** page appears automatically under **Hardware & Drivers** whenever active monitors are reported by the desktop session, and also integrates with the **System Health Spotlight** and **System status** cards on **Home**.
+
+![Displays and refresh rate status](images/driver-center-displays.png)
+
+For each connected monitor, Driver Center displays the monitor model, connector (for example `DP-1` or `HDMI-1`), primary-monitor indicator, resolution and scale, current refresh rate, all refresh rates supported at the current resolution, and—when reported by GNOME Mutter—Variable Refresh Rate (VRR) range and High Dynamic Range (HDR) capability.
+
+### Refresh-rate health check policy
+
+High-refresh-rate gaming and creator monitors frequently default to `60 Hz` after a fresh operating system or GPU driver installation. Driver Center applies a conservative, same-resolution rule:
+
+* **Warning triggered:** A monitor supports **`75 Hz` or higher** at its **current resolution**, yet is currently running **below `75 Hz`** (for example, `60 Hz` on a `144 Hz`, `165 Hz`, `240 Hz`, or `280 Hz` panel). Driver Center highlights the display on the **Home** health spotlight, sidebar, and **Displays** page with an **Open Display Settings** action.
+* **No warning:** Standard `60 Hz` panels never trigger false alarms, and setting a high-refresh-rate monitor to **`75 Hz` or higher** (such as intentionally running a `280 Hz` monitor at `120 Hz` to save power or reduce fan noise) immediately clears the warning. Modes only available at lower resolutions do not trigger warnings while using a higher native resolution.
+* **Safe handoff:** Clicking **Open Display Settings** launches `gnome-control-center display` directly rather than modifying display modes inside Driver Center. This reuses GNOME's native 15-second automatic revert dialog so an incompatible cable or mode cannot leave the screen blank. After changing the refresh rate in GNOME Settings, click **Refresh** in Driver Center (or reopen it) to re-read the updated mode.
+
+### Inspecting displays from the terminal
+
+Driver Center performs only a read-only session D-Bus query and never writes display configuration files or requires administrator privileges. Advanced users can inspect the exact same Mutter state from the terminal:
+
+```bash title="Query active monitors, modes, VRR, and HDR state via GNOME Mutter D-Bus"
+gdbus call --session \
+  --dest org.gnome.Mutter.DisplayConfig \
+  --object-path /org/gnome/Mutter/DisplayConfig \
+  --method org.gnome.Mutter.DisplayConfig.GetCurrentState
+
+# Open GNOME Display Settings directly
+gnome-control-center display
+```
+
 ## Secure Boot and driver signing
 
 The **Secure Boot** page separates these conditions for the new AMD64 and ARM64 boot stack:
@@ -223,6 +253,7 @@ Privileged actions never run arbitrary shell commands from the GUI; they pass th
 | Printing & packages | `cups.service`, `cups.socket`, `cups-browsed.service`, `ipp-usb.service` | Disabling printing masks services without uninstalling packages; re-enabling unmasks and starts them. |
 | Dual-GPU offload | `switcheroo-control.service` (`switcheroo-control` package) | Recommended by `anduinos-desktop-core`; exposes D-Bus `net.hadess.SwitcherooControl` (`HasDualGpu`) for on-demand discrete GPU launches and can be cleanly removed via `sudo apt remove switcheroo-control`. |
 | Fingerprint support | `fprintd.service`, `fprintd`, `libpam-fprintd`, `libfprint-2-2`, `libfprint-2-tod1` (read-only `/sys/bus/usb/devices` & D-Bus `net.reactivated.Fprint`) | No custom config files are created and PAM files (`/etc/pam.d/common-auth`) are never modified automatically; repair actions reinstall the four standard packages, unmask, and restart `fprintd.service`. |
+| Displays & refresh rate | Session D-Bus `org.gnome.Mutter.DisplayConfig.GetCurrentState` (read-only) | Zero system or user files are created or modified and no Polkit/root elevation is requested; mode changes are delegated to `gnome-control-center display` (which manages `~/.config/monitors.xml` via GNOME Mutter). |
 
 ### Command-Line Equivalents
 
@@ -258,6 +289,9 @@ systemctl status switcheroo-control.service
 # Inspect fingerprint reader status and service
 fprintd-list "$USER"
 systemctl status fprintd.service
+
+# Inspect connected monitors, refresh rates, VRR, and HDR via Mutter D-Bus
+gdbus call --session --dest org.gnome.Mutter.DisplayConfig --object-path /org/gnome/Mutter/DisplayConfig --method org.gnome.Mutter.DisplayConfig.GetCurrentState
 ```
 
 ## Troubleshooting
