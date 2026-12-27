@@ -85,6 +85,7 @@ You can try **AnduinOS 2 Pro** for **30 days** before purchase—with **no accou
    - **During a fresh AnduinOS 2 installation**, or
    - Inside **About AnduinOS** on an updated AnduinOS 2 system.
 3. Each device receives one **30-day** preview window.
+4. **Upgrading to a permanent license anytime**: While a preview or time-limited activation code is active, open **About AnduinOS** (`aosver`) and click **Change Code…** on the license card (or run `anduinos-license activate <YOUR-CODE>` in a terminal) to switch directly to your purchased permanent activation code without waiting for the 30-day preview to expire. Your existing license in `/etc/anduinos/license-signed.json` stays untouched until the new code is verified online and atomically replaced, and **Change Code…** automatically hides once a permanent license is active.
 
 !!! info "Public Preview terms and expiration"
     - New Public Preview activations are open until **February 1, 2027**; any device activated before that date still receives its full 30 days.
