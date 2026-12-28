@@ -27,6 +27,7 @@ Use these entries to configure the corresponding feature:
 | --- | --- |
 | APT mirrors, Flathub source, and system package updates | Programs → Software Source |
 | Default operating system, boot menu wait time, and GRUB display mode | System and Security → Startup and Boot |
+| LUKS disk encryption, recovery keys, and TPM auto-unlock (AnduinOS 2 Pro) | System and Security → Disk Encryption (opens Driver Center) |
 | Desktop memory protection and foreground application priority | System and Security → Virtual Memory Settings, then its **Memory Protection** tab |
 | On-device local AI (`Why AI`) | AI Stack → On-device AI |
 | Bash command suggestions | AI Stack → Bash Command Predictions |
@@ -35,6 +36,7 @@ Use these entries to configure the corresponding feature:
 | Wi-Fi regulatory domain (5 GHz / 6 GHz channels) | Network and Internet → Wireless Region |
 | Gaming readiness, Steam/Bottles/ProtonUp-Qt, GameMode, and Intel split-lock tuning | Hardware and Drivers → Gaming |
 | Automatic Btrfs snapshots | Backup and Recovery → System Snapshots, then **Auto Snapshot Settings** |
+| Independent offline Recovery Environment (`AOS_RECOVERY`, AnduinOS 2 Pro) | Backup and Recovery → Recovery Environment (opens Driver Center) |
 | Independent Home backups | Backup and Recovery → Back Up Home Folder |
 | Online accounts | GNOME Settings → Online Accounts |
 
@@ -113,6 +115,8 @@ If **Super + H** does nothing immediately after installation, finish the sign-ou
 ## Backup and recovery
 
 **System Snapshots** opens [Disk Snapshots Manager](../Disk-Snapshots-Manager/Disk-Snapshots-Manager.md) for supported Btrfs installations. The manager owns snapshot creation, automatic schedules, retention, and recovery checks.
+
+**Recovery Environment** *(AnduinOS 2 Pro)* opens the offline recovery environment management page in [Driver Center](../Driver-Center/Driver-Center.md) (`anduinos-driver-center --page recovery`) to inspect or repair the independent `AOS_RECOVERY` partition and boot integration. Together with **System and Security → Disk Encryption** (`anduinos-driver-center --page encryption`), both Pro-only entries display a `PRO` badge when an active Pro license is detected and stay hidden on Community installations across category pages, Large Icons, search, GNOME Shell Overview search, and `--topic` CLI launches.
 
 **Factory Reset** opens the manager's reset workflow. It requires a supported Btrfs layout and the installer-created **New OS** baseline. The default preserves Home. The optional **Roll back user data** choice also resets Home and preserves its snapshot history. Read the [factory reset guide](../Disk-Snapshots-Manager/Disk-Snapshots-Manager.md#factory-reset) before confirming.
 
