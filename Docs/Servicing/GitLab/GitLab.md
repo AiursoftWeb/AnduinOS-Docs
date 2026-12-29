@@ -24,20 +24,13 @@ Make sure no other process is taking 80, 443, and 2202 ports on your machine.
 
 ```bash title="Check if the ports are occupied"
 function port_exist_check() {
-  local pids
-  pids=$(sudo ss -H -lntup "sport = :$1" | grep -oP 'pid=\K[0-9]+' | sort -u)
-  if [[ -z "$pids" ]]; then
-    echo "$1 is not in use"
-    sleep 1
-  else
-    echo "Warning: $1 is occupied"
+  if sudo ss -H -lntup "sport = :$1" | grep -q .; then
+    echo "Error: port $1 is already in use:"
     sudo ss -H -lntup "sport = :$1"
-    echo "Will kill the occupied process in 5s"
-    sleep 5
-    echo "$pids" | sudo xargs -r kill -9
-    echo "Killed the occupied process"
-    sleep 1
+    echo "Stop the conflicting service or change the port before continuing."
+    return 1
   fi
+  echo "Port $1 is available."
 }
 
 port_exist_check 80
@@ -145,8 +138,6 @@ To uninstall GitLab, run the following commands:
 
 ```bash title="Uninstall GitLab"
 sudo docker stack rm gitlab
-sleep 20 # Wait for the stack to be removed
-sudo docker system prune -a --volumes -f # Clean up used volumes and images
 ```
 
 To also remove the data, log, and config files, run the following commands:
