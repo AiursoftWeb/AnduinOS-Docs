@@ -1,6 +1,6 @@
 # Copilot CLI
 
-!!! tip "AnduinOS Verified App - Open Source"
+!!! tip "AnduinOS Verified App - Proprietary"
 
     [Copilot CLI](https://github.com/github/copilot-cli) is an AnduinOS verified app and it runs awesome on AnduinOS.
 
