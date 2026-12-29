@@ -1,30 +1,26 @@
 # Use Yubikey To Unlock LUKS
 
-If you have a LUKS-encrypted root partition on your Linux system, you can enhance its security and convenience by configuring it to unlock using a YubiKey in FIDO2 mode. This setup allows you to unlock your disk at boot by simply touching your YubiKey.
+If you have a LUKS-encrypted root partition on AnduinOS, you can configure it to unlock at boot by touching a FIDO2 YubiKey.
 
-**⚠️ Risk Warning:** This configuration replaces Ubuntu's default `initramfs-tools` with `dracut`. While robust, changing core boot components carries risks. **Ensure you have backups.**
+!!! warning "Backup & Encryption Handoff Notice"
 
-This setup allows you to unlock your LUKS-encrypted root partition at boot by simply touching your YubiKey (FIDO2 mode).
+    AnduinOS 2 already uses `dracut` by default. On AnduinOS 2 Pro systems with Full-Disk Encryption, `/etc/crypttab` must keep the `none` key field and `x-initrd.attach` option so `92anduinos-crypt` continues to work. Modifying boot components carries risks — back up important data before proceeding.
 
-## 1. Enroll YubiKey
+## 1. Enroll YubiKey and Update Dracut
 
-First, ensure your YubiKey is registered as a valid unlocking method for your encrypted partition.
-
-Use the following script to safely install `dracut` (if missing), configure `/etc/crypttab` with the correct UUID, and generate the boot image.
+Run the script below to enroll your YubiKey with `systemd-cryptenroll`, append `fido2-device=auto` to the existing `/etc/crypttab` entry without overwriting `none` or `x-initrd.attach`, and rebuild all initramfs images with `dracut`.
 
 ```bash title="Setup Disk Unlock (Smart Script)"
 # --- 1. Find Encrypted Partition ---
 echo "🔍 Scanning for LUKS partition..."
-# Find partition name
 PART_NAME=$(lsblk -r -o NAME,FSTYPE | grep crypto_LUKS | head -n 1 | cut -d " " -f 1)
 
 if [ -z "$PART_NAME" ]; then
     echo "❌ No LUKS partition found."
 else
     PART_DEV="/dev/$PART_NAME"
-    # Use blkid to get clean UUID
     PART_UUID=$(sudo blkid -s UUID -o value "$PART_DEV")
-    
+
     echo "✅ Target: $PART_DEV"
     echo "🔑 UUID:   $PART_UUID"
 
@@ -35,85 +31,69 @@ else
     else
         echo "👉 Enroll New Key: You will be asked for DISK PASSWORD, then TOUCH KEY."
         sudo systemd-cryptenroll --fido2-device=auto "$PART_DEV"
-        # Touch the YubiKey when prompted
         echo "✅ Enrollment complete."
     fi
 
-    # --- 3. Dracut Check & Install ---
-    PROCEED_CONFIG=false
-    if command -v dracut &> /dev/null; then
-        echo "✅ Dracut detected. Skipping installation."
-        PROCEED_CONFIG=true
+    # --- 3. Update /etc/crypttab In-Place ---
+    echo "📝 Updating /etc/crypttab..."
+    MAPPER_NAME=$(lsblk -rn -o NAME,TYPE | grep crypt | awk '{print $1}' | head -n 1)
+    [ -z "$MAPPER_NAME" ] && MAPPER_NAME="${PART_NAME}_crypt"
+
+    [ -f /etc/crypttab ] && sudo cp /etc/crypttab "/etc/crypttab.bak.$(date +%s)"
+
+    if [ -f /etc/crypttab ] && grep -Eq "^[[:space:]]*[^#[:space:]]+[[:space:]]+UUID=${PART_UUID}([[:space:]]|$)" /etc/crypttab; then
+        sudo awk -v uuid="UUID=${PART_UUID}" '
+            $0 !~ /^[[:space:]]*#/ && $2 == uuid {
+                if ($3 == "-") $3 = "none"
+                if ($4 == "" || $4 == "-") {
+                    $4 = "luks,discard,x-initrd.attach,fido2-device=auto"
+                } else {
+                    if (("," $4 ",") !~ /,luks,/) $4 = $4 ",luks"
+                    if (("," $4 ",") !~ /,x-initrd\.attach,/) $4 = $4 ",x-initrd.attach"
+                    if (("," $4 ",") !~ /,fido2-device=/) $4 = $4 ",fido2-device=auto"
+                }
+            }
+            { print }
+        ' /etc/crypttab | sudo tee /etc/crypttab.new > /dev/null
+        sudo mv /etc/crypttab.new /etc/crypttab
     else
-        echo ""
-        echo "⚠️  CRITICAL: Dracut not found."
-        read -p "   Install Dracut now? [y/N] " response
-        if [[ "$response" =~ ^[Yy]$ ]]; then
-            echo "📦 Installing Dracut..."
-            sudo apt-get update -qq && sudo apt-get install -y dracut
-            PROCEED_CONFIG=true
-        else
-            echo "❌ Cancelled."
-        fi
+        echo "$MAPPER_NAME UUID=$PART_UUID none luks,discard,x-initrd.attach,fido2-device=auto" | sudo tee -a /etc/crypttab > /dev/null
     fi
 
-    # --- 4. Configure & Build ---
-    if [ "$PROCEED_CONFIG" = true ]; then
-        echo "📝 Re-creating /etc/crypttab..."
-        
-        # Determine mapper name
-        MAPPER_NAME=$(lsblk -rn -o NAME,TYPE | grep crypt | awk '{print $1}' | head -n 1)
-        [ -z "$MAPPER_NAME" ] && MAPPER_NAME="${PART_NAME}_crypt"
-        
-        # Backup existing file
-        [ -f /etc/crypttab ] && sudo cp /etc/crypttab "/etc/crypttab.bak.$(date +%s)"
-        
-        # Clean existing entry for this UUID to avoid duplicates
-        if [ -f /etc/crypttab ]; then
-            sudo sed -i "s|^.*$PART_UUID.*|# &|" /etc/crypttab
-        fi
-        
-        # Append clean config
-        echo "$MAPPER_NAME UUID=$PART_UUID - luks,discard,fido2-device=auto" | sudo tee -a /etc/crypttab > /dev/null
+    # --- 4. Regenerate All Initramfs Images ---
+    echo "⚙️  Regenerating boot images (Dracut)..."
+    sudo dracut --regenerate-all --force
 
-        # --- 5. Generate Boot Image ---
-        echo "⚙️  Generating boot image (Dracut)..."
-        sudo dracut -f
-
-        # --- 6. Verify ---
-        echo "🔍 Verifying image..."
-        if sudo lsinitrd | grep -q fido2; then
-            echo "---------------------------------------------------"
-            echo "🎉 SUCCESS! 'fido2' module found in boot image."
-            echo "   You can reboot now. When asked for password, TOUCH YUBIKEY."
-            echo "---------------------------------------------------"
-        else
-            echo "⚠️  WARNING: 'fido2' module missing. Check logs."
-        fi
+    # --- 5. Verify ---
+    echo "🔍 Verifying initramfs..."
+    if sudo lsinitrd | grep -q fido2; then
+        echo "---------------------------------------------------"
+        echo "🎉 SUCCESS! 'fido2' module found in boot image."
+        echo "   You can reboot now. When asked for password, TOUCH YUBIKEY."
+        echo "---------------------------------------------------"
+    else
+        echo "⚠️  WARNING: 'fido2' module missing. Check logs."
     fi
 fi
-
 ```
 
 To check if your setup was successful, run:
 
 ```bash title="Verify Dracut Image for FIDO2"
-$ sudo systemd-cryptenroll /dev/nvme0n1p3 
-SLOT TYPE    
+$ sudo systemd-cryptenroll /dev/nvme0n1p3
+SLOT TYPE
    0 password
    1 fido2
 $ sudo lsinitrd | grep fido2
 $ cat /etc/crypttab
-# <mapper_name> UUID=<uuid> - luks,discard,fido2-device=auto
+# <mapper_name> UUID=<uuid> none luks,discard,x-initrd.attach,fido2-device=auto
 ```
 
 To test the configuration, reboot your system. When prompted for the disk password during boot, simply touch your YubiKey to unlock the LUKS-encrypted partition.
 
 !!! warning "Risky Operation"
 
-    This process involves changing core boot components. If misconfigured, it may render your system unbootable. Always ensure you have backups of important data before proceeding.
-
-    You may need a live USB to recover your system if something goes wrong.
+    This process modifies core boot configuration. If misconfigured, it may render your system unbootable. Always keep backups and a live USB ready for recovery.
 
 ## Use YubiKey to Login
 
