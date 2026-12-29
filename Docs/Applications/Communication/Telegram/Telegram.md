@@ -14,11 +14,6 @@ You can install Telegram via Flatpak by running the following commands in your t
 flatpak install flathub org.telegram.desktop
 ```
 
-## System install
+## Official binary download
 
-To install Telegram on AnduinOS, you can run the following commands in the terminal:
-
-```bash
-sudo apt update
-sudo apt install telegram-desktop
-```
+Alternatively, download the official Linux package from [desktop.telegram.org](https://desktop.telegram.org/).
