@@ -41,7 +41,7 @@ While the Welcome Center provides a convenient on/off switch, you will often nee
 - **Monitoring:** **Live Traffic** and **Ports & Logs**
 
 1. Open your application menu and search for **Firewall** (or launch it from **Control Panel → Network and Internet → Firewall**).
-   *(If it is not installed, install it from the App Store or terminal: `sudo apt install anduinos-ufwall-gtk`.)*
+   *(If it is not installed, install it from **Software** (GNOME Software) or terminal: `sudo apt install anduinos-ufwall-gtk`.)*
 2. Enter your password when prompted to authorize read-only firewall inspection.
 3. On **Overview**, turn the top **Protection Spotlight** switch on. If you are working remotely, allow your actual SSH port as described above first.
 

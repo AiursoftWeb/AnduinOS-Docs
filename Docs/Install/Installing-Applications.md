@@ -2,11 +2,11 @@
 
 AnduinOS supports graphical software installation, APT packages, Flatpak and standalone applications. Choose a source you trust and check that it supports your architecture and OS release.
 
-## The Software Center (Recommended)
+## Software (GNOME Software, Recommended)
 
-On AnduinOS 2, **Software** (also called **App Store**) is GNOME Software. The `anduinos-appstore` metapackage supplies the store and Flatpak integration; it is not a separate proprietary application catalog.
+On AnduinOS 2, the built-in **Software** application is upstream **GNOME Software**. The `anduinos-appstore` metapackage supplies GNOME Software and Flatpak/Flathub integration; it is not a separate proprietary application catalog.
 
-![Software Center Home](images/software-center-home.png){ width=840 }
+![Software Home](images/software-center-home.png){ width=840 }
 
 1. Open the **Software** app from your app grid or by searching in the overview.
 2. Browse through curated categories (Create, Work, Play, Socialize, Learn, Develop) or use the search icon in the top left corner to find a specific app.
@@ -14,7 +14,7 @@ On AnduinOS 2, **Software** (also called **App Store**) is GNOME Software. The `
 
 ### Flatpak: The Future of Linux Apps
 
-When you browse the Software center, you will notice a section for **Popular Apps** containing familiar names like Firefox, Google Chrome, Discord, Spotify, and Steam.
+When you browse **Software**, you will notice a section for **Popular Apps** containing familiar names like Firefox, Google Chrome, Discord, Spotify, and Steam.
 
 ![Popular Apps](images/software-center-popular.png){ width=678 }
 
@@ -22,7 +22,7 @@ Many desktop applications are available as **Flatpaks**. Review the selected sou
 
 Flatpak applications use a sandbox, but permissions differ between applications. Check requested access; a sandbox does not guarantee that software is trustworthy. Flatpak applications update separately from APT. Removing an application may leave its user data behind.
 
-## The App Store is missing or finds no applications
+## Software is missing or finds no applications
 
 First confirm Internet access and your configured [software source](./Select-Best-Apt-Source.md). On AnduinOS 2, install the store components with:
 
@@ -48,7 +48,7 @@ This metapackage installs `gstreamer1.0-plugins-bad`, `gstreamer1.0-plugins-ugly
 
 ## Advanced: Using the Terminal (APT)
 
-While the Software center is perfect for everyday graphical applications, developers and power users may need to install command-line utilities, libraries, or system-level tools. For this, AnduinOS uses the advanced packaging tool (`apt`).
+While **Software** is perfect for everyday graphical applications, developers and power users may need to install command-line utilities, libraries, or system-level tools. For this, AnduinOS uses the advanced packaging tool (`apt`).
 
 Open your terminal (`Ctrl + Alt + T`) and use the following commands, replacing `package-name` with the actual package name and `keyword` with your search term:
 

@@ -29,16 +29,16 @@ AnduinOS repository updates include application and system-integration fixes and
 
 Updates to kernels or running applications may still require a restart or logout to take full effect. Automatic APT updates do not replace checking for updates to Flatpak applications or other software managed separately.
 
-## Managing Updates via App Store (Recommended)
+## Managing Updates via Software (Recommended)
 
-For reviewing available system and application updates, use the built-in **App Store** (GNOME Software).
+For reviewing available system and application updates, use the built-in **Software** app (GNOME Software).
 
-1. Open your application menu and launch **App Store**.
+1. Open your application menu and launch **Software**.
 2. Navigate to the **Updates** tab.
 3. Click **Download** if updates are available.
 4. Once downloaded, click **Restart & Update**.
 
-![App Store Updates Tab](images/app-store-updates.png)
+![Software Updates Tab](images/app-store-updates.png)
 
 ### Why "Restart & Update"? (Offline Updates)
 AnduinOS uses **Offline Updates** to apply system updates outside the desktop session.
@@ -59,7 +59,7 @@ In [Control Panel](../Applications/System/Control-Panel/Control-Panel.md), open 
 
 ![Control Panel Software Source window with Check for Updates and expandable Terminal Output](../Applications/System/Control-Panel/images/software-source.png)
 
-These are APT system-package operations. Flatpak application updates remain available through App Store. This window also offers **Switch to Fastest Mirror**; changing the mirror refreshes package indexes but does not itself install package upgrades. See [Select best APT source](./Select-Best-Apt-Source.md).
+These are APT system-package operations. Flatpak application updates remain available through **Software** (GNOME Software). This window also offers **Switch to Fastest Mirror**; changing the mirror refreshes package indexes but does not itself install package upgrades. See [Select best APT source](./Select-Best-Apt-Source.md).
 
 Restart after an update when needed for the kernel or running applications to use the new code.
 
