@@ -16,20 +16,19 @@ flatpak install flathub com.nextcloud.desktopclient.nextcloud
 
 ## System install
 
-To install Nextcloud Desktop Client on AnduinOS, you can run:
+To install the Nextcloud Desktop Client from the default Ubuntu/AnduinOS repositories, run:
 
 ```bash
-sudo add-apt-repository -y ppa:nextcloud-devs/client
-sudo apt update
-sudo apt install nextcloud-desktop nautilus-nextcloud
+sudo apt-get update
+sudo apt-get install -y nextcloud-desktop nautilus-nextcloud
 ```
 
 That's it. You can now start using Nextcloud on AnduinOS.
 
-To install Nextcloud CLI client on AnduinOS, you can run:
+To install the Nextcloud CLI client (`nextcloudcmd`) on AnduinOS, run:
 
 ```bash
-sudo apt install nextcloud-client
+sudo apt-get install -y nextcloud-desktop-cmd
 ```
 
 And then you can run `nextcloudcmd` to sync your files with Nextcloud server.

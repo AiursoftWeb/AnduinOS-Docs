@@ -6,10 +6,11 @@
 
 tldr is a collaborative cheatsheets for console commands. [source code](https://github.com/tldr-pages/tldr)
 
-Run this command to install tldr on AnduinOS:
+Run this command to install a `tldr` client (`tealdeer`) on AnduinOS:
 
 ```bash
-sudo apt install tldr
+sudo apt-get update
+sudo apt-get install -y tealdeer
 ```
 
 Try to checkout how to use `tar` with tldr:

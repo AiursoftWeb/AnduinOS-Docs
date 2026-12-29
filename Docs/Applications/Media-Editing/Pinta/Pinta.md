@@ -13,12 +13,3 @@ You can install Pinta via Flatpak by running the following commands in your term
 ```bash
 flatpak install flathub com.github.PintaProject.Pinta
 ```
-
-## System install
-
-To install Pinta on AnduinOS, you can run:
-
-```bash
-sudo apt update
-sudo apt install pinta
-```
