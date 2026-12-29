@@ -24,9 +24,9 @@ While we provide an official way to install some applications, you can also inst
 
 Before continuing, you need to know how to open terminal on AnduinOS.
 
-!!! note "App Store, Software and GNOME Software"
+!!! note "Software (GNOME Software)"
 
-    `anduinos-appstore` provides GNOME Software and Flatpak integration. **App Store** and **Software** refer to the same application.
+    `anduinos-appstore` provides upstream **GNOME Software** (shown in the application menu as **Software**) with Flatpak and Flathub integration.
 
     Start with [installing, removing and choosing default applications](../Install/Installing-Applications.md). That guide also covers `.deb` files, AppImages and missing store components. The catalog below contains individual application guides; a catalog entry is not a guarantee of vendor support.
 

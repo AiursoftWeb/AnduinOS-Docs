@@ -113,7 +113,7 @@ file /path/to/program.exe
 
 ### Bottles setup fails
 
-Confirm that the computer can reach Flathub, retry the launch, and expand **Advanced Status and Logs**. You can also open the App Store and install Bottles manually before launching the file again.
+Confirm that the computer can reach Flathub, retry the launch, and expand **Advanced Status and Logs**. You can also open **Software** (GNOME Software) and install Bottles manually before launching the file again.
 
 ### The program starts but cannot see hardware
 

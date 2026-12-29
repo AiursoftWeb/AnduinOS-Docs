@@ -76,7 +76,7 @@ For system-wide Flatpaks, do the same for that installation:
 flatpak uninstall --system --unused
 ```
 
-See the [Flatpak command guide](https://docs.flatpak.org/en/latest/using-flatpak.html) for installation scopes and unused runtimes. Read each proposed removal. Neither command is a request to erase all application data. AnduinOS 2 normally uses its App Store with Flatpak; do not install Snap merely to follow a generic Snap-cleanup tutorial.
+See the [Flatpak command guide](https://docs.flatpak.org/en/latest/using-flatpak.html) for installation scopes and unused runtimes. Read each proposed removal. Neither command is a request to erase all application data. AnduinOS 2 normally uses **Software** (GNOME Software) with Flatpak; do not install Snap merely to follow a generic Snap-cleanup tutorial.
 
 ## When deleting files does not free enough space
 
