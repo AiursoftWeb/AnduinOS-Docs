@@ -33,7 +33,7 @@ cat << EOF | sudo tee /usr/share/applications/antigravity.desktop >/dev/null
 [Desktop Entry]
 Name=Antigravity
 Comment=Antigravity Application
-Exec=/opt/Antigravity-x64/antigravity --no-sandbox
+Exec=/opt/Antigravity-x64/antigravity
 Terminal=false
 Type=Application
 Categories=Utility;
@@ -44,10 +44,6 @@ EOF
 !!! warning "The link above may be outdated"
 
     The link above may be outdated. Please visit the [official download page](https://antigravity.google/download) to get the latest version.
-
-!!! warning "Sandbox note for Ubuntu 24.04+"
-
-    The `--no-sandbox` flag is required on Ubuntu 24.04+ due to AppArmor restrictions.
 
 !!! warning "Unable to automatically upgrade this application"
 
