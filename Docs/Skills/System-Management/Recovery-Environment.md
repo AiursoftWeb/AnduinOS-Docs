@@ -2,7 +2,7 @@
 
 The AnduinOS Recovery Environment is a small, independent Linux system for restoring Btrfs system snapshots when the installed operating system cannot boot. Select **AnduinOS Recovery Environment** in GRUB, choose a snapshot, confirm restoration, and restart. A Live USB and network connection are not required for this workflow.
 
-This feature is introduced for new AMD64 and ARM64 installations in **2.0.6**. It requires the installer's **Erase disk** option with a supported, unencrypted, single-device Btrfs layout using `@root` and `@snapshots`. Ordinary upgrades do not create a recovery partition. Ext4 and reused-partition installations do not receive this feature automatically.
+This is an **[AnduinOS 2 Pro](../../AnduinOS-Pro.md)** feature introduced for new AMD64 and ARM64 installations in **2.0.6**. It supports a single-device Btrfs layout using `@root` and `@snapshots`, either unencrypted or using the installer's single-partition LUKS2 encryption (LVM and RAID layouts are not supported). Ordinary upgrades and ext4 or reused-partition installations do not receive a recovery partition automatically.
 
 For everyday snapshot management, see [Disk Snapshots Manager](../../Applications/System/Disk-Snapshots-Manager/Disk-Snapshots-Manager.md). For EFI files, MOK enrollment, and bootloader repair, see the [boot-stack and signing guide](../../Install/Secure-Boot-Signing-Architecture.md).
 
@@ -23,7 +23,7 @@ GRUB loads a separate kernel and a compressed initramfs from the recovery partit
 | C/LVGL graphical browser | Display snapshot selection, confirmation, progress, and restart controls directly through DRM/framebuffer. |
 | Selected libraries, fonts, cursor, and scripts | Provide the runtime, snapshot-title rendering, and startup/action integration. |
 
-The recovery image contains the tools, not the snapshots. Snapshots remain on the Btrfs filesystem. The graphical interface offers system recovery; it does not create new backup snapshots or restore Home. Its interface is currently in English, with fonts for displaying Chinese snapshot titles. If graphical startup fails, a text menu is available, provided the required display and input support works.
+The recovery image contains the tools, not the snapshots. Snapshots remain on the Btrfs filesystem. The graphical interface offers system recovery (including an optional **Snapshot Current State** safety snapshot before rolling back); it does not restore Home. Its interface is currently in English, with fonts for displaying Chinese snapshot titles. If graphical startup fails, a text menu is available, provided the required display and input support works.
 
 ## How the image is built
 

@@ -45,7 +45,7 @@ Once preparation is armed, the manager starts an automatic **60-second restart c
 
 The manager creates a safety snapshot first. An ordinary System rollback preserves Home and snapshot history, and the chosen recovery point can be reused. After login, verify the original symptom and inspect your current documents.
 
-If the system cannot boot, consult the [Independent Recovery Environment](./Recovery-Environment.md) guide **only if your installation has that GRUB entry and meets its prerequisites**. That feature is documented for supported new 2.0.6 installations; ordinary upgrades do not create its recovery partition. Otherwise use the recovery options appropriate to your installation. Do not assume every AnduinOS 2 computer has an independent recovery environment.
+If the system cannot boot, consult the [Independent Recovery Environment](./Recovery-Environment.md) guide **only if your installation has that [AnduinOS 2 Pro](../../AnduinOS-Pro.md) GRUB entry and meets its prerequisites**. That Pro feature is available on supported new 2.0.6+ installations; ordinary upgrades do not create its recovery partition. Otherwise use the recovery options appropriate to your installation. Do not assume every AnduinOS 2 computer has an independent recovery environment.
 
 ## Restore all Home data only when intended
 
