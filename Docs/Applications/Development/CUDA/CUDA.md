@@ -1,108 +1,76 @@
 # CUDA
 
-CUDA (Compute Unified Device Architecture) is a parallel computing platform and application programming interface (API) model created by NVIDIA. It allows software developers to use a CUDA-enabled graphics processing unit (GPU) for general-purpose processing.
+CUDA (Compute Unified Device Architecture) is a parallel computing platform and programming model created by NVIDIA for running compute workloads on CUDA-enabled GPUs.
 
 ## Before installing CUDA
 
-Before installing CUDA, you need to make sure you have a compatible GPU. You can check the list of CUDA-enabled GPUs here: [https://developer.nvidia.com/cuda-gpus](https://developer.nvidia.com/cuda-gpus).
-
-Try running `nvidia-smi` to see if you have a compatible GPU.
+Verify that your NVIDIA GPU and driver are installed and working:
 
 ```bash
 nvidia-smi
 ```
 
-## Install CUDA
+Check the [NVIDIA CUDA-enabled GPU list](https://developer.nvidia.com/cuda-gpus) and [CUDA Toolkit release notes](https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html) to confirm which CUDA version your driver supports.
 
-To install CUDA, download it here: [https://developer.nvidia.com/cuda-toolkit-archive](https://developer.nvidia.com/cuda-toolkit-archive).
+## Install CUDA Toolkit
 
-You also need to decide which version of CUDA to install. **Not every CUDA version supports every driver version.**
+Install the CUDA Toolkit via APT using one of these options:
 
-First, use `nvidia-smi` to find the installed driver version. Then check which CUDA versions it supports:
-
-[https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html](https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html)
-
-Run:
+- **Ubuntu / AnduinOS repository (simplest):**
 
 ```bash
-echo "Installing CUDA... Do NOT select the driver!!!"
-sudo sh ./cuda_11.8.0_520.61.05_linux.run
+sudo apt-get update
+sudo apt-get install -y nvidia-cuda-toolkit
+```
 
-PATH="$PATH:/usr/local/cuda/bin"
-echo "PATH=\"$PATH\"" | sudo tee /etc/environment > /dev/null
+- **Latest NVIDIA official APT repository:** Follow the [NVIDIA CUDA Downloads](https://developer.nvidia.com/cuda-downloads) instructions for Linux -> x86_64/arm64 -> Ubuntu -> deb (network), then install `cuda-toolkit`.
 
-source /etc/environment
+If CUDA is installed under `/usr/local/cuda`, add it to `PATH` via `/etc/profile.d/cuda.sh` instead of overwriting `/etc/environment`:
 
+```bash
+cat << 'EOF' | sudo tee /etc/profile.d/cuda.sh > /dev/null
+export PATH="/usr/local/cuda/bin${PATH:+:$PATH}"
+export LD_LIBRARY_PATH="/usr/local/cuda/lib64${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+EOF
+source /etc/profile.d/cuda.sh
 nvcc --version
 ```
 
-That would install CUDA 11.8.0 on your system.
+## Install NVIDIA Container Toolkit
 
-## Install Nvidia Container Toolkit
-
-If you are using Docker, you may need to install Nvidia Container Toolkit.
-
-Please refer to [document here](../Docker/Docker.md) to install Docker and Nvidia Container Toolkit if you need CUDA in Docker.
+If you want GPU access inside Docker containers, see the [Docker guide](../Docker/Docker.md).
 
 ## Install cuDNN
 
-To install cuDNN, download it here: [https://developer.nvidia.com/rdp/cudnn-download](https://developer.nvidia.com/rdp/cudnn-download).
+Follow the [NVIDIA cuDNN Downloads](https://developer.nvidia.com/cudnn-downloads) page for your Ubuntu LTS release and architecture to add NVIDIA's APT keyring and install the current `cudnn` package (for example, `libcudnn9-*`).
 
-Run:
+## Install PyTorch with CUDA
 
-```bash
-echo "Installing CUDNN..."
-sudo apt-get install ./cudnn-local-repo-ubuntu2204-8.9.0.131_1.0-1_amd64_cuda11.deb -y
-sudo cp /var/cudnn-local-repo-*/cudnn-local-*-keyring.gpg /usr/share/keyrings/
-sudo apt-get update
-sudo apt-get install libcudnn8=8.9.0.131-1+cuda11.8
-sudo apt-get install libcudnn8-dev=8.9.0.131-1+cuda11.8
-sudo apt-get install libfreeimage-dev
-```
-
-## Install PyTorch
-
-**DO NOT** directly type `pip install torch`!!! The torch you installed may not be compatible with your CUDA and you may see error:
-
-> AssertionError: Torch not compiled with CUDA enabled
-
-First open here: [PyTorch](https://pytorch.org/get-started/locally/)
-
-And finish this tutorial:
-
-![tutorial-pytorch](https://anduin.aiursoft.com/image/img-42995c63-588b-408b-9053-1c1df8ecabc8.png)
-
-You may see a command:
+Ubuntu 24.04+ and AnduinOS 2 enforce PEP 668, so install PyTorch inside a Python virtual environment rather than running bare `pip3 install`:
 
 ```bash
-pip3 install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu118
+sudo apt-get install -y python3-venv
+python3 -m venv ~/pytorch-env
+source ~/pytorch-env/bin/activate
 ```
 
-That should be the correct command to run.
+Then copy the matching CUDA wheel command from [PyTorch Get Started](https://pytorch.org/get-started/locally/) and run it inside the activated virtual environment.
 
-## How to tell if the driver is installed?
+## Verify your installation
 
-Run:
+### Driver
 
 ```bash
 nvidia-smi
 ```
 
-To get more details, like if it is licensed, run:
+### CUDA compiler
 
 ```bash
-nvidia-smi -q
+nvcc --version
 ```
 
-## How to tell if CUDA is installed?
-
-Run:
-
-```bash
-/usr/local/cuda/bin/nvcc --version
-```
-
-To test the CUDA, create a `hello-world.cu`:
+You can also compile and run a small `hello-world.cu` test:
 
 ```c
 #include <stdio.h>
@@ -114,53 +82,20 @@ __global__ void helloCUDA()
 
 int main()
 {
-    // 4 blocks, 8 threads per block
-    int numBlocks = 4;
-    int threadsPerBlock = 8;
-
-    // launch kernel
-    helloCUDA<<<numBlocks, threadsPerBlock>>>();
-
-    // wait for device to finish
+    helloCUDA<<<4, 8>>>();
     cudaDeviceSynchronize();
-
     return 0;
 }
 ```
-
-Now run it!
 
 ```bash
 nvcc ./hello-world.cu -o hello-world && ./hello-world
 ```
 
-## How to tell if cuDNN is installed?
+### PyTorch CUDA availability
 
-Run:
-
-```bash
-cat /usr/include/cudnn_version.h | grep CUDNN_M
-```
-
-To test it, run:
+Inside your virtual environment (`source ~/pytorch-env/bin/activate`), run:
 
 ```bash
-cp -r /usr/src/cudnn_samples_v8/ /tmp
-cd  /tmp/cudnn_samples_v8/mnistCUDNN
-make clean && make
-./mnistCUDNN
-```
-
-If cuDNN is properly installed and running on your Linux system, you will see a message similar to the following:
-
->Test passed!
-
-## How to tell if torch is installed?
-
-Run `python`, and type:
-
-```python
-import  torch
-
-print(torch.cuda.is_available())
+python3 -c "import torch; print(torch.cuda.is_available())"
 ```
