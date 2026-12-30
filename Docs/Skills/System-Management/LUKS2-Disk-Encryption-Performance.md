@@ -115,6 +115,7 @@ To disable workqueue bypass at any time:
 
 ## Related Documentation
 
+* [Why No Automatic Disk Decryption](Why-No-Automatic-Disk-Decryption.md)
 * [System Tweaks and Sysctl](System-Tweaks-and-Sysctl.md)
 * [GRUB Display Modes](GRUB-Display-Modes.md)
 * [Recovery Environment](Recovery-Environment.md)

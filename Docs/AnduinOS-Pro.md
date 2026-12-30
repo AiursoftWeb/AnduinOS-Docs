@@ -15,7 +15,7 @@ Standard **AnduinOS 2** remains free, open-source software (GPLv3) with the full
 Full-disk encryption keeps your files unreadable without your key—even if a powered-off laptop is lost or someone physically removes the storage drive.
 
 - Covers system files, personal files, and disk swap on supported installations.
-- Unlocks with your disk passphrase or emergency recovery key.
+- Unlocks with your disk passphrase or emergency recovery key ([why AnduinOS does not offer passwordless automatic decryption](Skills/System-Management/Why-No-Automatic-Disk-Decryption.md)).
 
 !!! note "Encryption is not a backup"
     Disk encryption protects data at rest when your machine is powered off. Store your emergency recovery key separately and keep independent backups of important data.

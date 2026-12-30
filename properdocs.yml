@@ -96,6 +96,7 @@ nav:
       - System Tweaks and Sysctl: Skills/System-Management/System-Tweaks-and-Sysctl.md
       - Wi-Fi Regulatory Domain: Skills/System-Management/Wi-Fi-Regulatory-Domain.md
       - LUKS2 Disk Encryption Performance: Skills/System-Management/LUKS2-Disk-Encryption-Performance.md
+      - Why No Automatic Disk Decryption: Skills/System-Management/Why-No-Automatic-Disk-Decryption.md
       - GRUB Boot Menu: Skills/System-Management/GRUB-Boot-Menu.md
       - GRUB Display Modes: Skills/System-Management/GRUB-Display-Modes.md
       - Disk Cleanup: Skills/System-Management/Disk-Cleanup.md
