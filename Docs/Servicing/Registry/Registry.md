@@ -105,13 +105,15 @@ services:
       - "/bin/sh"
       - "-c"
       - |
-        echo "Installing docker";
-        apk add --no-cache docker;
-        echo "Starting registry cleaner";
+        echo "Installing docker-cli";
+        apk add --no-cache docker-cli;
+        echo "Starting registry cleaner loop";
         sleep 20;
-        docker ps --filter name=registry-server -q | xargs -r -I {} docker exec {} registry garbage-collect /etc/docker/registry/config.yml --delete-untagged=true;
-        echo "Garbage collection done. Sleeping infinitely.";
-        sleep infinity;
+        while true; do
+          docker ps --filter name=registry-server -q | xargs -r -I {} docker exec {} registry garbage-collect /etc/docker/registry/config.yml --delete-untagged=true;
+          echo "Garbage collection done. Sleeping 24 hours.";
+          sleep 86400;
+        done
     deploy:
       resources:
         limits:

@@ -141,22 +141,24 @@ sudo tar -xzvf /mnt/backup/etc-backup.tar.gz -C /
 You can automate the backup process by creating a cron job. For example, to backup your home directory every day at 2:00 AM, you can run:
 
 ```bash title="Setup automatic backup at 2:00 AM"
-echo "
-#!/bin/bash
+sudo tee /usr/local/bin/backup.sh > /dev/null <<EOF
+#!/usr/bin/env bash
+set -euo pipefail
 DEVICE=/dev/sda1
-if [ -e \$DEVICE ]; then
-    sudo mkdir -p /mnt/backup
-    sudo mount \$DEVICE /mnt/backup
-    
-    sudo rsync -Aavx --delete --update /home/$USER /mnt/backup/
-    sudo umount /mnt/backup
+TARGET_USER="$USER"
+if [ -e "\$DEVICE" ]; then
+    mkdir -p /mnt/backup
+    mount "\$DEVICE" /mnt/backup
+    trap 'umount /mnt/backup 2>/dev/null || true' EXIT
+    rsync -Aavx --delete --update "/home/\$TARGET_USER" /mnt/backup/
 else
-    echo \"No \$DEVICE, skipping backup...\"
+    echo "No \$DEVICE, skipping backup..."
     DATE=\$(date +'%Y-%m-%d-%H-%M-%S')
-    echo \"On \$DATE, no \$DEVICE, backup failed\" | sudo tee -a /etc/motd
+    echo "On \$DATE, no \$DEVICE, backup failed" >> /etc/motd
     exit 1
 fi
-" | sudo tee /usr/local/bin/backup.sh
+EOF
 sudo chmod +x /usr/local/bin/backup.sh
-(crontab -l ; echo "0 2 * * * /usr/local/bin/backup.sh") | crontab -
+echo "0 2 * * * root /usr/local/bin/backup.sh" | sudo tee /etc/cron.d/home-backup > /dev/null
+sudo chmod 0644 /etc/cron.d/home-backup
 ```
