@@ -101,7 +101,7 @@ First, confirm your NVIDIA GPU is detected:
 lspci | grep -i nvidia
 ```
 
-Ensure you have the proprietary NVIDIA drivers installed. Refer to the [suspicious link removed].
+Ensure you have the proprietary NVIDIA drivers installed. Refer to the [NVIDIA Driver Installation Guide](../../../Install/Install-Nvidia-Drivers.md).
 
 Verify the driver status:
 
@@ -120,11 +120,12 @@ If you haven't installed Docker yet, do so now (see the top of this page). Then,
 curl -fsSL https://nvidia.github.io/libnvidia-container/gpgkey | sudo gpg --dearmor -o /usr/share/keyrings/nvidia-container-toolkit-keyring.gpg
 curl -s -L https://nvidia.github.io/libnvidia-container/stable/deb/nvidia-container-toolkit.list | sed 's#deb https://#deb [signed-by=/usr/share/keyrings/nvidia-container-toolkit-keyring.gpg] https://#g' | sudo tee /etc/apt/sources.list.d/nvidia-container-toolkit.list
 
-# Install packages
+# Install the NVIDIA Container Toolkit
 sudo apt-get update
-sudo apt-get install -y nvidia-container-toolkit nvidia-docker2
+sudo apt-get install -y nvidia-container-toolkit
 
-# Restart Docker to apply changes
+# Configure Docker runtime and restart Docker
+sudo nvidia-ctk runtime configure --runtime=docker
 sudo systemctl restart docker
 ```
 
@@ -133,7 +134,7 @@ sudo systemctl restart docker
 Verify that Docker can see your GPU:
 
 ```bash
-sudo docker run --rm --gpus all nvidia/cuda:11.6.2-base-ubuntu20.04 nvidia-smi
+sudo docker run --rm --gpus all nvidia/cuda:12.9.2-base-ubuntu24.04 nvidia-smi
 ```
 
 ### 4. Advanced: GPU in Docker Swarm
@@ -187,7 +188,7 @@ docker swarm init --advertise-addr $(hostname -I | awk '{print $1}') || true
 
 docker service create --replicas 1 \
   --name tensor-qs \
-  --generic-resource "NVIDIA-GPU=0" \
+  --generic-resource "NVIDIA-GPU=1" \
   tomlankhorst/tensorflow-quickstart
 ```
 
@@ -210,7 +211,7 @@ To request GPU resources in a `docker-compose.yml` file:
 ```yaml
 services:
   cuda_app:
-    image: nvidia/cuda:11.6.2-base-ubuntu20.04
+    image: nvidia/cuda:12.9.2-base-ubuntu24.04
     command: nvidia-smi
     deploy:
       resources:
