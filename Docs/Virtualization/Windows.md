@@ -13,7 +13,7 @@ Before starting, we need to understand the following concepts:
 * **SPICE**: Simple Protocol for Independent Computing Environments. It is a remote display system built for virtual environments. It provides better performance and features than VNC.
 * **VNC**: Virtual Network Computing. It is a graphical desktop-sharing system that uses the Remote Frame Buffer protocol to remotely control another computer.
 * **QXL**: A high-performance display driver for the SPICE protocol. It provides better performance and features than the standard VGA driver.
-* **Hyper-V**: A hypervisor developed by Microsoft. It is available on Windows Server and Windows 10 Pro/Enterprise/Education editions. It
+* **Hyper-V**: A hypervisor developed by Microsoft. It is available on Windows Server and Windows 10/11 Pro, Enterprise, and Education editions.
 * **Serial controller**: A device that allows communication between the host and guest through a serial port. It is useful for debugging and logging.
 * **SCSI controller**: A device that allows the guest to access SCSI devices. It provides better performance and features than the standard IDE controller.
 * **QCOW2**: A disk image format used by QEMU. It supports copy-on-write, encryption, and compression.
@@ -243,7 +243,7 @@ If you see the `Kernel driver in use: vfio-pci`, it means the GPU is offline and
 
 ## Download Windows ISO
 
-To install Windows on a virtual machine, you need to download the Windows ISO file. You can download it from the [official Microsoft website](https://www.microsoft.com/en-us/software-download/windows10).
+To install Windows on a virtual machine, you need to download the Windows ISO file. You can download it from the [official Microsoft website](https://www.microsoft.com/en-us/software-download/windows11).
 
 After downloading the ISO file, you can use it to install Windows on the virtual machine.
 
@@ -274,7 +274,7 @@ After creating the virtual machine, you may want to adjust the settings to impro
 
 In this section, we need to adjust XML configuration of the virtual machine. To do this, you need to enable XML editing in virt-manager.
 
-First, open `Virt-Manage` and create a new virtual machine. Then, go to `Edit` -> `Preferences` -> `General` and enable `Enable XML editing`.
+First, open `virt-manager` and create a new virtual machine. Then, go to `Edit` -> `Preferences` -> `General` and enable `Enable XML editing`.
 
 Then, open your virtual machine. Click `Show virtual hardware details` -> `Overview` and then you can adjust the settings of the virtual machine.
 
@@ -401,7 +401,7 @@ For Windows virtual machines, you may want to enable UEFI (Unified Extensible Fi
 
 To enable UEFI for your virtual machines, you need to adjust the settings of the virtual machine.
 
-First, open `Virt-Manage` and create a new virtual machine. Then, go to `Edit` -> `Preferences` -> `General` and enable `Enable XML editing`.
+First, open `virt-manager` and create a new virtual machine. Then, go to `Edit` -> `Preferences` -> `General` and enable `Enable XML editing`.
 
 Then, open your virtual machine. Click `Show virtual hardware details` -> `Overview` and add the following lines to the XML configuration:
 
@@ -417,7 +417,7 @@ That's it!
 
 For Windows virtual machines, you may want to enable Secure Boot to improve the security of the virtual machine. Secure Boot is a feature of UEFI that ensures that the system only runs software that is signed by a trusted certificate authority. If you want to enable Secure Boot for your virtual machines, you need to adjust the settings of the virtual machine.
 
-First, open `Virt-Manage` and create a new virtual machine. Then, go to `Edit` -> `Preferences` -> `General` and enable `Enable XML editing`.
+First, open `virt-manager` and create a new virtual machine. Then, go to `Edit` -> `Preferences` -> `General` and enable `Enable XML editing`.
 
 Then, open your virtual machine. Click `Show virtual hardware details` -> `Overview` and add the following lines to the XML configuration:
 
@@ -444,7 +444,7 @@ First, install `swtpm` by running the following command on host:
 sudo apt install swtpm swtpm-tools
 ```
 
-Then, open `Virt-Manage` and create a new virtual machine. Then, go to `Edit` -> `Preferences` -> `General` and enable `Enable XML editing`.
+Then, open `virt-manager` and create a new virtual machine. Then, go to `Edit` -> `Preferences` -> `General` and enable `Enable XML editing`.
 
 Then, open your virtual machine. Click `Show virtual hardware details` -> `Overview` and add the following lines to the XML configuration:
 
@@ -462,7 +462,7 @@ Then, open your virtual machine. Click `Show virtual hardware details` -> `Overv
 
 To pass through a PCIe device to a virtual machine, you can follow these steps:
 
-First, open `Virt-Manage` and create a new virtual machine. Then, go to `Edit` -> `Preferences` -> `General` and enable `Enable XML editing`.
+First, open `virt-manager` and create a new virtual machine. Then, go to `Edit` -> `Preferences` -> `General` and enable `Enable XML editing`.
 
 ### Pass through via GUI
 
@@ -515,7 +515,7 @@ The `<hostdev>.<address>` is the address of the PCIe device in the virtual machi
 
 Windows only enable some performance feature when it detects that it is running on a Hyper-V hypervisor. To enable these features, you can add the following lines to the XML configuration:
 
-First, open `Virt-Manage` and create a new virtual machine. Then, go to `Edit` -> `Preferences` -> `General` and enable `Enable XML editing`.
+First, open `virt-manager` and create a new virtual machine. Then, go to `Edit` -> `Preferences` -> `General` and enable `Enable XML editing`.
 
 Then, open your virtual machine. Click `Show virtual hardware details` -> `Overview` and add the following lines to the XML configuration:
 
@@ -549,7 +549,7 @@ By default, the CPU cores are shared among all virtual machines. This will cause
 
 It is suggested to isolate CPU cores for virtual machines, you can follow these steps:
 
-First, open `Virt-Manage` and create a new virtual machine. Then, go to `Edit` -> `Preferences` -> `General` and enable `Enable XML editing`.
+First, open `virt-manager` and create a new virtual machine. Then, go to `Edit` -> `Preferences` -> `General` and enable `Enable XML editing`.
 
 Then, open your virtual machine. Click `Show virtual hardware details` -> `Overview` and edit the XML configuration.
 

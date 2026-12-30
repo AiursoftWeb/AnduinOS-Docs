@@ -119,7 +119,7 @@ However, **migrating existing UEFI AMD64 and ARM64 installations to the AnduinOS
 When an installed UEFI AMD64 or ARM64 system is still using the legacy Ubuntu bootloader, **Control Panel** displays a **Bootloader Upgrade Recommended** prompt on startup:
 
 1. Click **Fix** in the Control Panel prompt (or open **Driver Center → Secure Boot** directly).
-2. **If Secure Boot is enabled:** Driver Center first guides you to create and enroll a unified MOK certificate (requiring one reboot to confirm enrollment in the blue MOKManager screen), and then lets you replace the bootloader once that certificate is trusted.
+2. **If Secure Boot is enabled:** Driver Center first guides you to create and enroll a unified MOK certificate (requiring one reboot to confirm enrollment in the blue MokManager screen), and then lets you replace the bootloader once that certificate is trusted.
 3. **If Secure Boot is disabled:** Driver Center prepares the local signing identity and lets you switch to the AnduinOS bootloader directly. Before turning Secure Boot on later, enroll the certificate in Driver Center first.
 
 Enrollment becomes usable without a separate manual **Use** step. Future signing uses the configured new identity; existing enrolled certificates are not automatically removed, and modules already trusted through them need not suddenly stop working.

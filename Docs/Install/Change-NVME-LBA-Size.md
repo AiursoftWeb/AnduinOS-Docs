@@ -1,6 +1,6 @@
 # Change NVME LBA Size (Optional)
 
-Since we are about to deploy AnduinOS on a machine, and you may have a NVME SSD with 512 bytes Logical Block Addressing (LBA) size, we recommend changing it to 4K (4096 bytes) LBA size for better performance.
+Since we are about to deploy AnduinOS on a machine, and you may have an NVMe SSD with 512 bytes Logical Block Addressing (LBA) size, we recommend changing it to 4K (4096 bytes) LBA size for better performance.
 
 !!! tip "This is fully optional"
 

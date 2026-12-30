@@ -282,14 +282,14 @@ A: You can try setting `mem_sleep_default=deep` in your boot loader configuratio
 
 A: Some modern laptops have disabled S3 in favor of S0ix. If you don’t see `deep` as an option, that usually means S3 is not exposed by your firmware.
 
-**Q: Why my computer failed to boot but with message below?**
+**Q: Why did my computer fail to boot with the message below?**
 
 ```text
-Free initramfs and sswitch to another root fss:
-chroot to NEW_ROOTT. delete all in /, move NEW_ROOT to /.
-execute NEW_INIT. PID must be 1. NEW_ROOT musst be a mountpoint.
+Free initramfs and switch to another root fs:
+chroot to NEW_ROOT. delete all in /, move NEW_ROOT to /.
+execute NEW_INIT. PID must be 1. NEW_ROOT must be a mountpoint.
 
--c DEV Reopen sstdio to DEV after switch
+-c DEV Reopen stdio to DEV after switch
 -d CAPS Drop capabilities
 -n Dry run
 

@@ -12,7 +12,7 @@ flatpak install flathub cn.feishu.Feishu
 
 ByteDance Feishu is a communication and collaboration tool. It is a competitor to Slack and Microsoft Teams.
 
-To Install Feishu on AnduinOS, first download a deb package form [here](https://www.feishu.cn/download). Then you can install it with `apt`:
+To Install Feishu on AnduinOS, first download a deb package from [here](https://www.feishu.cn/download). Then you can install it with `apt`:
 
 ```bash
 api=https://www.feishu.cn/api/package_info?platform=10
