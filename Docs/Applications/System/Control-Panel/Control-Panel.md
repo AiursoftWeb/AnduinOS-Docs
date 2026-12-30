@@ -27,7 +27,7 @@ Use these entries to configure the corresponding feature:
 | --- | --- |
 | APT mirrors, Flathub source, and system package updates | Programs → Software Source |
 | Default operating system, boot menu wait time, and GRUB display mode | System and Security → Startup and Boot |
-| LUKS disk encryption, recovery keys, and TPM auto-unlock (AnduinOS 2 Pro) | System and Security → Disk Encryption (opens Driver Center) |
+| LUKS disk encryption and recovery keys (AnduinOS 2 Pro) | System and Security → Disk Encryption (opens Driver Center) |
 | Desktop memory protection and foreground application priority | System and Security → Virtual Memory Settings, then its **Memory Protection** tab |
 | On-device local AI (`Why AI`) | AI Stack → On-device AI |
 | Bash command suggestions | AI Stack → Bash Command Predictions |
