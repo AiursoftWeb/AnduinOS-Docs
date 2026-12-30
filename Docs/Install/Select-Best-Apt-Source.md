@@ -100,21 +100,20 @@ find_fastest_mirror() {
         "https://mirrors.nic.funet.fi/ubuntu/"              # Finland
         "https://mirror.ubuntu.ikoula.com/"                 # France
         "https://mirror.xtom.com.hk/ubuntu/"                # Hong Kong
-        "https://mirrors.piconets.webwerks.in/ubuntu-mirror/ubuntu/" # India
+        "https://mirrors.nxtgen.com/ubuntu-mirror/ubuntu/"  # India
         "https://ftp.udx.icscoe.jp/Linux/ubuntu/"           # Japan
         "https://ftp.kaist.ac.kr/ubuntu/"                   # Korea
         "https://ubuntu.mirror.garr.it/ubuntu/"             # Italy
         "https://ftp.uni-stuttgart.de/ubuntu/"              # Germany
         "https://mirror.i3d.net/pub/ubuntu/"                # Netherlands
-        "https://mirroronet.pl/pub/mirrors/ubuntu/"         # Poland
+        "https://ftp.icm.edu.pl/pub/Linux/ubuntu/"          # Poland
         "https://ubuntu.mobinhost.com/ubuntu/"              # Iran
         "https://mirror.sg.gs/ubuntu/"                      # Singapore
-        "https://mirror.enzu.com/ubuntu/"                   # United States
         "https://mirrors.iu13.net/ubuntu/"                  # United States
         "https://mirror.twds.com.tw/ubuntu/"                # Taiwan
-        "https://ubuntu.mirrors.uk2.net/ubuntu/"            # United Kingdom
+        "https://mirror.cov.ukservers.com/ubuntu/"          # United Kingdom
         "https://mirrors.ustc.edu.cn/ubuntu/"               # USTC
-        "https://mirror.sjtu.edu.cn/ubuntu/"                # SJTU
+        "https://ftp.sjtu.edu.cn/ubuntu/"                   # SJTU
         "https://mirrors.tuna.tsinghua.edu.cn/ubuntu/"      # Tsinghua
         "https://mirrors.bfsu.edu.cn/ubuntu/"               # BFSU
         "https://mirror.nju.edu.cn/ubuntu/"                 # NJU
@@ -123,9 +122,9 @@ find_fastest_mirror() {
         "https://mirrors.cloud.tencent.com/ubuntu/"         # Tencent Cloud
         "https://mirrors.huaweicloud.com/ubuntu/"           # Huawei Cloud
         "https://mirrors.zju.edu.cn/ubuntu/"                # Zhejiang University
-        "https://mirrors.isu.net.sa/apt-mirror/"            # Saudi Arabia
+        "https://mirror.maeen.sa/apt-mirror/"               # Saudi Arabia
         "https://mirror.team-host.ru/ubuntu/"               # Russia
-        "https://labs.eif.urjc.es/mirror/ubuntu/"           # Spain
+        "https://mirror.raiolanetworks.com/ubuntu/"         # Spain
         "https://mirror.alastyr.com/ubuntu/ubuntu-archive/" # Turkey
         "https://ftp.acc.umu.se/ubuntu/"                    # Sweden
         "https://mirror.kku.ac.th/ubuntu/"                  # Thailand
@@ -137,7 +136,7 @@ find_fastest_mirror() {
     # Test speed of each mirror
     for mirror in "${mirrors[@]}"; do
         echo "Testing $mirror ..." >&2
-        response="$(curl -o /dev/null -s -w "%{http_code} %{time_total}\n" \
+        response="$(curl -L -o /dev/null -s -w "%{http_code} %{time_total}\n" \
                   --connect-timeout 1 --max-time 3 "${mirror}dists/${codename}/Release")"
         
         http_code=$(echo "$response" | awk '{print $1}')
