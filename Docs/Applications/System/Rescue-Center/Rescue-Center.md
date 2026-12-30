@@ -4,8 +4,8 @@
 
 ![AnduinOS Rescue Center Home Workspace](rescue-center-home.png)
 
-> [!NOTE]
-> Rescue Center is designed for the AnduinOS Live session. If you launch it on a normally booted installation, it warns you and permanently prevents modifying the currently running root filesystem.
+!!! note
+    Rescue Center is designed for the AnduinOS Live session. If you launch it on a normally booted installation, it warns you and permanently prevents modifying the currently running root filesystem.
 
 ## Selecting an Offline Installation
 
