@@ -12,7 +12,7 @@ flatpak install flathub com.qq.QQ
 
 ## System install
 
-To Install QQ on AnduinOS, first download a deb package form [here](https://im.qq.com/linuxqq/index.shtml). Then you can install it with `apt`:
+To Install QQ on AnduinOS, first download a deb package from [here](https://im.qq.com/linuxqq/index.shtml). Then you can install it with `apt`:
 
 ```bash
 wget $(curl -s https://cdn-go.cn/qq-web/im.qq.com_new/latest/rainbow/linuxConfig.js | grep -oE 'https://[^"]+amd64[^"]*\.deb') -O qq.deb
@@ -53,5 +53,5 @@ sudo apt install linuxqq
 
     This is a repository maintained by third-party, and AnduinOS does not make any guarantees for it.
 
-    The author stadeclared that he used index redirection to allow users to download directly from the official distribution of the software, ensuring the security and legality of the source of the software package.
+    The author declared that he used index redirection to allow users to download directly from the official distribution of the software, ensuring the security and legality of the source of the software package.
 

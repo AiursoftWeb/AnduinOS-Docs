@@ -195,7 +195,7 @@ The **Secure Boot** page separates these conditions for the new AMD64 and ARM64 
 
 ![Secure Boot trust status](images/driver-center-secure-boot.png)
 
-Follow the action next to any condition requiring attention; certificate enrollment still requires confirmation in MOKManager after restarting. Once enrolled, the new identity is used without a separate **Use** step.
+Follow the action next to any condition requiring attention; certificate enrollment still requires confirmation in MokManager after restarting. Once enrolled, the new identity is used without a separate **Use** step.
 
 Ordinary updates do not forcibly replace Ubuntu's signed bootloader in the background, and a module-only certificate or absent AnduinOS GRUB package does not by itself mean that an existing Ubuntu boot chain is immediately broken. However, existing UEFI AMD64 and ARM64 installations are recommended to migrate to the AnduinOS bootloader from this page (or via the Control Panel startup prompt) to avoid upstream Ubuntu GRUB limitations such as future removal of Btrfs `/boot` support. See the [boot-stack guide](../../../Install/Secure-Boot-Signing-Architecture.md) for details, and the [Secure Boot Guide](../../../Install/First-Boot-For-Secure-Boot.md) for enrollment and recovery.
 

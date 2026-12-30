@@ -377,7 +377,7 @@ may simply require a planned reboot. Check signatures as described below.
 
 Secure Boot is a UEFI feature that prevents untrusted code from running at boot. If the NVIDIA driver is installed but its kernel modules do not load, the modules may not be signed with the enrolled AnduinOS MOK, or the AnduinOS MOK may not yet be enrolled.
 
-Keep Secure Boot enabled. Open **Driver Center**, select **Secure Boot**, and follow the displayed action to create and enroll the certificate or repair the signing configuration. Reboot when prompted. In the blue **MOKManager** screen, use the code associated with the enrollment request (`123456` for the documented AnduinOS 2.0.2 managed flow; a manual `mokutil --import` uses the password you chose), then boot back into AnduinOS.
+Keep Secure Boot enabled. Open **Driver Center**, select **Secure Boot**, and follow the displayed action to create and enroll the certificate or repair the signing configuration. Reboot when prompted. In the blue **MokManager** screen, use the code associated with the enrollment request (`123456` for the documented AnduinOS 2.0.2 managed flow; a manual `mokutil --import` uses the password you chose), then boot back into AnduinOS.
 
 On an SSH-only system, the manual `mokutil` procedure in Step 3 remains available; firmware enrollment still requires console access. On UEFI with Secure Boot enabled, verify the trust chain and driver after rebooting:
 

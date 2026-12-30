@@ -1,8 +1,8 @@
-# Host NextCloud
+# Host Nextcloud
 
-NextCloud is a free and open-source file hosting service that allows you to store your files in a centralized location and sync them across devices. NextCloud is an alternative to proprietary services like Dropbox, Google Drive, and Microsoft OneDrive. NextCloud is self-hosted, which means you can host it on your own server and have full control over your data.
+Nextcloud is a free and open-source file hosting service that allows you to store your files in a centralized location and sync them across devices. Nextcloud is an alternative to proprietary services like Dropbox, Google Drive, and Microsoft OneDrive. Nextcloud is self-hosted, which means you can host it on your own server and have full control over your data.
 
-To host NextCloud on AnduinOS, run the following commands.
+To host Nextcloud on AnduinOS, run the following commands.
 
 First, make sure Docker is installed on your machine. If not, you can install Docker by running the following commands:
 
@@ -172,7 +172,7 @@ sudo docker info --format '{{.Swarm.LocalNodeState}}' | grep -q active || sudo d
 sudo docker stack deploy -c docker-compose.yml nextcloud --detach
 ```
 
-You can access NextCloud by visiting `http://localhost` in your browser.
+You can access Nextcloud by visiting `http://localhost` in your browser.
 
 The default user is set during the first login.
 
@@ -182,13 +182,13 @@ During initial setup, it may ask you the password for the database. You can use 
 * User: nextcloud
 * Password: dbpassword
 
-That's it! You have successfully hosted NextCloud on AnduinOS.
+That's it! You have successfully hosted Nextcloud on AnduinOS.
 
 ## Uninstall
 
-To uninstall NextCloud, run the following commands:
+To uninstall Nextcloud, run the following commands:
 
-```bash title="Uninstall NextCloud"
+```bash title="Uninstall Nextcloud"
 sudo docker stack rm nextcloud
 ```
 
@@ -198,4 +198,4 @@ To also remove the data, log, and config files, run the following commands:
 sudo rm /swarm-vol/nextcloud -rf
 ```
 
-That's it! You have successfully uninstalled NextCloud from AnduinOS.
+That's it! You have successfully uninstalled Nextcloud from AnduinOS.

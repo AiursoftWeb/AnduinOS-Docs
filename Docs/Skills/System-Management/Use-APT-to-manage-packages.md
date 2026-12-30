@@ -329,7 +329,7 @@ Reading package lists... Done
 Building dependency tree... Done
 Reading state information... Done
 The following packages will be REMOVED:
-  bup bup-doc ****git**** git-man liberror-perl python3-fuse python3-pylibacl python3-pyxattr
+  bup bup-doc git git-man liberror-perl python3-fuse python3-pylibacl python3-pyxattr
 0 upgraded, 0 newly installed, 8 to remove and 3 not upgraded.
 After this operation, 22.2 MB disk space will be freed.
 Do you want to continue? [Y/n] 

@@ -2,7 +2,7 @@
 
 AnduinOS supports UEFI Secure Boot while still allowing trusted third-party kernel modules, such as the optional Xbox controller driver, to load. New AMD64 and ARM64 installations starting with 2.0.5 also use a locally signed AnduinOS GRUB bootloader.
 
-The installer creates a certificate owned by the newly installed computer. On the first restart, you confirm that certificate in the firmware-level MOKManager screen. This is a one-time physical-presence step; it does not disable Secure Boot.
+The installer creates a certificate owned by the newly installed computer. On the first restart, you confirm that certificate in the firmware-level MokManager screen. This is a one-time physical-presence step; it does not disable Secure Boot.
 
 !!! important "The enrollment code is 123456"
 
@@ -25,17 +25,17 @@ When Secure Boot is disabled, the installer still prepares the identity and sign
 
 ## First restart: enroll the certificate
 
-After an installation performed with Secure Boot enabled, the first restart opens a blue **MOKManager** screen before AnduinOS starts.
+After an installation performed with Secure Boot enabled, the first restart opens a blue **MokManager** screen before AnduinOS starts.
 
 1. Select **Enroll MOK**.
 
-![Select Enroll MOK in MOKManager](images/moq-manager-enroll.png)
+![Select Enroll MOK in MokManager](images/moq-manager-enroll.png)
 
 2. Select **Continue**, then select **Yes** to confirm the certificate.
 
 ![Confirm the MOK enrollment](images/sure-enroll-mok-key.png)
 
-3. Enter `123456`. MOKManager normally uses a US keyboard layout.
+3. Enter `123456`. MokManager normally uses a US keyboard layout.
 4. Select **Reboot**.
 
 The following boot should enter the installed AnduinOS desktop with Secure Boot still enabled.
@@ -69,13 +69,13 @@ The expected result is `SecureBoot enabled`.
 
 ## If enrollment was skipped or did not finish
 
-If MOKManager still offers the pending request, complete enrollment there. If the installed system cannot start, boot the installation USB for recovery; do not assume that you can reach Driver Center through an untrusted GRUB. Temporarily disabling Secure Boot can allow access to an otherwise working installation for repair; re-enable it only after enrollment and readiness checks succeed.
+If MokManager still offers the pending request, complete enrollment there. If the installed system cannot start, boot the installation USB for recovery; do not assume that you can reach Driver Center through an untrusted GRUB. Temporarily disabling Secure Boot can allow access to an otherwise working installation for repair; re-enable it only after enrollment and readiness checks succeed.
 
 When the installed system is accessible, open **Driver Center → Secure Boot**. Follow the action for the detected state:
 
 - If no local certificate exists, select **Create & Enroll Certificate**.
 - If enrollment is pending, select **Reboot & Configure Secure Boot**.
-- In MOKManager, follow **Enroll MOK** → **Continue** → **Yes** and enter `123456`.
+- In MokManager, follow **Enroll MOK** → **Continue** → **Yes** and enter `123456`.
 - After returning to AnduinOS, reopen Driver Center and verify the certificate, driver, and applicable bootloader checks.
 
 The Welcome to AnduinOS application links to Driver Center. Driver Center is the place to inspect or repair enrollment and signing; the welcome flow does not maintain a separate certificate or enrollment state.

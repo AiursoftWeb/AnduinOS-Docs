@@ -27,7 +27,7 @@ objdump -f <file>
 
 For example:
 
-```bash title="Check file format of an PE executable"
+```bash title="Check file format of a PE executable"
 $ objdump -f /boot/vmlinuz
 /boot/vmlinuz:     file format pei-x86-64
 architecture: i386:x86-64, flags 0x00000103:
@@ -35,7 +35,7 @@ HAS_RELOC, EXEC_P, D_PAGED
 start address 0x0000000001d8df84
 ```
 
-!!! note "Why the Linux kernel is an PE executable?"
+!!! note "Why the Linux kernel is a PE executable?"
 
     The Linux kernel is not a Windows application, but it is an executable file in the Portable Executable (PE) format. That is to allow it to be booted directly by UEFI firmware on compatible systems.
 

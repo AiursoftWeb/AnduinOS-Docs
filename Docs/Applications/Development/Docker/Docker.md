@@ -89,19 +89,19 @@ sudo docker swarm init --advertise-addr $(hostname -I | awk '{print $1}')
 
 For more details on managing container applications, visit our [document](../../../Skills/Sandboxing/Using-Docker-As-Container.md).
 
-## Docker with Nvidia GPU
+## Docker with NVIDIA GPU
 
-If your system features an Nvidia GPU, Docker can utilize it for hardware acceleration (CUDA).
+If your system features an NVIDIA GPU, Docker can utilize it for hardware acceleration (CUDA).
 
 ### 1. Verification & Drivers
 
-First, confirm your Nvidia GPU is detected:
+First, confirm your NVIDIA GPU is detected:
 
-```bash title="Check Nvidia GPU hardware"
+```bash title="Check NVIDIA GPU hardware"
 lspci | grep -i nvidia
 ```
 
-Ensure you have the proprietary Nvidia drivers installed. Refer to the [suspicious link removed].
+Ensure you have the proprietary NVIDIA drivers installed. Refer to the [suspicious link removed].
 
 Verify the driver status:
 
@@ -109,13 +109,13 @@ Verify the driver status:
 nvidia-smi
 ```
 
-### 2. Install Nvidia Container Toolkit
+### 2. Install NVIDIA Container Toolkit
 
-If you haven't installed Docker yet, do so now (see the top of this page). Then, install the Nvidia Container Toolkit:
+If you haven't installed Docker yet, do so now (see the top of this page). Then, install the NVIDIA Container Toolkit:
 
-*Reference: [Nvidia Container Toolkit Install Guide](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html)*
+*Reference: [NVIDIA Container Toolkit Install Guide](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html)*
 
-```bash title="Install Nvidia Toolkit"
+```bash title="Install NVIDIA Toolkit"
 # Add the repository
 curl -fsSL https://nvidia.github.io/libnvidia-container/gpgkey | sudo gpg --dearmor -o /usr/share/keyrings/nvidia-container-toolkit-keyring.gpg
 curl -s -L https://nvidia.github.io/libnvidia-container/stable/deb/nvidia-container-toolkit.list | sed 's#deb https://#deb [signed-by=/usr/share/keyrings/nvidia-container-toolkit-keyring.gpg] https://#g' | sudo tee /etc/apt/sources.list.d/nvidia-container-toolkit.list
@@ -141,7 +141,7 @@ sudo docker run --rm --gpus all nvidia/cuda:11.6.2-base-ubuntu20.04 nvidia-smi
 Using GPUs in Swarm mode requires manual configuration of the Docker daemon resources.
 
 ```bash title="Configuring Docker Daemon for Swarm GPU"
-echo "Configuring docker daemon for Nvidia GPU..."
+echo "Configuring docker daemon for NVIDIA GPU..."
 
 # Get the GPU UUIDs and format them as a JSON array
 raw_gpu_output=$(nvidia-smi --query-gpu=gpu_uuid --format=csv,noheader)
@@ -173,7 +173,7 @@ sudo tee /etc/docker/daemon.json <<EOF
 }
 EOF
 
-# Update Nvidia runtime config
+# Update NVIDIA runtime config
 sudo sed -i 's/#swarm-resource = "DOCKER_RESOURCE_GPU"/swarm-resource = "DOCKER_RESOURCE_GPU"/' /etc/nvidia-container-runtime/config.toml
 
 sudo systemctl restart docker

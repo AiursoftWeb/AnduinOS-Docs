@@ -21,9 +21,9 @@ See the complete [Driver Center guide](../Applications/System/Driver-Center/Driv
 
 For more detailed guides on specific drivers, see the sections below.
 
-## Nvidia Graphics Driver
+## NVIDIA Graphics Driver
 
-To install the Nvidia graphics driver, please follow the detailed [NVIDIA Drivers Installation Guide](./Install-Nvidia-Drivers.md).
+To install the NVIDIA graphics driver, please follow the detailed [NVIDIA Drivers Installation Guide](./Install-Nvidia-Drivers.md).
 
 ## Intel Graphics Driver
 

@@ -14,7 +14,7 @@ Run this command to install fd on AnduinOS:
 sudo apt install fd-find
 ```
 
-Then you can set a alias to fd:
+Then you can set an alias for fd:
 
 ```bash
 # add this line to your .bashrc or .zshrc

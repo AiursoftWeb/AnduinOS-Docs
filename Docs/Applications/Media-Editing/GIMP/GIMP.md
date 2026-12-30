@@ -23,7 +23,7 @@ sudo apt update
 sudo apt install gimp
 ```
 
-### Make GIMP works like Photoshop (Not for flatpak version)
+### Make GIMP work like Photoshop (Not for flatpak version)
 
 For some users, GIMP's interface is not as intuitive as Photoshop. You can make GIMP works like Photoshop by installing the [PhotoGIMP plugin](https://github.com/Diolinux/PhotoGIMP). To install PhotoGIMP, you can run:
 
