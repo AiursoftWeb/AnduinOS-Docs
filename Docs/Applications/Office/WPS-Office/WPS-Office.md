@@ -30,17 +30,17 @@ rm wps.deb
 
 !!! warning "Unable to automatically upgrade this application"
 
-    The above command only installs the launcher. If you run `sudo apt upgrade`, it won't upgrade it automatically. You will need to manually rerun the above command to upgrade.
+    The above command installs this standalone version manually. If you run `sudo apt upgrade`, it won't upgrade automatically. You will need to manually rerun the above command to upgrade.
 
-    This is because the software provider didn't setup a repository for automatic updates. You will need to check the official website for updates.
+    This is because the software provider did not set up an APT repository for automatic updates. You will need to check the official website for updates.
 
 ## WPS Office Chinese edition
 
-如果您需要原生中文界面以及 WPS AI 等特有功能，可以通过以下步骤手动下载并安装官方中文版：
+If you need the native Chinese interface or WPS AI features, download and install the official Chinese edition manually:
 
-1. 在浏览器中访问官网：[linux.wps.cn](https://linux.wps.cn/)。
-2. 点击 **立即下载**，然后选择 **64位 Deb格式 (For X64)** 下载 `.deb` 安装包。
-3. 打开终端，进入您的下载目录（例如 `~/Downloads`），然后运行以下命令进行安装：
+1. Open [linux.wps.cn](https://linux.wps.cn/) in your browser.
+2. Click **Download Now** (**立即下载**), then choose **64-bit Deb format (For X64)** (**64位 Deb格式 (For X64)**) to download the `.deb` package.
+3. Open a terminal, change to your downloads directory (for example `~/Downloads`), and install the package:
 
 ```bash
 sudo apt install ./wps-office_*_amd64.deb -y

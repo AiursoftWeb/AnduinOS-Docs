@@ -21,8 +21,8 @@ The script above installs Node.js (with npm) as a prerequisite for Copilot CLI. 
 
 That's it! You now have Copilot CLI installed on your AnduinOS system. You can start using it by running the `copilot` command in your terminal.
 
-!!! warning "Unable to automatically upgrade this application"
+To update Copilot CLI later, run:
 
-    The above command only installs the application. If you run `sudo apt upgrade`, it won't upgrade it automatically. You will need to manually rerun the above command to upgrade.
-
-    This is because the software provider didn't setup a repository for automatic updates. You will need to check the official website for updates.
+```bash
+sudo npm update -g @github/copilot
+```
