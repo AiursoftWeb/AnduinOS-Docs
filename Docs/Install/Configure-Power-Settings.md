@@ -23,7 +23,7 @@ To change what happens when you close a laptop lid on AnduinOS 2.x, see [Keep th
 
 If you set your screen to blank, AnduinOS will lock your session by default for security. If you are using a home desktop and find typing your password annoying, you can disable this:
 
-1. Open **Settings** and go to **Privacy** -> **Screen**.
+1. Open **Settings** and go to **Privacy & Security** -> **Screen Lock**.
 2. Toggle **Automatic Screen Lock** to the **OFF** position, or increase the **Automatic Screen Lock Delay**.
 
 ---

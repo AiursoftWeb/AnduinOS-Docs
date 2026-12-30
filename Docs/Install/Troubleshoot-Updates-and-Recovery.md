@@ -47,7 +47,7 @@ If a suitable snapshot exists, follow [Disk Snapshots Manager](../Applications/S
 
 ![System Recovery listing snapshots with timestamps and Roll Back buttons](../Applications/System/Disk-Snapshots-Manager/images/system-recovery.png){ width=633 }
 
-In **System Recovery**, each row has a snapshot name, timestamp and **Roll Back** button. The example contains several entries named **Before package changes**; use their timestamps to find one from before the failure. **Search snapshots** can help narrow the list. The adjacent **Personal Files Recovery** tab serves a different recovery task. Read the linked recovery guide before choosing **Roll Back**.
+In **System Snapshots**, each row has a snapshot name, timestamp and **Roll Back** button. The example contains several entries named **Before package changes**; use their timestamps to find one from before the failure. **Search snapshots** can help narrow the list. The adjacent **User Data** tab serves a different recovery task. Read the linked recovery guide before choosing **Roll Back**.
 
 ### Desktop settings broken or want a factory reset
 
@@ -59,7 +59,7 @@ Factory reset is unavailable without the factory recovery point. Insufficient fr
 
 ### Automatic snapshots have paused
 
-The default minimum free space for scheduled System and Home snapshots is **40 GiB**. Below the configured minimum, new scheduled snapshots pause while enabled retention cleanup can still run. Creation resumes on a later scheduler check after enough space is available. Open **Automatic Snapshots → Disk Space Protection** to inspect or change the shared limit. A small disk can reach this limit soon after installation; it does not mean the initial factory recovery point failed to be created. See [automatic snapshot settings](../Applications/System/Disk-Snapshots-Manager/Disk-Snapshots-Manager.md#automatic-snapshots-and-cleanup).
+The default minimum free space for scheduled System and Home snapshots is **40 GiB**. Below the configured minimum, new scheduled snapshots pause while enabled retention cleanup can still run. Creation resumes on a later scheduler check after enough space is available. Open **Auto Snapshot Settings** to inspect or change the shared **Minimum free space** limit. A small disk can reach this limit soon after installation; it does not mean the initial factory recovery point failed to be created. See [automatic snapshot settings](../Applications/System/Disk-Snapshots-Manager/Disk-Snapshots-Manager.md#automatic-snapshots-and-cleanup).
 
 ## When to ask for help
 

@@ -6,7 +6,7 @@ These instructions apply to the AnduinOS GNOME desktop. Open **AnduinOS Appearan
 
 ## Show or hide desktop icons
 
-In **Panel Widgets**, toggle **Show Desktop Icons**. Files in your Desktop directory are shown when it is enabled. Use [text and icon sizing](./Text-Icons-and-Displays.md) to change their size; hiding icons does not delete their files.
+In **Desktop & Windows**, toggle **Show Desktop Icons**. Files in your Desktop directory are shown when it is enabled. Use [text and icon sizing](./Text-Icons-and-Displays.md) to change their size; hiding icons does not delete their files.
 
 ## Put an application or website on the desktop
 
@@ -16,10 +16,10 @@ For a website, use the browser's install-app or create-shortcut feature where av
 
 ## Move the taskbar or start menu
 
-Open **Taskbar Style** in AnduinOS Appearance. Select the Classic, Seperated or Centered layout and the desired screen edge. The available controls depend on the chosen layout. Use its **Advanced** page to reach extension preferences for more detailed panel controls. See the [Appearance guide](../Applications/System/AnduinOS-Appearance/AnduinOS-Appearance.md).
+Open **Desktop Layout** in AnduinOS Appearance to select the **Classic**, **Separated**, **Centered**, or **GNOME** layout, and use **Taskbar** to choose a screen edge and panel controls. Use **Backup & Advanced** to reach extension preferences for more detailed panel controls. See the [Appearance guide](../Applications/System/AnduinOS-Appearance/AnduinOS-Appearance.md).
 
 ## Desktop wallpaper and login-screen wallpaper
 
-Use **Settings → Appearance** to change the desktop background. Use **AnduinOS Appearance → GDM Wallpaper** for the sign-in screen; changing that shared screen requires administrator authentication. These are separate images.
+Use **Settings → Appearance** (or **AnduinOS Appearance → Theme & Wallpaper**) to change the desktop background. Use **AnduinOS Appearance → Theme & Wallpaper** for the sign-in screen wallpaper as well; changing that shared screen requires administrator authentication. These are separate images.
 
 For light/dark mode, select the desired appearance and reopen applications. Some Qt applications and websites maintain their own theme settings. If the taskbar disappears, follow [desktop troubleshooting](./Troubleshoot-Displays-and-Desktop.md) before attempting a factory reset.

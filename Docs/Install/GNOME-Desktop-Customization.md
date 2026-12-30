@@ -5,15 +5,15 @@ AnduinOS is a configured GNOME desktop. Its taskbar, start menu, icons and theme
 ## Adjust the built-in desktop
 
 1. Open **AnduinOS Appearance** from the application menu.
-2. In **Taskbar Style**, choose Classic, Seperated or Centered and a screen edge. Change one setting at a time and check the result.
-3. In **Panel Widgets**, enable or disable the optional widgets and Desktop Icons.
-4. In **Advanced**, open the preferences of the existing extension when you need more detailed controls.
+2. In **Desktop Layout**, choose **Classic**, **Separated**, **Centered**, or **GNOME**. In **Taskbar**, pick the screen edge and panel behavior. Change one setting at a time and check the result.
+3. In **Desktop & Windows**, enable or disable Desktop Icons and window controls.
+4. In **Backup & Advanced**, open the preferences of the existing extension when you need more detailed controls.
 
 AnduinOS already supplies its customized **Dash to Panel**, along with ArcMenu and other desktop extensions. Installing another copy of Dash to Panel from an extension website can shadow the packaged copy and change its behavior. Configure the shipped version first. See the [Appearance reference](../Applications/System/AnduinOS-Appearance/AnduinOS-Appearance.md).
 
 ## Wallpaper scaling
 
-Use **Settings → Appearance** to choose your desktop image. The sign-in screen has its own **GDM Wallpaper** page in AnduinOS Appearance.
+Use **Settings → Appearance** or **AnduinOS Appearance → Theme & Wallpaper** to choose your desktop image. The sign-in screen wallpaper can also be customized on the **Theme & Wallpaper** page in AnduinOS Appearance.
 
 If your image is cropped and you want to change how it fits, record the current desktop setting:
 

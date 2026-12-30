@@ -9,7 +9,8 @@ We strongly recommend learning and using these shortcuts to improve your product
 ## System
 
 * Lock the screen: `Windows + L`
-* Open the system menu (Overview): `Windows`
+* Open the Start menu: `Windows`
+* Open Activities Overview: `Windows + Tab`
 * Open Task Manager (System Monitor): `Ctrl + Shift + Esc`
 * Toggle display network state on taskbar: `Windows + U`
 * View clipboard history: `Windows + V` (Since 1.3)
@@ -52,7 +53,7 @@ These are the featured shortcuts in the AnduinOS Welcome Center that help you ca
 * Maximize window: `Windows + ↑`
 * Restore window: `Windows + ↓`
 * Minimize window: `Windows + M`
-* Switch between windows/apps: `Windows + Tab` or `Alt + Tab`
+* Switch between windows/apps: `Alt + Tab`
 * Fullscreen for the current window: `Windows + F11` (Some apps may natively support `F11` for fullscreen)
 
 ## Accessibility
@@ -66,7 +67,7 @@ These are the featured shortcuts in the AnduinOS Welcome Center that help you ca
 * Rename a file: `F2`
 * Delete a file: `Delete`
 * Delete a file permanently: `Shift + Delete`
-* Quick preview of a file: `Space`
+* Quick preview of a file: `Space` (AnduinOS 2.0 LTS; on 2.1+, install `gnome-sushi`)
 * Go to a specific folder:
   * `Ctrl + L` + Type the path.
   * Or directly type `/` or `~` to go to the root or home directory.

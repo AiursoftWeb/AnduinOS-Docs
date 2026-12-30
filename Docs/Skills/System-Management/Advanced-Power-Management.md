@@ -92,8 +92,8 @@ powerprofilesctl set performance # Can be performance, balanced, or power-saver
 To configure auto lock settings, you can follow these steps:
 
 1. Open the **Settings** app.
-2. Click on **Privacy**.
-3. Click on **Screen**.
+2. Click on **Privacy & Security**.
+3. Click on **Screen Lock**.
 4. Set the **Automatic Screen Lock** toggle to **ON** or **OFF**.
 
 To configure the time before the screen locks, you can set the **Automatic Screen Lock Delay** to the desired time.

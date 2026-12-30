@@ -20,11 +20,11 @@ This page describes the package design and maintenance contract. For the blue en
 
 ## Scope and rationale
 
-The new boot packages target **AMD64 and ARM64 on Resolute**. Both architectures share the signing, deployment, status, and update workflow while installing their own native EFI binaries. Legacy BIOS support is AMD64-only. Adapting the next Ubuntu base is separate work.
+The boot packages target **AMD64 and ARM64 across AnduinOS 2.0 LTS (Resolute) and AnduinOS 2.1 (Stonking)**. Both architectures share the signing, deployment, status, and update workflow while installing their own native EFI binaries. Legacy BIOS support is AMD64-only.
 
 Keeping `/boot` with the Btrfs root filesystem allows the kernel and initramfs to stay with the system snapshot they belong to. Maintaining our GRUB build gives AnduinOS control over the filesystem and cryptographic readers needed for this layout, instead of changing the disk layout to match a reduced signed module set.
 
-The build includes Btrfs, LUKS2, and Argon2 support. **These bootloader capabilities do not mean that disk-encryption installation or TPM automatic unlocking is delivered in 2.0.5.** Those require their own installer, recovery, and acceptance work.
+The build includes Btrfs, LUKS2, and Argon2 support. These bootloader capabilities underpin AnduinOS 2 Pro's guided LUKS2 full-disk encryption (with passphrase and emergency recovery key unlock; TPM automatic unlocking is not used).
 
 AnduinOS keeps Ubuntu's officially signed shim and kernels. It does not ask users to replace the firmware's platform keys or trust an unsigned first-stage bootloader. In exchange for maintaining GRUB, the project must track GRUB security fixes, Ubuntu patches, shim compatibility, and SBAT/revocation changes.
 
@@ -186,7 +186,7 @@ Never publish the private key, copy it to another computer, or put it on the ESP
 * Test ordinary upgrades of existing systems without forced migration, deliberate migration, same-version reinstall, changed-version re-signing, missing/untrusted keys, absent ESP, and interrupted deployment recovery.
 * Verify trusted modules still work and untrusted boot images are rejected. A green status display or a successful package build alone is insufficient.
 
-The 2.0.5 development validation includes an offline Secure Boot/Btrfs installation and enrollment test, a real-machine boot through the new chain, and a same-version GRUB reinstall that preserved a verified signed artifact and the active EFI files. These are useful regression cases, not substitutes for the complete release acceptance matrix or proof that disk-encryption installation is ready.
+The initial 2.0.5 development validation included an offline Secure Boot/Btrfs installation and enrollment test, a real-machine boot through the new chain, and a same-version GRUB reinstall that preserved a verified signed artifact and the active EFI files; later releases expanded coverage to full-disk encryption and AnduinOS 2.1.
 
 ### Implementation references
 

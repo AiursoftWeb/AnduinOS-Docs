@@ -48,20 +48,7 @@ A healthy state confirms that:
 - the certificate is enrolled in the machine's MOK trust store; and
 - third-party driver modules are signed and ready to load.
 
-If enrollment or repair is still needed, follow the actions offered on this page and complete the firmware-side enrollment during restart. See the [Secure Boot Guide](../../../Install/First-Boot-For-Secure-Boot.md) for the exact MOK process.
-
-
-## Finish or return later
-
-The final page closes first-run setup and starts the normal desktop session.
-
-![All Set page at the end of AnduinOS Welcome Center](images/welcome-center/all-set.png)
-
-Selections made on earlier pages have already been applied; **Finish** does not batch them into a second operation. To review the guide later, search for **AnduinOS Welcome** in the application menu or run:
-
-```bash
-anduinos-oobe
-```
+If enrollment or repair is still needed, follow the actions offered in **Driver Center → Secure Boot** and complete the firmware-side enrollment during restart. See the [Secure Boot Guide](../../../Install/First-Boot-For-Secure-Boot.md) for the exact MOK process.
 
 ## Check hardware drivers
 
@@ -113,7 +100,7 @@ Starting with AnduinOS 2.0.5, **Control Your Computer with Natural Language** fo
 
 The recommendations depend on the current language:
 
-- **Mainland Simplified Chinese (`zh_CN`):** Kimi Code, DeepSeek Harness, GLM through OpenCode, MiniMax Code, and Qwen Code.
+- **Mainland Simplified Chinese (`zh_CN`):** Kimi Code, DeepSeek Harness, GLM through OpenCode, MiniMax Code, Qwen Code, and CodeBuddy Code.
 - **Other languages:** OpenCode (recommended), Claude Code, Codex, GitHub Copilot, Antigravity, and Grok Build.
 
 Select a **Not installed** card to review the installation confirmation. The installer downloads and runs third-party software with your account permissions and may change your user environment. Coding agents can read and modify files, run commands, and send project data to their provider. Review the warning before agreeing, and use agents only in projects you trust.
@@ -143,3 +130,15 @@ Welcome Center can also show pages for:
 ARM64 systems omit the Bottles page because the supported Bottles workflow is intended for x86 Windows applications. Network-dependent pages are removed after **Continue Offline**, while local appearance, privacy, security, and help pages remain available.
 
 For software sources, local network discovery, command predictions, and backup tools, see [Control Panel](../Control-Panel/Control-Panel.md).
+
+## Finish or return later
+
+The final page closes first-run setup and starts the normal desktop session.
+
+![All Set page at the end of AnduinOS Welcome Center](images/welcome-center/all-set.png)
+
+Selections made on earlier pages have already been applied; **Finish** does not batch them into a second operation. To review the guide later, search for **AnduinOS Welcome** in the application menu or run:
+
+```bash
+anduinos-oobe
+```

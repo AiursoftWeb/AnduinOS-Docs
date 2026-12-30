@@ -16,7 +16,7 @@ Check Home separately in case it is on another filesystem:
 df -h "$HOME"
 ```
 
-Use [storage diagnosis](./Debug-Storage-Consumption.md) to locate large directories. On Btrfs, inspect the storage bar and **Information** in **Disk Snapshots Manager** too; snapshot sharing makes ordinary directory totals incomplete.
+Use [storage diagnosis](./Debug-Storage-Consumption.md) to locate large directories. On Btrfs, inspect the storage bar and **Disk Info** in **Disk Snapshots Manager** too; snapshot sharing makes ordinary directory totals incomplete.
 
 ## Remove applications and unused downloads
 
@@ -80,7 +80,7 @@ See the [Flatpak command guide](https://docs.flatpak.org/en/latest/using-flatpak
 
 ## When deleting files does not free enough space
 
-Btrfs snapshots may still reference deleted data. Open **Control Panel → Backup and Recovery → System Snapshots**, then inspect **both** System Recovery and Personal Files Recovery.
+Btrfs snapshots may still reference deleted data. Open **Control Panel → Backup and Recovery → System Snapshots**, then inspect **both** **System Snapshots** and **User Data**.
 
 Delete only restore points you no longer need using the manager's deletion action. Review their dates and protection state first. Preserve **New OS** and a useful recent recovery point. Configure automatic retention independently for both scopes using the [snapshot tutorial](./Btrfs-Backup-and-Recovery.md).
 

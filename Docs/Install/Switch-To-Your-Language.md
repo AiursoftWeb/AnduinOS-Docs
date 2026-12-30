@@ -4,11 +4,11 @@ If you installed AnduinOS in English but prefer to use a different language (lik
 
 ## (Recommended) Change Language via Settings
 
-AnduinOS handles language packs and input methods automatically through the graphical settings. You do not need to manually install packages from the terminal.
+AnduinOS handles most language packs and regional settings through the graphical settings app (some input engines such as Rime are installed separately via `sudo apt install anduinos-rime`).
 
 ### Step 1: Install Language Packs
 1. Open your application menu and launch **Settings**.
-2. Navigate to **Region & Language** on the left sidebar.
+2. Navigate to **System → Region & Language** on the left sidebar.
 
 ![Settings Region & Language](images/settings-region-language.png)
 
@@ -18,7 +18,7 @@ AnduinOS handles language packs and input methods automatically through the grap
 ![Language Support App](images/language-support-app.png)
 
 ### Step 2: Switch the UI Language
-1. Go back to the **Region & Language** settings panel.
+1. Go back to **Settings → System → Region & Language**.
 2. Under "Your Account", click **Language** and select your newly installed language from the list.
 3. (Optional) Click **Formats** to change how dates, numbers, and currencies are displayed to match your region.
 4. A prompt will appear asking you to **Restart Session**. Log out and log back in for the new language to take effect.
@@ -29,7 +29,7 @@ If you need to type in a language with complex characters, such as Chinese or Ja
 
 1. Open **Settings** and navigate to **Keyboard**.
 2. Under "Input Sources", click **Add Input Source**.
-3. Search for your language. For example, select **Chinese (Rime)** or **Japanese (Anthy)**.
+3. Search for your language. For example, select **Chinese (Rime)** (after running `sudo apt install anduinos-rime`) or **Japanese (Mozc)**.
 
 ![Settings Keyboard Input Sources](images/settings-keyboard-input.png)
 

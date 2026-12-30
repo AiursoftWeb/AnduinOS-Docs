@@ -26,7 +26,7 @@ For most users, the easiest way to install the recommended NVIDIA driver is the 
 
 !!! note "How does module signing work under the hood?"
 
-    For a detailed explanation of how the MOK certificate, DKMS, and the OOBE state machine work together — and why NVIDIA drivers automatically benefit from the AnduinOS Secure Boot infrastructure — see the [Secure Boot Signing Architecture](./Secure-Boot-Signing-Architecture.md) reference.
+    For a detailed explanation of how the MOK certificate, DKMS, and Driver Center's Secure Boot workflow work together — and why NVIDIA drivers automatically benefit from the AnduinOS Secure Boot infrastructure — see the [Secure Boot Signing Architecture](./Secure-Boot-Signing-Architecture.md) reference.
 
 ## (Alternative) Automatic CLI Installation
 
@@ -157,7 +157,7 @@ If the pair is missing, follow the [Secure Boot signing architecture](./Secure-B
 
 1. **Verify if your key is already enrolled**:
 
-   If you already completed the First Boot setup (Welcome Center) and enrolled the Secure Boot certificate, you are good to go. You can verify it by running:
+   If you already enrolled the AnduinOS Secure Boot certificate during installation or in **Driver Center → Secure Boot**, you are good to go. You can verify it by running:
 
    ```bash
    sudo mokutil --test-key /var/lib/shim-signed/mok/MOK.der
@@ -167,7 +167,7 @@ If the pair is missing, follow the [Secure Boot signing architecture](./Secure-B
 
 2. **Enroll your key (if not already enrolled)**:
 
-   If the key is not enrolled, open the Welcome Center's **Secure Boot Configuration** page and follow the displayed enrollment action. See the [Secure Boot Guide](./First-Boot-For-Secure-Boot.md) for the complete procedure. Advanced users can also queue the existing certificate for enrollment manually:
+   If the key is not enrolled, open **Driver Center → Secure Boot** and follow the displayed enrollment action. See the [Secure Boot Guide](./First-Boot-For-Secure-Boot.md) for the complete procedure. Advanced users can also queue the existing certificate for enrollment manually:
 
    ```bash
    sudo mokutil --import /var/lib/shim-signed/mok/MOK.der
