@@ -34,8 +34,8 @@ You don't need to install anything. Windows comes with RDP built-in.
 
 ### macOS
 
-1. Open the Mac App Store and download the official **Microsoft Remote Desktop** app.
-2. Open the app, click **Add PC**, and enter your AnduinOS machine's IP address.
+1. Open the Mac App Store and download the official **Windows App** (formerly Microsoft Remote Desktop).
+2. Open the app, click **+** → **Add PC**, and enter your AnduinOS machine's IP address.
 3. Double-click the newly added PC tile to connect.
 
 ### Linux
@@ -50,6 +50,6 @@ We recommend using **Remmina**, a powerful and popular RDP client for Linux.
 
 You can even control your desktop from your phone or tablet!
 
-1. Go to the **Google Play Store** (Android) or **App Store** (iOS).
-2. Search for and install the official **Microsoft Remote Desktop** (or "RD Client") app.
+1. Go to the **Google Play Store** (Android) or **App Store** (iOS / iPadOS).
+2. Search for and install the official **Windows App** (formerly Microsoft Remote Desktop / RD Client).
 3. Open the app, tap the **+** icon to add a PC, enter the IP address, and connect.

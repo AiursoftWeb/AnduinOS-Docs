@@ -22,8 +22,8 @@ The process creates a hybrid partition layout that supports persistence automati
     * If you are using **Rufus** on Windows, you **must select `dd` mode** when prompted before writing. "ISO mode" will **not** work.
 
 2.  **Boot**: Insert the USB drive into the target computer and boot from it.
-3.  **Select Language**: When the GRUB boot menu appears, use your arrow keys to select your preferred language (e.g., **English**) and press Enter.
-4.  **Select Mode**: In the language sub-menu, **do not** select the default "Try or Install AnduinOS" option. Instead, navigate down and select **AnduinOS ToGo**.
+3.  **Open Advanced Options**: When the GRUB boot menu appears, **do not** select the default **Try or Install AnduinOS** entry. Instead, use your arrow keys to highlight **Advanced Options...** and press Enter.
+4.  **Select To Go Mode**: Inside **Advanced Options...**, navigate down and select **AnduinOS To Go (Persistent on USB)**.
 
 The system will boot, automatically mount the persistent partition on the USB stick, and overlay it onto the root filesystem. Any changes you make will now be written back to the USB drive permanently.
 
