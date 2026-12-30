@@ -187,7 +187,7 @@ sudo vim /etc/ssh/sshd_config
 Then restart the SSH service:
 
 ```bash
-sudo systemctl restart sshd
+sudo systemctl restart ssh
 ```
 
 ------
@@ -202,12 +202,13 @@ Allowing sudo without password is a security risk, but it can be useful in certa
 
 However, if you prefer to allow sudo without password, you can follow the steps below.
 
-Open the sudoers file with the visudo command:
+Create a drop-in file in `/etc/sudoers.d/`, set the required `0440` permissions, and validate it with `visudo`:
 
 ```bash title="Allow sudo without password"
 sudo mkdir -p /etc/sudoers.d
-sudo touch /etc/sudoers.d/$USER
-echo "$USER ALL=(ALL) NOPASSWD:ALL" | sudo tee -a /etc/sudoers.d/$USER
+printf '%s ALL=(ALL) NOPASSWD:ALL\n' "$USER" | sudo tee "/etc/sudoers.d/$USER" > /dev/null
+sudo chmod 0440 "/etc/sudoers.d/$USER"
+sudo visudo -cf "/etc/sudoers.d/$USER"
 ```
 
 That's it! You can now run sudo commands without entering your password.
@@ -400,7 +401,7 @@ set -euo pipefail
 
 echo "[+] Updating package index and installing fail2ban..."
 sudo apt update
-sudo apt install -y fail2ban
+sudo apt install -y fail2ban python3-systemd
 
 echo "[+] Writing /etc/fail2ban/jail.local..."
 sudo tee /etc/fail2ban/jail.local > /dev/null <<'EOF'
@@ -408,7 +409,7 @@ sudo tee /etc/fail2ban/jail.local > /dev/null <<'EOF'
 enabled  = true
 port     = ssh
 filter   = sshd
-logpath  = /var/log/auth.log
+backend  = systemd
 maxretry = 3
 findtime = 600
 bantime  = 3600
@@ -482,12 +483,17 @@ However, it can be time-consuming to manually update your server every day. To s
 If you want to enable automatic updates, you can use the following script to set up unattended upgrades on your system.
 
 ```bash title="Setup automatic updates"
-echo "
-sudo apt update
-sudo DEBIAN_FRONTEND=noninteractive apt upgrade -y
-sudo apt --purge autoremove -y" | sudo tee /usr/local/bin/update.sh
+sudo tee /usr/local/bin/update.sh > /dev/null <<'EOF'
+#!/usr/bin/env bash
+set -euo pipefail
+export DEBIAN_FRONTEND=noninteractive
+apt-get update
+apt-get upgrade -y
+apt-get --purge autoremove -y
+EOF
 sudo chmod +x /usr/local/bin/update.sh
-(crontab -l ; echo "0 2 * * 0 /usr/local/bin/update.sh") | crontab -
+echo "0 2 * * 0 root /usr/local/bin/update.sh" | sudo tee /etc/cron.d/auto-update > /dev/null
+sudo chmod 0644 /etc/cron.d/auto-update
 ```
 
 ------
@@ -513,7 +519,7 @@ uname -r
 You can install the latest kernel by running:
 
 ```bash title="Install latest kernel"
-sudo apt search linux-generic-hwe-* | awk -F'/' '/linux-generic-hwe-/ {print $1}' | sort | head -n 1 | xargs -r sudo apt install -y
+apt-cache pkgnames linux-generic-hwe- | grep -E '^linux-generic-hwe-[0-9]+\.[0-9]+$' | sort -V | tail -n 1 | xargs -r sudo apt install -y
 sudo reboot
 ```
 

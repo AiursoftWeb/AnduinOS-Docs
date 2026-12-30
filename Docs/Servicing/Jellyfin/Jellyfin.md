@@ -107,7 +107,7 @@ That's it! You have successfully hosted Jellyfin on AnduinOS.
 
 You can access Jellyfin by visiting `http://localhost:8096` in your browser.
 
-The default username is `root` and the default password is set during the first login.
+During the first-time setup wizard in your browser, you will create your own administrator username and password.
 
 ## Uninstall
 

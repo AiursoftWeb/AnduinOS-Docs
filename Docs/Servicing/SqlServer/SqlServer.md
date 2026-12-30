@@ -47,7 +47,7 @@ port_exist_check 1433
 Then, create a `docker-compose.yml` file with the following content:
 
 ```bash title="Create a docker-compose.yml file"
-cat << EOF > ./docker-compose.yml
+cat << 'EOF' > ./docker-compose.yml
 version: '3.3' 
 
 services:
@@ -59,7 +59,7 @@ services:
         protocol: tcp
         mode: host
     environment:
-      MSSQL_SA_PASSWORD: "YourStrong!Passw0rd"
+      MSSQL_SA_PASSWORD: "ChangeMe_StrongPass2026" # Replace with your own strong password before deploying
       ACCEPT_EULA: "Y"
     volumes:
       - sqlserver-data:/var/opt/mssql
@@ -85,7 +85,7 @@ sudo docker stack deploy -c docker-compose.yml sqlserver --detach
 
 That's it! You have successfully hosted SQL Server on AnduinOS.
 
-The default user is `sa` and the password is `YourStrong!Passw0rd`.
+The default user is `sa` and the password is the value you set in `MSSQL_SA_PASSWORD` (make sure to replace the example placeholder before deploying).
 
 To manage your SQL Server, it is suggested to install DBeaver. You can follow the instructions [here](../../Applications/Database-Tools/DBeaver/DBeaver.md).
 
