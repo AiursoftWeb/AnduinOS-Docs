@@ -169,45 +169,32 @@ anduin@anduin-work-aos:~$ lspci | grep NVIDIA
 
     In the example above, NVIDIA Quadro P620 and it's audio device are listed. And the two devices are in the same IOMMU group. You need to offline both devices.
 
-Then you need to tell Linux kernel to unbind the GPU from the driver. You can do this by running:
+Then find the PCI vendor and device IDs (`[vendor:device]`) of the GPU and its audio function with `lspci -nn`:
 
-!!! warning "Update the ID to your GPU ID!"
-
-    Update the ID in the script below to your GPU ID. For example, I want to pass through `21:00.0` and `21:00.1`, so I will update the script below to `0000:21:00.0` and `0000:21:00.1`. Update the values to your own PCIe address!
-
-```bash title="Unbind a PCIe Device"
-sudo tee /etc/initramfs-tools/scripts/init-top/vfio.sh > /dev/null << 'EOF'
-#!/bin/sh
-
-PREREQS=""
-
-prereqs() { echo "$PREREQS"; }
-
-case "$1" in
-    prereqs)
-        prereqs
-        exit 0
-        ;;
-esac
-
-for dev in 0000:21:00.0 0000:21:00.1  # Update the values to your own PCIe address!
-do
-    echo "vfio-pci" > /sys/bus/pci/devices/$dev/driver_override
-    echo "$dev"  > /sys/bus/pci/drivers/vfio-pci/bind
-done
-
-exit 0
-EOF
-
-sudo chmod +x /etc/initramfs-tools/scripts/init-top/vfio.sh
+```bash title="Find PCI Vendor and Device IDs"
+lspci -nn -s 21:00
 ```
 
-Then update the initramfs and reboot your system:
+Configure `vfio-pci` and Dracut so the kernel binds those devices to VFIO early during boot:
 
-```bash title="Update initramfs"
-sudo modprobe vfio
-sudo modprobe vfio-pci
-sudo update-initramfs -u -k all
+!!! warning "Update the PCI IDs to match your hardware"
+
+    Replace `10de:1cb6,10de:0fb9` below with the `[vendor:device]` IDs reported by `lspci -nn` for your own GPU and its companion audio device.
+
+```bash title="Configure VFIO for Dracut"
+sudo tee /etc/modprobe.d/vfio.conf > /dev/null << 'EOF'
+options vfio-pci ids=10de:1cb6,10de:0fb9
+EOF
+
+sudo tee /etc/dracut.conf.d/vfio.conf > /dev/null << 'EOF'
+add_drivers+=" vfio vfio_iommu_type1 vfio_pci "
+EOF
+```
+
+Rebuild the initramfs with Dracut and reboot:
+
+```bash title="Rebuild initramfs and reboot"
+sudo dracut --regenerate-all --force
 sudo reboot
 ```
 

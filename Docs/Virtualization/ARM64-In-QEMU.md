@@ -33,7 +33,6 @@ The ARM64 ISO provides the same AnduinOS desktop, native installer, Btrfs and Ex
 - ARM64 installation supports standards-based UEFI/ACPI only; it does not provide the AMD64 Legacy BIOS path.
 - Welcome Center omits the Bottles page because the normal AnduinOS Bottles workflow runs x86 Windows applications and is not supported on ARM64.
 - Windows EXE Runner therefore does not offer the normal Bottles-based experience on ARM64.
-- The VMware guest integration carried by the AMD64 Live ISO is not included in the ARM64 image.
 - Applications or proprietary drivers distributed only for x86-64 remain unavailable even when the rest of the desktop works normally.
 
 These are product and third-party architecture limits, not signs of an incomplete ARM64 installation.
