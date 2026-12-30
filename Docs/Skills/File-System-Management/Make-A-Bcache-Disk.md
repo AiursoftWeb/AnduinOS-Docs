@@ -194,7 +194,7 @@ Depending on your workload and device characteristics, you can adjust various sy
 To make them persistent, you can create a file under `/etc/tmpfiles.d/` or use systemd services to apply the settings at boot time.
 
 ```bash title="Make Settings Persistent"
-cat << EOF > /etc/tmpfiles.d/bcache.conf
+sudo tee /etc/tmpfiles.d/bcache.conf > /dev/null <<'EOF'
 w /sys/block/bcache0/bcache/sequential_cutoff - - - - 0
 w /sys/block/bcache0/bcache/cache_mode        - - - - writeback
 w /sys/block/bcache0/bcache/writeback_percent - - - - 15
@@ -261,11 +261,10 @@ Since the actual data is stored on the backing device (for example, `/dev/sda`),
      sudo modprobe bcache
      ```
 
-   - If the backing device is not recognized automatically, manually register it (using the actual backing device UUID):
+   - If the backing device is not recognized automatically, manually register it by writing the block device path (for example `/dev/sda`) to `/sys/fs/bcache/register`:
 
      ```bash title="Register the Backing Device"
-     sudo bcache-super-show /dev/sda
-     echo "<backing_uuid>" | sudo tee /sys/fs/bcache/register
+     echo "/dev/sda" | sudo tee /sys/fs/bcache/register
      ```
 
    - Mount the device (assuming it still appears as `/dev/bcache0`):
@@ -365,10 +364,10 @@ After initializing the backing device, fdisk does not show `/dev/bcache0`.
 
 - **Manually Register the Device:**
 
-  Using the UUID obtained from `bcache-super-show`, execute:
+  Write the backing block device path (for example `/dev/sda`) to `/sys/fs/bcache/register`:
 
   ```bash title="Manually Register the Device"
-  echo "<backing_uuid>" | sudo tee /sys/fs/bcache/register
+  echo "/dev/sda" | sudo tee /sys/fs/bcache/register
   ```
 
 - **Clean Up Residual State:**

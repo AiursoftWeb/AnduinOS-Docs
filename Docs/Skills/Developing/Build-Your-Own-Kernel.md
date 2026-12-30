@@ -19,7 +19,7 @@ You may need to build your own Kernel.
     You don't have to build your own Kernel because Canonical provides the latest Kernel for Ubuntu. You can install the latest Kernel using the following command.
 
     ```bash title="Install latest kernel"
-    sudo apt search linux-generic-hwe-* | awk -F'/' '/linux-generic-hwe-/ {print $1}' | sort | head -n 1 | xargs -r sudo apt install -y
+    apt-cache pkgnames linux-generic-hwe- | grep -E '^linux-generic-hwe-[0-9]+\.[0-9]+$' | sort -V | tail -n 1 | xargs -r sudo apt install -y
     sudo reboot
     ```
 
@@ -185,11 +185,6 @@ And press `Esc` and `:wq` to save the file.
 
     # Disable kcov coverage
     CONFIG_KCOV=n
-
-    # Disable stack protector options if security is not a concern on your build
-    CONFIG_CC_STACKPROTECTOR_NONE=y
-    # CONFIG_CC_STACKPROTECTOR is not set
-    # CONFIG_CC_STACKPROTECTOR_STRONG is not set
 
     # Disable System Request debugging
     CONFIG_MAGIC_SYSRQ=n

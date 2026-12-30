@@ -106,9 +106,9 @@ To create multiple pools with one disk(NOT suggested):
 Of course, you can use multiple devices to create one pool:
 
 ```bash title="Create a ZFS pool with multiple disks"
-# zpool create my_pool raidz  /dev/sdb /dev/sdc # At least 2 disks
-# zpool create my_pool raidz2 /dev/sdb /dev/sdc # At least 3 disks
-# zpool create my_pool raidz3 /dev/sdb /dev/sdc # At least 4 disks
+# zpool create my_pool raidz  /dev/sdb /dev/sdc /dev/sdd             # At least 2 disks (3+ recommended)
+# zpool create my_pool raidz2 /dev/sdb /dev/sdc /dev/sdd             # At least 3 disks (4+ recommended)
+# zpool create my_pool raidz3 /dev/sdb /dev/sdc /dev/sdd /dev/sde    # At least 4 disks (5+ recommended)
 ```
 
 That also creates a ZFS level Raid called Raid-Z.
@@ -378,20 +378,20 @@ To enable checksums, use the following command: (Enabled by default)
 Here is my configuration example:
 
 ```bash title="My ZFS configuration example"
-# Create a pool with 12 disks
+# Create a pool with 12 disks (replace each placeholder with your actual /dev/disk/by-id/* paths)
 sudo zpool create -o ashift=12 pool raidz2 \
-    /dev/disk/by-id/ata-TOSHIBA_HDWD120 \
-    /dev/disk/by-id/ata-TOSHIBA_HDWD120 \
-    /dev/disk/by-id/ata-TOSHIBA_HDWD120 \
-    /dev/disk/by-id/ata-TOSHIBA_HDWD120 \
-    /dev/disk/by-id/ata-TOSHIBA_HDWD120 \
-    /dev/disk/by-id/ata-TOSHIBA_HDWD120 \
-    /dev/disk/by-id/ata-TOSHIBA_HDWD120 \
-    /dev/disk/by-id/ata-TOSHIBA_HDWD120 \
-    /dev/disk/by-id/ata-TOSHIBA_HDWD120 \
-    /dev/disk/by-id/ata-TOSHIBA_HDWD120 \
-    /dev/disk/by-id/ata-TOSHIBA_HDWD120 \
-    /dev/disk/by-id/ata-TOSHIBA_HDWD120
+    /dev/disk/by-id/ata-DISK-01 \
+    /dev/disk/by-id/ata-DISK-02 \
+    /dev/disk/by-id/ata-DISK-03 \
+    /dev/disk/by-id/ata-DISK-04 \
+    /dev/disk/by-id/ata-DISK-05 \
+    /dev/disk/by-id/ata-DISK-06 \
+    /dev/disk/by-id/ata-DISK-07 \
+    /dev/disk/by-id/ata-DISK-08 \
+    /dev/disk/by-id/ata-DISK-09 \
+    /dev/disk/by-id/ata-DISK-10 \
+    /dev/disk/by-id/ata-DISK-11 \
+    /dev/disk/by-id/ata-DISK-12
 
 # Set some properties
 sudo zfs set compression=lz4 recordsize=1M xattr=sa dnodesize=auto pool
@@ -399,11 +399,11 @@ sudo zfs set compression=lz4 recordsize=1M xattr=sa dnodesize=auto pool
 # Create a dataset
 sudo zfs create -o mountpoint=/mnt/pool pool/data
 
-# Add cache and log
+# Add cache (L2ARC) and log (SLOG)
 sudo zpool add pool cache nvme0n1
 sudo zpool add pool log   nvme1n1
 
-# Disable sync and atime for performance
-sudo zfs set sync=disabled pool
+# Keep sync=standard so synchronous writes use the SLOG safely; disable atime for performance
+sudo zfs set sync=standard pool
 sudo zfs set atime=off pool
 ```
