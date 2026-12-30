@@ -20,7 +20,7 @@ To install a downloaded font for your user, open its file in Font Viewer and cho
 
 ## Change desktop icon size
 
-Desktop icons are managed by Desktop Icons NG (DING). Open **Extensions**, locate **Desktop Icons NG**, and open its preferences to choose the icon size. You can also open its preferences from a terminal:
+Open **AnduinOS Appearance → Desktop & Windows** to toggle desktop icons and adjust common desktop behavior. For fine-grained icon sizing in Desktop Icons NG (DING), open **Extensions → Desktop Icons NG** (or run `gnome-extensions prefs ding@rastersoft.com` in a terminal):
 
 ```bash
 gnome-extensions prefs ding@rastersoft.com
@@ -34,7 +34,7 @@ The current value is **Large**; the open menu shows the available choices. The *
 
 If the extension is missing, check `gnome-extensions list` and your installed desktop version. If desktop icons are hidden, enable **Show Desktop Icons** in AnduinOS Appearance first. The desktop right-click settings entry may open AnduinOS Appearance instead of DING's detailed preferences.
 
-File-manager zoom changes icons in that file-manager window, not desktop icons. Taskbar sizing belongs to the taskbar extension's preferences, accessible through AnduinOS Appearance's advanced controls.
+File-manager zoom changes icons in that file-manager window, not desktop icons. Taskbar sizing can be adjusted in **AnduinOS Appearance → Taskbar** (with additional extension preferences under **Backup & Advanced**).
 
 ## Refresh rate and multiple monitors
 

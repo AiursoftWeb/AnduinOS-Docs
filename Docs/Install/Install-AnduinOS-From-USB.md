@@ -89,7 +89,7 @@ The installer also creates the required boot and Swap layout. Swap size is selec
 
 ### Keep another operating system
 
-The advanced coexistence route installs into existing **unallocated space** and, on UEFI systems, an existing EFI System Partition. It does not shrink Windows or another Linux distribution's partitions for you automatically.
+On AnduinOS 2.0.8+ / 2.1.2+ UEFI/GPT systems, **Install alongside Windows** offers guided, safety-gated Windows NTFS shrinking when Windows is clean and ready. The manual coexistence route installs into existing **unallocated space** and an existing EFI System Partition without shrinking another Linux distribution's partitions automatically.
 
 - **Dual-booting with Windows:** Finish pending Windows maintenance, create genuine unallocated space from Windows Disk Management, verify the EFI layout, and select **Rescan and Reselect Disk**. See [Dual Boot with Windows](./Dual-Boot-With-Windows.md) for the complete preparation checklist and risks.
 - **Dual-booting with another Linux distribution:** The same rule applies—either install AnduinOS onto a **separate physical disk** (strongly recommended), or shrink your existing Linux partition offline first (for example from a Live USB) to leave at least **25 GiB** (50 GiB+ recommended) of unallocated space, then choose the coexistence route and verify the existing EFI System Partition is detected. You can switch between Linux installations from GRUB or your computer's UEFI boot menu; if you use a custom partition layout, confirm the exact target partitions carefully on the **Review** page before clicking **Install**.

@@ -119,7 +119,7 @@ After installation, reboot your system. If you have previously connected the Xbo
 
 !!! note "How does driver signing work?"
 
-    If you have Secure Boot enabled and want to understand how module signing, DKMS, and the OOBE repair buttons work, see the [Secure Boot Signing Architecture](./Secure-Boot-Signing-Architecture.md) reference.
+    If you have Secure Boot enabled and want to understand how module signing, DKMS, and Driver Center's Secure Boot repair actions work, see the [Secure Boot Signing Architecture](./Secure-Boot-Signing-Architecture.md) reference.
 
 ## Fingerprint Reader
 

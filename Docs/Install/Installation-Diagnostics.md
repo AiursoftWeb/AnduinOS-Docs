@@ -116,17 +116,19 @@ Confirm that the computer is booting the installed disk. The USB's Safe Graphics
 
 ### The screen stops updating while the system still responds
 
-On Intel laptops using the `i915` graphics driver, try turning off Panel Self Refresh (PSR), a power-saving feature for the internal display. An ASUS TUF Gaming F16 (FX608LPG) in Hybrid mode reached the AnduinOS desktop with PSR disabled and the boot splash turned off. A [related TUF Gaming F16 running Arch Linux](https://blog.mmoe.work/tuf-gaming-f16-archlinux/) also showed this symptom.
+On Intel laptops using `i915` or `xe` graphics, start by selecting **AnduinOS (Display Compatibility)** from the installed system's GRUB menu (available on AnduinOS 2.0.7+ / 2.1.1+). This built-in boot entry disables Panel Self Refresh (`i915.enable_psr=0 xe.enable_psr=0`) for a single boot so you can reach the desktop and adjust settings safely.
 
-1. In the installed system's GRUB menu, highlight the normal entry and press **E**. Append `i915.enable_psr=0` to the line starting with `linux`, then press **Ctrl+X** or **F10**. If you previously added `nomodeset`, remove it for this test so the Intel driver can manage the display. The edit applies to one boot.
-2. If the desktop stays responsive, save the tested workaround in a separate GRUB configuration file and regenerate the menu.
+On earlier releases or if you prefer editing GRUB manually:
+
+1. In the installed system's GRUB menu, highlight the normal entry and press **E**. Append `i915.enable_psr=0 xe.enable_psr=0` to the line starting with `linux`, then press **Ctrl+X** or **F10**. If you previously added `nomodeset`, remove it for this test so the Intel driver can manage the display. The edit applies to one boot.
+2. If the desktop stays responsive, save the tested workaround in a separate GRUB configuration file and regenerate the menu (or enable the matching option in **Driver Center → Intel Graphics**):
 
    ```bash
-   printf '%s\n' 'GRUB_CMDLINE_LINUX_DEFAULT="${GRUB_CMDLINE_LINUX_DEFAULT} i915.enable_psr=0"' | sudo tee /etc/default/grub.d/99-disable-i915-psr.cfg >/dev/null
+   printf '%s\n' 'GRUB_CMDLINE_LINUX_DEFAULT="${GRUB_CMDLINE_LINUX_DEFAULT} i915.enable_psr=0 xe.enable_psr=0"' | sudo tee /etc/default/grub.d/99-disable-i915-psr.cfg >/dev/null
    sudo update-grub
    ```
 
-3. After `update-grub` succeeds, reboot normally. Check `cat /proc/cmdline` for `i915.enable_psr=0` and confirm that the desktop stays responsive. To undo the workaround, remove `/etc/default/grub.d/99-disable-i915-psr.cfg` and run `sudo update-grub` again. See [Update Kernel Parameters](../Skills/System-Management/Update-Kernel-Parameters.md#undo-a-change) if you need to remove the parameter for one boot.
+3. After `update-grub` succeeds, reboot normally. Check `cat /proc/cmdline` for `i915.enable_psr=0` and `xe.enable_psr=0` and confirm that the desktop stays responsive. To undo the workaround, remove `/etc/default/grub.d/99-disable-i915-psr.cfg` and run `sudo update-grub` again. See [Update Kernel Parameters](../Skills/System-Management/Update-Kernel-Parameters.md#undo-a-change) if you need to remove the parameter for one boot.
 
 ### Check the installed driver and boot state
 
