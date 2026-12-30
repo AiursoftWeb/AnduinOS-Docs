@@ -108,24 +108,21 @@ find_fastest_mirror() {
         "https://mirror.i3d.net/pub/ubuntu/"                # Netherlands
         "https://mirroronet.pl/pub/mirrors/ubuntu/"         # Poland
         "https://ubuntu.mobinhost.com/ubuntu/"              # Iran
-        "http://sg.archive.ubuntu.com/ubuntu/"              # Singapore
-        "http://ossmirror.mycloud.services/os/linux/ubuntu/" # Singapore
+        "https://mirror.sg.gs/ubuntu/"                      # Singapore
         "https://mirror.enzu.com/ubuntu/"                   # United States
-        "http://jp.archive.ubuntu.com/ubuntu/"              # Japan
-        "http://kr.archive.ubuntu.com/ubuntu/"              # Korea
-        "http://us.archive.ubuntu.com/ubuntu/"              # United States
-        "http://tw.archive.ubuntu.com/ubuntu/"              # Taiwan
+        "https://mirrors.iu13.net/ubuntu/"                  # United States
         "https://mirror.twds.com.tw/ubuntu/"                # Taiwan
         "https://ubuntu.mirrors.uk2.net/ubuntu/"            # United Kingdom
-        "http://mirrors.ustc.edu.cn/ubuntu/"                # USTC
-        "http://ftp.sjtu.edu.cn/ubuntu/"                    # SJTU
-        "http://mirrors.tuna.tsinghua.edu.cn/ubuntu/"       # Tsinghua
-        "http://mirrors.aliyun.com/ubuntu/"                 # Aliyun
-        "http://mirrors.163.com/ubuntu/"                    # NetEase
-        "http://mirrors.cloud.tencent.com/ubuntu/"          # Tencent Cloud
-        "http://mirrors.huaweicloud.com/ubuntu/"            # Huawei Cloud
-        "http://mirrors.zju.edu.cn/ubuntu/"                 # Zhejiang University
-        "http://azure.archive.ubuntu.com/ubuntu/"           # Azure
+        "https://mirrors.ustc.edu.cn/ubuntu/"               # USTC
+        "https://mirror.sjtu.edu.cn/ubuntu/"                # SJTU
+        "https://mirrors.tuna.tsinghua.edu.cn/ubuntu/"      # Tsinghua
+        "https://mirrors.bfsu.edu.cn/ubuntu/"               # BFSU
+        "https://mirror.nju.edu.cn/ubuntu/"                 # NJU
+        "https://mirrors.aliyun.com/ubuntu/"                # Aliyun
+        "https://mirrors.163.com/ubuntu/"                   # NetEase
+        "https://mirrors.cloud.tencent.com/ubuntu/"         # Tencent Cloud
+        "https://mirrors.huaweicloud.com/ubuntu/"           # Huawei Cloud
+        "https://mirrors.zju.edu.cn/ubuntu/"                # Zhejiang University
         "https://mirrors.isu.net.sa/apt-mirror/"            # Saudi Arabia
         "https://mirror.team-host.ru/ubuntu/"               # Russia
         "https://labs.eif.urjc.es/mirror/ubuntu/"           # Spain
@@ -172,7 +169,7 @@ find_fastest_mirror() {
     
     if [[ "$fastest_mirror" == "" || "${results[$fastest_mirror]}" == "9999" ]]; then
         echo "No usable mirror found, using default mirror" >&2
-        fastest_mirror="http://archive.ubuntu.com/ubuntu/"
+        fastest_mirror="https://archive.ubuntu.com/ubuntu/"
     fi
     
     echo "Fastest mirror found: $fastest_mirror" >&2

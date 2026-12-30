@@ -78,7 +78,7 @@ sudo ufw enable
 sudo ufw status verbose
 ```
 
-Which connections are allowed depends on the configured rules and policies. Enabling UFW can interrupt existing SSH sessions; see the [UFW manual](https://manpages.ubuntu.com/manpages/questing/man8/ufw.8.html). Test a new connection after enabling it.
+Which connections are allowed depends on the configured rules and policies. Enabling UFW can interrupt existing SSH sessions; see the [UFW manual](https://manpages.ubuntu.com/manpages/resolute/man8/ufw.8.html) (or run `man ufw`). Test a new connection after enabling it.
 
 ## Turn off the firewall and confirm its status
 

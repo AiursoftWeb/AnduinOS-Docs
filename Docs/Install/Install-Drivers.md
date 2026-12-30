@@ -71,15 +71,16 @@ Please download and install the driver following [Intel NPU Driver Installation 
 
 After installing the driver, reboot your system, and you will see device: `/dev/accel/accel0`.
 
-You need to set the render group for the device:
+You need to grant the `render` group persistent access to `/dev/accel/accel*` via a udev rule (changing permissions directly on `/dev/accel/accel0` with `chown`/`chmod` would be lost after reboot):
 
-```bash title="Set the render group for the device"
-# set the render group for accel device
-sudo chown root:render /dev/accel/accel0
-sudo chmod g+rw /dev/accel/accel0
-# add user to the render group
-sudo usermod -a -G render $USER
-# user needs to restart the session to use the new group (log out and log in)
+```bash title="Create a persistent udev rule for the Intel NPU device"
+# Persist render group ownership and read/write permissions across reboots
+echo 'SUBSYSTEM=="accel", KERNEL=="accel*", GROUP="render", MODE="0660"' | sudo tee /etc/udev/rules.d/99-intel-npu.rules > /dev/null
+sudo udevadm control --reload-rules
+sudo udevadm trigger --subsystem-match=accel
+# Add your user to the render group
+sudo usermod -a -G render "$USER"
+# Log out and back in for the new group membership to take effect
 ```
 
 You can use the NPU to run some AI models, like `DeepSeek R1`. For more details about how to use NPU to deploy AI models, please refer to the [Blog](https://anduin.aiursoft.com/post/2025/2/3/deepseek-r1-32b-with-npu).
