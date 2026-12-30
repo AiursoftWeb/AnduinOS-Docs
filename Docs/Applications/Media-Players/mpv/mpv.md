@@ -4,7 +4,7 @@ mpv is a free and open-source media player software that is available for all ma
 
 !!! tip "AnduinOS Verified App - Open Source"
 
-    mpv is an AnduinOS verified app and it runs awesome on AnduinOS, with easy installation and automatic updates.
+    mpv is an AnduinOS verified app and it runs reliably on AnduinOS, with easy installation and automatic updates.
 
 ## Flatpak install (Recommended)
 

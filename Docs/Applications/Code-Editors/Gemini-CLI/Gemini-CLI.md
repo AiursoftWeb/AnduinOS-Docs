@@ -2,7 +2,7 @@
 
 !!! tip "AnduinOS Verified App - Open Source"
 
-    [Gemini CLI](https://github.com/google-gemini/gemini-cli) is an AnduinOS verified app and it runs awesome on AnduinOS.
+    [Gemini CLI](https://github.com/google-gemini/gemini-cli) is an AnduinOS verified app and it runs reliably on AnduinOS.
 
 Gemini CLI is a command-line interface tool for interacting with Google's Gemini AI models. It is an open-source AI agent that brings the power of Gemini directly into your terminal.
 

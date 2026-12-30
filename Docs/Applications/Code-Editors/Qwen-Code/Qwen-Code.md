@@ -2,7 +2,7 @@
 
 !!! tip "AnduinOS Verified App - Open Source"
 
-    [Qwen Code](https://github.com/QwenLM/qwen-code) is an AnduinOS verified app and it runs awesome on AnduinOS.
+    [Qwen Code](https://github.com/QwenLM/qwen-code) is an AnduinOS verified app and it runs reliably on AnduinOS.
 
 Qwen Code is an open-source AI agent for the terminal, optimized for Qwen series models. It helps you understand large codebases, automate tedious work, and ship faster.
 

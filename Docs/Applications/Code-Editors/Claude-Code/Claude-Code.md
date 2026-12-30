@@ -2,7 +2,7 @@
 
 !!! tip "AnduinOS Verified App - Proprietary"
 
-    [Claude Code](https://claude.ai/code) is an AnduinOS verified app and it runs awesome on AnduinOS.
+    [Claude Code](https://claude.ai/code) is an AnduinOS verified app and it runs reliably on AnduinOS.
 
 Claude Code is an agentic command-line interface (CLI) tool designed by Anthropic for software development. It runs directly in the terminal to read, write, edit, and test code across entire projects. It acts as an autonomous pairing partner, allowing developers to debug, refactor, and commit changes using natural language commands.
 

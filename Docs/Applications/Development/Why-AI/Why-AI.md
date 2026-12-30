@@ -2,7 +2,7 @@
 
 !!! tip "AnduinOS Verified App - Open Source"
 
-    Why AI is an AnduinOS verified app and it runs awesome on AnduinOS, with easy installation and automatic updates.
+    Why AI is an AnduinOS verified app and it runs reliably on AnduinOS, with easy installation and automatic updates.
 
 `anduinos-why-ai` is an optional **zero-daemon, 100% offline on-device AI tool** for AnduinOS 2.0+. Powered by `llama.cpp` and shipping with a pre-tuned Google Gemma 4 E2B (Q4_K_M) model, it delivers private, local AI inference with no internet connection, no background services, and zero privacy risk.
 

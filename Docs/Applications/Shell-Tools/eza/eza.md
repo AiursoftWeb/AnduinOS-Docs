@@ -2,7 +2,7 @@
 
 !!! tip "AnduinOS Verified App - Open Source"
 
-    Eza is an AnduinOS verified app and it runs awesome on AnduinOS, with easy installation and automatic updates.
+    Eza is an AnduinOS verified app and it runs reliably on AnduinOS, with easy installation and automatic updates.
 
 eza is a modern alternative to ls. [source code](https://github.com/eza-community/eza)
 

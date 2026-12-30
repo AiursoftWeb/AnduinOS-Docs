@@ -2,7 +2,7 @@
 
 !!! tip "AnduinOS Verified App - Proprietary"
 
-    [Copilot CLI](https://github.com/github/copilot-cli) is an AnduinOS verified app and it runs awesome on AnduinOS.
+    [Copilot CLI](https://github.com/github/copilot-cli) is an AnduinOS verified app and it runs reliably on AnduinOS.
 
 Copilot CLI is a command-line interface tool for interacting with GitHub Copilot AI. It brings the power of GitHub Copilot directly into your terminal, helping you with code suggestions, command explanations, and shell command generation.
 

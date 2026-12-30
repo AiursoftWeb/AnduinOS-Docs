@@ -2,7 +2,7 @@
 
 !!! tip "AnduinOS Verified App - Open Source"
 
-    Ripgrep is an AnduinOS verified app and it runs awesome on AnduinOS, with easy installation and automatic updates.
+    Ripgrep is an AnduinOS verified app and it runs reliably on AnduinOS, with easy installation and automatic updates.
 
 ripgrep (rg) is an extremely fast alternative to `grep` that respects your gitignore. [source code](https://github.com/BurntSushi/ripgrep)
 

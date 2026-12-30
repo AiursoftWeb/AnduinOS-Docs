@@ -2,7 +2,7 @@
 
 !!! tip "AnduinOS Verified App - Open Source"
 
-    Delta is an AnduinOS verified app and it runs awesome on AnduinOS, with easy installation and automatic updates.
+    Delta is an AnduinOS verified app and it runs reliably on AnduinOS, with easy installation and automatic updates.
 
 delta is a syntax-highlighting pager for git, diff, grep, and blame output. [source code](https://github.com/dandavison/delta)
 

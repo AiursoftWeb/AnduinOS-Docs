@@ -2,7 +2,7 @@
 
 !!! tip "AnduinOS Verified App - Open Source"
 
-    Nemo is an AnduinOS verified app and it runs awesome on AnduinOS, with easy installation and automatic updates.
+    Nemo is an AnduinOS verified app and it runs reliably on AnduinOS, with easy installation and automatic updates.
 
 Nemo is the default file manager for the Cinnamon desktop environment. It is a fork of Nautilus, the default file manager for GNOME. Nemo is designed to be fast and easy to use, with a clean and simple interface.
 

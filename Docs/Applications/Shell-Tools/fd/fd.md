@@ -2,7 +2,7 @@
 
 !!! tip "AnduinOS Verified App - Open Source"
 
-    Fd is an AnduinOS verified app and it runs awesome on AnduinOS, with easy installation and automatic updates.
+    Fd is an AnduinOS verified app and it runs reliably on AnduinOS, with easy installation and automatic updates.
 
 fd is a simple, fast and user-friendly alternative to `find`. [source code](https://github.com/sharkdp/fd)
 

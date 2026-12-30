@@ -2,7 +2,7 @@
 
 !!! tip "AnduinOS Verified App - Proprietary"
 
-    Visual Studio Code is an AnduinOS verified app and it runs awesome on AnduinOS, with easy installation and automatic updates.
+    Visual Studio Code is an AnduinOS verified app and it runs reliably on AnduinOS, with easy installation and automatic updates.
 
 Visual Studio Code is a source code editor developed by Microsoft for Windows, Linux and macOS. It includes support for debugging, embedded Git control, syntax highlighting, intelligent code completion, snippets, and code refactoring. It is also customizable, so users can change the editor's theme, keyboard shortcuts, and preferences. Official Microsoft `code` builds are distributed under Microsoft's proprietary product license (while the upstream `Code - OSS` source is MIT-licensed).
 

@@ -2,7 +2,7 @@
 
 !!! tip "AnduinOS Verified App - Open Source"
 
-    GLab is an AnduinOS verified app and it runs awesome on AnduinOS, with easy installation and automatic updates.
+    GLab is an AnduinOS verified app and it runs reliably on AnduinOS, with easy installation and automatic updates.
 
 GLab is an open source GitLab CLI tool. It brings GitLab to your terminal, next to where you are already working with git and your code, without switching between windows and browser tabs. [source code](https://gitlab.com/gitlab-org/cli)
 

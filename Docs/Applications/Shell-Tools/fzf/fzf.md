@@ -2,7 +2,7 @@
 
 !!! tip "AnduinOS Verified App - Open Source"
 
-    Fzf is an AnduinOS verified app and it runs awesome on AnduinOS, with easy installation and automatic updates.
+    Fzf is an AnduinOS verified app and it runs reliably on AnduinOS, with easy installation and automatic updates.
 
 fzf is a command-line fuzzy finder. [source code](https://github.com/junegunn/fzf)
 

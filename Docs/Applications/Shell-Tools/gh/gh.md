@@ -2,7 +2,7 @@
 
 !!! tip "AnduinOS Verified App - Open Source"
 
-    gh is an AnduinOS verified app and it runs awesome on AnduinOS, with easy installation and automatic updates.
+    gh is an AnduinOS verified app and it runs reliably on AnduinOS, with easy installation and automatic updates.
 
 gh is GitHub on the command line. It brings pull requests, issues, and other GitHub concepts to the terminal next to where you are already working with git and your code. [source code](https://github.com/cli/cli)
 
