@@ -106,19 +106,19 @@ sudo apt install -y docker.io
 
 Perform the initial Ceph bootstrap on `node1` only:
 
-```bash title="Download the Cephadm binary"
-curl --silent --remote-name --location https://github.com/ceph/ceph/raw/octopus/src/cephadm/cephadm
-chmod +x cephadm
+```bash title="Install cephadm"
+sudo apt update
+sudo apt install -y cephadm
 ```
 
 ```bash title="Create the Ceph configuration directory"
-mkdir -p /etc/ceph
+sudo mkdir -p /etc/ceph
 ```
 
 Replace `$MYIP` with the internal IP address of `node1`.
 
 ```bash title="Bootstrap Ceph"
-./cephadm bootstrap --mon-ip $MYIP
+sudo cephadm bootstrap --mon-ip "$MYIP"
 ```
 
 Allow approximately 90 seconds for the bootstrap process to complete. **Note the output**—it contains essential configuration details.
@@ -132,8 +132,8 @@ scp /etc/ceph/ceph.conf root@node2:/etc/ceph/ceph.conf
 scp /etc/ceph/ceph.conf root@node3:/etc/ceph/ceph.conf
 scp /etc/ceph/ceph.client.admin.keyring root@node2:/etc/ceph/ceph.client.admin.keyring
 scp /etc/ceph/ceph.client.admin.keyring root@node3:/etc/ceph/ceph.client.admin.keyring
-scp /etc/ceph/ceph.pub root@node2:/root/.ssh/authorized_keys
-scp /etc/ceph/ceph.pub root@node3:/root/.ssh/authorized_keys
+ssh-copy-id -f -i /etc/ceph/ceph.pub root@node2
+ssh-copy-id -f -i /etc/ceph/ceph.pub root@node3
 ```
 
 Install Ceph common tools on `node1`:

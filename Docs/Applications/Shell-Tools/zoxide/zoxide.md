@@ -29,5 +29,9 @@ Then you can use `z` to change directories.
 If you want to use `cd` as the command name for zoxide, do not create a shell alias. Pass the following flag to the zoxide initialization command instead:
 
 ```bash
+# For bash (default shell on AnduinOS)
+eval "$(zoxide init bash --cmd cd)"
+
+# For zsh
 eval "$(zoxide init zsh --cmd cd)"
 ```

@@ -19,4 +19,4 @@ Then you can set an alias to replace ls:
 alias ls=eza
 ```
 
-`eza` package also provides `exa` command, so you can use `exa` as well.
+If you are used to typing `exa`, you can also add `alias exa=eza` to your `~/.bashrc` or `~/.zshrc` (the `eza` package on Ubuntu does not install an `exa` command automatically).

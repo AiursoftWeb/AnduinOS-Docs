@@ -42,18 +42,19 @@ Your system firmware (BIOS/UEFI) advertises which ACPI sleep states it supports.
 sudo apt install acpica-tools -y
 
 temp=$(mktemp -d)
+trap 'rm -rf "$temp"' EXIT
 cd "$temp"
 sudo acpidump -b
 iasl -d *.dat 2> /dev/null
 
 # This line searches for "Low Power S0 Idle" within FACP (Fixed ACPI Description Table)
-lp=$(grep "Low Power S0 Idle" /var/tmp/facp.dsl | awk '{print $(NF)}')
+lp=$(grep -m1 "Low Power S0 Idle" facp.dsl | awk '{print $(NF)}' || true)
 
-if [ "$lp" -eq 1 ]; then
+if [ "${lp:-0}" = "1" ]; then
     echo "Low Power S0 Idle is" "$lp"
     echo "The system supports S0ix!"
 else
-    echo "Low Power S0 Idle is" "$lp"
+    echo "Low Power S0 Idle is" "${lp:-not found}"
     echo "The system does not support S0ix!"
 fi
 ```

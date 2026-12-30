@@ -53,8 +53,7 @@ You can also create your new app. For example if you want to create a new app ca
 
 ```bash title="Create a new app"
 sudo apt install virt-viewer
-sudo su
-echo "
+sudo tee /usr/share/applications/virt-viewer.desktop > /dev/null <<'EOF'
 [Desktop Entry]
 Name=Virt Viewer
 Comment=Connect to virtual machines
@@ -62,7 +61,8 @@ Exec=virt-viewer
 Icon=virt-viewer
 Terminal=false
 Type=Application
-Categories=System;" | sudo tee /usr/share/applications/virt-viewer.desktop
+Categories=System;
+EOF
 ```
 
 After creating the `.desktop` file, you can find the app in the apps list. And you can pin it to the start menu\taskbar or the desktop.
@@ -86,8 +86,8 @@ You can also run the following command:
 
 ```bash title="Pin an app on the desktop"
 cd ~/Desktop
-cp /usr/share/applications/<app-name>.desktop
-sudo chown $USER:$USER <app-name>.desktop
+cp /usr/share/applications/<app-name>.desktop .
+sudo chown "$USER:$USER" <app-name>.desktop
 chmod +x <app-name>.desktop
 ```
 
@@ -95,8 +95,8 @@ For example, to pin the `org.gnome.Chess.desktop` app on the desktop, you can ru
 
 ```bash title="Pin the org.gnome.Chess.desktop app on the desktop"
 cd ~/Desktop
-cp /usr/share/applications/org.gnome.Chess.desktop
-sudo chown $USER:$USER org.gnome.Chess.desktop
+cp /usr/share/applications/org.gnome.Chess.desktop .
+sudo chown "$USER:$USER" org.gnome.Chess.desktop
 chmod +x org.gnome.Chess.desktop
 ```
 

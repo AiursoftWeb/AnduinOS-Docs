@@ -38,10 +38,11 @@ Also, you can use SSH key to authenticate git servers like GitHub, GitLab, Bitbu
 
 To add your SSH key to your GitHub account, you can follow these steps:
 
-- Copy your public key to the clipboard.
+- Copy your public key to the clipboard (AnduinOS uses Wayland, so use `wl-copy` from `wl-clipboard`, or print the key with `cat ~/.ssh/id_ed25519.pub` and copy it manually):
 
 ```bash
-xclip -selection clipboard < ~/.ssh/id_ed25519.pub
+sudo apt install -y wl-clipboard
+wl-copy < ~/.ssh/id_ed25519.pub
 ```
 
 - Go to your GitHub account settings.
