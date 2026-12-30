@@ -80,11 +80,17 @@ sudo apt install libnvidia-gl-580-server:i386 libvulkan1:i386 mesa-vulkan-driver
 
 If you have repeatedly switched between a native Linux version and Proton, Steam's compatibility container and shader cache may be corrupted. Cleaning them forces Steam to rebuild a fresh Proton environment.
 
+!!! warning "This can delete local saves"
+
+    Proton games usually keep their saves in the `compatdata` folder. Copy yours out first unless Steam Cloud has them: [where each version keeps its saves](https://steamvaults.org/blog/steam-linux-native-vs-proton-build#saves).
+
 ```bash
-# Replace <SteamID> with your game's Steam ID (e.g., 477160 for Human: Fall Flat)
-rm -rf ~/.local/share/Steam/steamapps/compatdata/<SteamID>
-rm -rf ~/.local/share/Steam/steamapps/shadercache/<SteamID>
+# Replace <AppID> with the number in the game's store page address (e.g., 477160 for Human: Fall Flat)
+rm -rf ~/.local/share/Steam/steamapps/compatdata/<AppID>
+rm -rf ~/.local/share/Steam/steamapps/shadercache/<AppID>
 ```
+
+For the Flatpak version, use `~/.var/app/com.valvesoftware.Steam/.local/share/Steam` instead of `~/.local/share/Steam`. If the game is on another drive, use that library's `steamapps` folder.
 
 ## Install Xbox Controller Driver
 
