@@ -15,11 +15,12 @@ The process creates a hybrid partition layout that supports persistence automati
 
 1.  **Burn the ISO**: Follow the [Bare-metal Installation](./Burn-A-USB-Stick.md) steps to flash the ISO to your USB drive.
 
-!!! warning "Critical: Block-level burning required"
+    !!! warning "Critical: Block-level burning required"
 
-    To support the persistence overlay partition, the ISO **must** be written block-by-block.
-    * If you are using **BalenaEtcher** or **Impression**, you are already good to go (they do this natively).
-    * If you are using **Rufus** on Windows, you **must select `dd` mode** when prompted before writing. "ISO mode" will **not** work.
+        To support the persistence overlay partition, the ISO **must** be written block-by-block.
+
+        * If you are using **BalenaEtcher** or **Impression**, you are already good to go (they do this natively).
+        * If you are using **Rufus** on Windows, you **must select `dd` mode** when prompted before writing. "ISO mode" will **not** work.
 
 2.  **Boot**: Insert the USB drive into the target computer and boot from it.
 3.  **Open Advanced Options**: When the GRUB boot menu appears, **do not** select the default **Try or Install AnduinOS** entry. Instead, use your arrow keys to highlight **Advanced Options...** and press Enter.
