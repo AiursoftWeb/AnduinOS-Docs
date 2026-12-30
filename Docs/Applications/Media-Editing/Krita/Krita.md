@@ -2,7 +2,7 @@
 
 !!! tip "AnduinOS Verified App - Open Source"
 
-    OBS Studio is an AnduinOS verified app and it runs reliably on AnduinOS, with easy installation and automatic updates.
+    Krita is an AnduinOS verified app and it runs reliably on AnduinOS, with easy installation and automatic updates.
 
 Krita is a free and open-source raster graphics editor designed primarily for digital painting and 2D animation. It runs on Windows, macOS, and Linux. Krita is widely used by artists, illustrators, and animators.
 

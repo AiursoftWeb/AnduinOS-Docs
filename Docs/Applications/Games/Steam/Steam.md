@@ -22,11 +22,7 @@ rm steam.deb
 
 However, after installation, you will need to log in with your Steam account to download and play games. You can also install games from the Steam store using the Steam client.
 
-!!! warning "Unable to automatically upgrade this application"
-
-    The above command only installs the launcher. If you run `sudo apt upgrade`, it won't upgrade it automatically. You will need to manually rerun the above command to upgrade.
-
-    This is because the software provider didn't setup a repository for automatic updates. You will need to check the official website for updates.
+The official `.deb` package automatically configures Steam's APT repository so future updates arrive with `sudo apt upgrade`.
 
 ## Enable Proton for Steam
 

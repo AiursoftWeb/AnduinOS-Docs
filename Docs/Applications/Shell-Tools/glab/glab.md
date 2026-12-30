@@ -12,7 +12,7 @@ Run the following command to install glab on AnduinOS:
 sudo apt install glab
 ```
 
-Login your github account:
+Log in to your GitLab account:
 
 ```bash
 glab auth login

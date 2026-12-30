@@ -1,10 +1,10 @@
-# Terminus
+# Termius
 
-Terminus is a cross-platform terminal emulator that is available for Windows, macOS, and Linux. It is a modern terminal emulator that is designed to be easy to use and highly customizable. It is built on top of Electron, which is a popular framework for building cross-platform desktop applications using web technologies like HTML, CSS, and JavaScript.
+Termius is a proprietary cross-platform SSH, SFTP, and terminal client for Windows, macOS, Linux, iOS, and Android. *(If you are looking for the open-source terminal emulator formerly known as Terminus, it was renamed to [Tabby](https://tabby.sh/).)*
 
 ## Flatpak install (Recommended)
 
-You can install Terminus via Flatpak by running the following commands in your terminal:
+You can install Termius via Flatpak by running the following command in your terminal:
 
 ```bash
 flatpak install flathub com.termius.Termius
@@ -12,11 +12,11 @@ flatpak install flathub com.termius.Termius
 
 ## System install
 
-To install Terminus on AnduinOS, you can run:
+To install Termius on AnduinOS, you can run:
 
 ```bash
 link=https://www.termius.com/download/linux/Termius.deb
-wget $link -O terminus.deb
-sudo apt install ./terminus.deb -y
-rm terminus.deb
+wget $link -O termius.deb
+sudo apt install ./termius.deb -y
+rm termius.deb
 ```
