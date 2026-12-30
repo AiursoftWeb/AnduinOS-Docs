@@ -8,8 +8,8 @@ It requires a supported AnduinOS Btrfs installation. An Ext4 installation cannot
 
 | Page | What a whole-snapshot rollback changes | What it preserves |
 | --- | --- | --- |
-| System Snapshots | Operating-system files, system configuration and installed system packages | Current Home files and settings |
-| User Data | All users' Home files and settings | The current operating-system root |
+| System Recovery | Operating-system files, system configuration and installed system packages | Current Home files and settings |
+| Personal Files Recovery | All users' Home files and settings | The current operating-system root |
 
 The two histories are independent. A System snapshot is not a backup of your documents. Other disks and separately managed data are not automatically included. Ordinary Btrfs snapshots do not recursively capture nested subvolumes.
 
@@ -17,7 +17,7 @@ Both histories normally live on the same disk as your current files. Copy import
 
 ## Create a checkpoint before a change
 
-1. Save your work. Open **System Snapshots** before a driver/package/system configuration change, or **User Data** before changing important Home content.
+1. Save your work. Open **System Recovery** before a driver/package/system configuration change, or **Personal Files Recovery** before changing important Home content.
 2. Choose **Create Snapshot Now** and complete any requested authentication.
 3. Wait for the new snapshot to appear. Check its time and scope. Give it a recognizable name using the available rename action.
 4. If you need it kept beyond normal retention, choose **Keep Forever** from its menu. Manual snapshots are otherwise eligible for automatic cleanup too.
@@ -29,17 +29,17 @@ AnduinOS normally creates a System snapshot before a real DPKG package transacti
 Use a disposable text file in Documents for your first practice:
 
 1. Create the file with a short sentence and save it.
-2. Create a **User Data** snapshot and confirm it appears.
+2. Create a **Personal Files Recovery** snapshot and confirm it appears.
 3. Change the sentence and save the file again.
 4. In Files, right-click that file and select **View File History…**.
 5. Browse the earlier version, then choose **Recover…** and select a separate destination/name.
 6. Open the recovered copy and verify the original sentence. Check that the current file still has your later edit.
 
-For a deleted file, open the containing folder's history using **Browse This Folder's History…**, or browse the snapshot from **User Data**. You can recover an ordinary file or folder without restarting or rolling back all of Home. History browsing is limited to your own local Home files; network paths, mounted external locations and special files are outside this workflow.
+For a deleted file, open the containing folder's history using **Browse This Folder's History…**, or browse the snapshot from Personal Files Recovery. You can recover an ordinary file or folder without restarting or rolling back all of Home. History browsing is limited to your own local Home files; network paths, mounted external locations and special files are outside this workflow.
 
 ## Recover after a system change
 
-If the desktop still starts, open **System Snapshots** and select a healthy snapshot from before the problem. Save work and close applications before choosing **Roll Back**. Read the affected scope and authenticate.
+If the desktop still starts, open **System Recovery** and select a healthy snapshot from before the problem. Save work and close applications before choosing **Roll Back**. Read the affected scope and authenticate.
 
 Once preparation is armed, the manager starts an automatic **60-second restart countdown**. Be ready to restart; do not continue working on files while recovery is pending. Let recovery and the next boot finish without interrupting power.
 
@@ -55,8 +55,8 @@ For one lost document, use file history instead. For a complete return to the in
 
 ## Configure automatic snapshots and storage
 
-Open **Auto Snapshot Settings** in the sidebar. Enable the scopes you need, choose their freshness interval, and configure retention. Then verify that snapshots actually appear after the next eligible scheduler run. A sleeping computer catches up on a later check rather than creating every missed snapshot.
+Open **Automatic Snapshots** on each recovery page. Enable the scopes you need, choose their freshness interval, and configure retention. Then verify that snapshots actually appear after the next eligible scheduler run. A sleeping computer catches up on a later check rather than creating every missed snapshot.
 
 The shared **Minimum free space** setting defaults to **40 GiB**. Below it, scheduled creation pauses while enabled retention cleanup continues. On a smaller disk, choose a suitable reserve deliberately; setting it to zero removes this extra scheduler guard, not all safety checks. Manual, package and recovery snapshots have their own checks and are not disabled by that pause.
 
-Protect a small number of important restore points and review old history periodically. Keep the installer-created **New OS** baselines for factory recovery. Delete unwanted snapshots through the manager, never by deleting its storage directories. Automatic Btrfs integrity checks also run periodically on the root Btrfs filesystem (30-day cycle, 50 MiB/s per-device limit, deferred on battery by default) and report repaired or uncorrectable corruption in **Disk Info** and desktop notifications. See the [full manager reference](../../Applications/System/Disk-Snapshots-Manager/Disk-Snapshots-Manager.md#file-system-integrity) for integrity checks, retention buckets, size accounting and disk health, and [disk cleanup](./Disk-Cleanup.md) when space is low.
+Protect a small number of important restore points and review old history periodically. Keep the installer-created **New OS** baselines for factory recovery. Delete unwanted snapshots through the manager, never by deleting its storage directories. Automatic Btrfs integrity checks also run periodically on the root Btrfs filesystem (30-day cycle, 50 MiB/s per-device limit, deferred on battery by default) and report repaired or uncorrectable corruption in **Information → Disk Health** and desktop notifications. See the [full manager reference](../../Applications/System/Disk-Snapshots-Manager/Disk-Snapshots-Manager.md#file-system-integrity) for integrity checks, retention buckets, size accounting and disk health, and [disk cleanup](./Disk-Cleanup.md) when space is low.

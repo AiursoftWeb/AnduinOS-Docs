@@ -45,7 +45,7 @@ Factory reset returns system files, installed packages, and system settings to t
 - A recovery boot configuration that passes the manager's readiness checks.
 - For **Roll back user data** or **Delete all snapshot history**, a healthy initial Home recovery point as well.
 
-The installer creates the protected **New OS** baselines in both **System Snapshots** and **User Data** on supported Btrfs installations. Automatic cleanup never removes them. The **New OS** baseline cannot be renamed or unprotected; deliberate deletion requires a warning confirmation because it disables factory recovery.
+The installer creates the protected **New OS** baselines in both System Recovery and Personal Files Recovery on supported Btrfs installations. Automatic cleanup never removes them. The **New OS** baseline cannot be renamed or unprotected; deliberate deletion requires a warning confirmation because it disables factory recovery.
 
 ### Choose what to reset
 
