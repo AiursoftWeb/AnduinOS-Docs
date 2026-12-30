@@ -1,12 +1,12 @@
 # Run AnduinOS in VMware
 
-The AMD64 edition of AnduinOS 2.0.2 includes VMware guest integration in the Live image. A VMware virtual machine can therefore resize its desktop with the VMware window during the Live session and retain the integration after installation.
+AnduinOS 2 (both AMD64 and ARM64 editions) includes VMware guest integration in the Live image. A VMware virtual machine can therefore resize its desktop with the VMware window during the Live session and retain the integration after installation.
 
 The integration is provided by `open-vm-tools-desktop`. It also supports VMware clipboard and drag-and-drop integration when those features are enabled by the VMware product and supported by the active desktop session.
 
 ## Install AnduinOS in a VMware virtual machine
 
-1. Create a 64-bit Linux virtual machine and attach the AnduinOS AMD64 ISO.
+1. Create a 64-bit Linux virtual machine and attach the AnduinOS ISO matching your host architecture (AMD64 or ARM64).
 2. Allocate enough memory, CPU, and virtual-disk capacity for a normal desktop installation.
 3. Boot the ISO and confirm that the Live desktop can use more than the fallback `640 × 480` resolution.
 4. Run **Install AnduinOS** and install to the virtual disk.
@@ -18,11 +18,7 @@ The installer detects VMware and retains these guest packages in the installed s
 - `open-vm-tools`
 - `xserver-xorg-video-vmware`
 
-The same packages are present temporarily in the AMD64 Live image but are removed from physical computers and other detected hypervisors. This keeps VMware-specific software off systems that do not need it. If virtualization detection is inconclusive, the installer keeps the packages rather than risking a broken VMware guest.
-
-!!! note "ARM64 images"
-
-    This automatic VMware payload is specific to the AMD64 ISO. The ARM64 ISO does not include the VMware guest package family.
+The same packages are present temporarily in the Live image (with `open-vm-tools-desktop` and `open-vm-tools` preinstalled on both AMD64 and ARM64) and are removed from physical computers and other detected hypervisors. This keeps VMware-specific software off systems that do not need it. If virtualization detection is inconclusive, the installer keeps the packages rather than risking a broken VMware guest.
 
 ## Check the installed integration
 
@@ -48,7 +44,7 @@ The expected result is `vmware`.
 
 ## Fix a desktop stuck at 640 × 480
 
-First verify that the virtual machine is using the AMD64 ISO and that the guest packages are installed. If they are missing on an existing or manually modified system, install them with:
+First verify that the guest packages are installed. If they are missing on an existing or manually modified system, install them with:
 
 ```bash title="Install VMware desktop integration"
 sudo apt update
