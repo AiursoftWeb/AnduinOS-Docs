@@ -2,7 +2,7 @@
 
 !!! tip "AnduinOS Verified App - Open Source"
 
-    Bat is an AnduinOS verified app and it runs awesome on AnduinOS, with easy installation and automatic updates.
+    Bat is an AnduinOS verified app and it runs reliably on AnduinOS, with easy installation and automatic updates.
 
 bat is a cat(1) clone with syntax highlighting and Git integration. [source code](https://github.com/sharkdp/bat)
 

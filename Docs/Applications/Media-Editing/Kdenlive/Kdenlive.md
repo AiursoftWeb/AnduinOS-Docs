@@ -2,7 +2,7 @@
 
 !!! tip "AnduinOS Verified App - Open Source"
 
-    Kdenlive is an AnduinOS verified app and it runs awesome on AnduinOS, with easy installation and automatic updates.
+    Kdenlive is an AnduinOS verified app and it runs reliably on AnduinOS, with easy installation and automatic updates.
 
 Kdenlive is a free and open-source video editing software based on the MLT Framework, KDE and Qt. It is available for Linux, FreeBSD, and macOS.
 

@@ -2,7 +2,7 @@
 
 !!! tip "AnduinOS Verified App - Open Source"
 
-    Lsd is an AnduinOS verified app and it runs awesome on AnduinOS, with easy installation and automatic updates.
+    Lsd is an AnduinOS verified app and it runs reliably on AnduinOS, with easy installation and automatic updates.
 
 lsd is the next gen ls command. [source code](https://github.com/lsd-rs/lsd)
 

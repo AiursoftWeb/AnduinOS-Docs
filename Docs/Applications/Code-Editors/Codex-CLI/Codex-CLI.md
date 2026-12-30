@@ -2,7 +2,7 @@
 
 !!! tip "AnduinOS Verified App - Open Source"
 
-    [Codex CLI](https://github.com/openai/codex) is an AnduinOS verified app and it runs awesome on AnduinOS.
+    [Codex CLI](https://github.com/openai/codex) is an AnduinOS verified app and it runs reliably on AnduinOS.
 
 Codex CLI is a lightweight coding agent from OpenAI that runs locally in your terminal. It brings the power of OpenAI's AI models directly into your command-line workflow, helping you write, edit, and understand code.
 

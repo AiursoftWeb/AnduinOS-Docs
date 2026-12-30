@@ -2,7 +2,7 @@
 
 !!! tip "AnduinOS Verified App"
 
-    Sublime Text is an AnduinOS verified app and it runs awesome on AnduinOS, with easy installation and automatic updates.
+    Sublime Text is an AnduinOS verified app and it runs reliably on AnduinOS, with easy installation and automatic updates.
 
 Sublime Text is a sophisticated text editor for code, markup and prose. You'll love the slick user interface, extraordinary features and amazing performance.
 

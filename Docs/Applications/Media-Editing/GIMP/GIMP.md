@@ -2,7 +2,7 @@
 
 !!! tip "AnduinOS Verified App - Open Source"
 
-    GIMP is an AnduinOS verified app and it runs awesome on AnduinOS, with easy installation and automatic updates.
+    GIMP is an AnduinOS verified app and it runs reliably on AnduinOS, with easy installation and automatic updates.
 
 GIMP is a free and open-source raster graphics editor used for image retouching and editing, free-form drawing, converting between different image formats, and more specialized tasks.
 

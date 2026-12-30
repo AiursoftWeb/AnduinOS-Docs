@@ -2,7 +2,7 @@
 
 !!! tip "AnduinOS Verified App - Open Source"
 
-    Signal is an AnduinOS verified app and it runs awesome on AnduinOS, with easy installation and automatic updates.
+    Signal is an AnduinOS verified app and it runs reliably on AnduinOS, with easy installation and automatic updates.
 
 Signal is a cross-platform encrypted messaging service. It is available for Android, iOS, Windows, macOS, and Linux. Signal uses end-to-end encryption to keep your conversations private and secure.
 

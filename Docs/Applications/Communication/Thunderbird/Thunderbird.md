@@ -2,7 +2,7 @@
 
 !!! tip "AnduinOS Verified App - Open Source"
 
-    Thunderbird is an AnduinOS verified app and it runs awesome on AnduinOS, with easy installation and automatic updates.
+    Thunderbird is an AnduinOS verified app and it runs reliably on AnduinOS, with easy installation and automatic updates.
 
 Thunderbird is a free email application that’s easy to set up and customize - and it’s loaded with great features!
 

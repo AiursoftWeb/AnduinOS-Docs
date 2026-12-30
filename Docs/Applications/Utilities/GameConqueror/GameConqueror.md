@@ -2,7 +2,7 @@
 
 !!! tip "AnduinOS Verified App - Open Source"
 
-    Dstat is an AnduinOS verified app and it runs awesome on AnduinOS, with easy installation and automatic updates.
+    Dstat is an AnduinOS verified app and it runs reliably on AnduinOS, with easy installation and automatic updates.
 
 GameConqueror is a game hacking tool for Linux, it's written in PyGTK and uses scanmem as its backend.
 

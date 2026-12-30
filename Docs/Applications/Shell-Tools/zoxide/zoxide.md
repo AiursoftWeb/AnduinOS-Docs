@@ -2,7 +2,7 @@
 
 !!! tip "AnduinOS Verified App - Open Source"
 
-    Zoxide is an AnduinOS verified app and it runs awesome on AnduinOS, with easy installation and automatic updates.
+    Zoxide is an AnduinOS verified app and it runs reliably on AnduinOS, with easy installation and automatic updates.
 
 zoxide is a smarter cd command. Supports all major shells.  [source code](https://github.com/ajeetdsouza/zoxide)
 

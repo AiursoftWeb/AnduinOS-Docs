@@ -2,7 +2,7 @@
 
 !!! tip "AnduinOS Verified App - Open Source"
 
-    Audacity is an AnduinOS verified app and it runs awesome on AnduinOS, with easy installation and automatic updates.
+    Audacity is an AnduinOS verified app and it runs reliably on AnduinOS, with easy installation and automatic updates.
 
 Audacity is a free, open-source, cross-platform audio software for multi-track recording and editing. It is available for Windows, macOS, Linux, and other operating systems.
 

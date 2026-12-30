@@ -2,7 +2,7 @@
 
 !!! tip "AnduinOS Verified App - Open Source"
 
-    .NET is an AnduinOS verified app and it runs awesome on AnduinOS, with easy installation and automatic updates.
+    .NET is an AnduinOS verified app and it runs reliably on AnduinOS, with easy installation and automatic updates.
 
 .NET is a free, cross-platform, open source developer platform for building many different types of applications.
 
