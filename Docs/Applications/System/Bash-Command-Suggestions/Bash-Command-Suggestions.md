@@ -51,7 +51,7 @@ Advanced users can put one or more of these settings in `~/.bashrc`:
 export ANDUINOS_GUESS_COMMAND=0  # Disable the complete feature and helper
 export ANDUINOS_GUESS_ENGINE=0   # Disable visible ghost text
 export ANDUINOS_GUESS_HISTORY=0  # Disable history import and learning
-export ANDUINOS_GUESS_PERSIST=1  # Keep additional learning across sessions
+export ANDUINOS_GUESS_PERSIST=0  # Keep new learning in memory only
 ```
 
 Persistent learning is stored with private permissions under:
