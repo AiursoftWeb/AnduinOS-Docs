@@ -1,18 +1,9 @@
-# Azure Data Studio
+# Azure Data Studio (Retired)
 
-Azure Data Studio is a cross-platform database tool for data professionals using the Microsoft family of on-premises and cloud data platforms on Windows, macOS, and Linux. To learn more about Azure Data Studio, visit the [Azure Data Studio documentation](https://docs.microsoft.com/sql/azure-data-studio/).
+!!! warning "Retired by Microsoft"
 
-To install Azure Data Studio on AnduinOS, run the following commands.
+    Microsoft retired Azure Data Studio on **February 28, 2026** and no longer ships updates or security fixes for it.
 
-```bash
-url=https://go.microsoft.com/fwlink/?linkid=2275602
-curl -fsSL $url -o azure-data-studio.deb
-sudo apt install ./azure-data-studio.deb -y
-rm azure-data-studio.deb
-```
+    For SQL Server and Azure SQL development on AnduinOS, Microsoft recommends installing [Visual Studio Code](../../Code-Editors/Visual-Studio-Code/Visual-Studio-Code.md) with the official **SQL Server (mssql)** extension, or using a cross-platform alternative such as DBeaver.
 
-!!! warning "Unable to automatically upgrade this application"
-
-    The above command only installs the launcher. If you run `sudo apt upgrade`, it won't upgrade it automatically. You will need to manually rerun the above command to upgrade.
-
-    This is because the software provider didn't setup a repository for automatic updates. You will need to check the official website for updates.
+See Microsoft's [Azure Data Studio retirement documentation](https://learn.microsoft.com/en-us/azure-data-studio/whats-happening-azure-data-studio) for migration details.

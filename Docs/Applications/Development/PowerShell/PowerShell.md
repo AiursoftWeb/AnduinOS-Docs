@@ -11,7 +11,7 @@ sudo apt-get update
 sudo apt-get install -y libicu78
 ```
 
-You can then update the `Depends` field in the downloaded `.deb` package if needed:
+Download the release `.deb` from [PowerShell GitHub Releases](https://github.com/PowerShell/PowerShell/releases) (save it as `ms-powershell.deb`), then update the `Depends` field if needed:
 
 ```bash
 mkdir -p pwsh-extract

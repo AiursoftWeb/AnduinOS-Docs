@@ -6,34 +6,22 @@
 
 .NET is a free, cross-platform, open source developer platform for building many different types of applications.
 
-First. Add the .NET backports repository (if applicable).
+First, add the .NET backports repository if you need older .NET releases on Ubuntu LTS bases:
 
 ```bash
-if [[ "$(lsb_release -sc)" =~ ^(devel|jammy|noble)$ ]]; then
+if [[ "$(lsb_release -sc)" =~ ^(devel|jammy|noble|resolute)$ ]]; then
   sudo add-apt-repository ppa:dotnet/backports
 fi
 ```
 
-To install .NET 10 on AnduinOS, you can run:
+To install .NET 10 (included directly in AnduinOS 2 / Ubuntu 26.04 repositories), run:
 
 ```bash title=".NET 10 installation script"
 sudo apt update
 sudo apt install dotnet10
 ```
 
-To install .NET 9 on AnduinOS, you can run:
-
-```bash
-sudo apt update
-sudo apt install dotnet9
-```
-
-To install .NET 8 on AnduinOS, you can run:
-
-```bash
-sudo apt update
-sudo apt install dotnet8
-```
+For earlier LTS/STS SDKs (such as .NET 8 or .NET 9) if not provided by your APT repositories, install them via `ppa:dotnet/backports` (when available for your suite) or Microsoft's official [`dotnet-install.sh`](https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-install-script) script.
 
 That's it. You can now start using .NET on AnduinOS.
 

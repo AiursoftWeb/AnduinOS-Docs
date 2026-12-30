@@ -16,7 +16,7 @@ sudo apt update
 sudo apt install nodejs
 ```
 
-The script above installed nodejs with version 20. If you want to install another version, you can change the `NODE_MAJOR` variable to the desired version.
+The script above installs Node.js 24. If you want to install another major release, change the `NODE_MAJOR` variable to the desired version.
 
 After installing `node` and `npm`, you can use it to install other packages. For example, you can run:
 

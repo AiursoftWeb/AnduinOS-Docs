@@ -10,20 +10,6 @@ You can install Insomnia via Flatpak by running the following commands in your t
 flatpak install flathub rest.insomnia.Insomnia
 ```
 
-## System install
+## Official `.deb` download
 
-To install Insomnia on AnduinOS, you can run:
-
-```bash
-curl -1sLf \
-  'https://packages.konghq.com/public/insomnia/setup.deb.sh' \
-  | sudo -E distro=ubuntu codename=focal bash
-sudo apt-get update
-sudo apt-get install insomnia
-```
-
-!!! warning "This application is made for Focal and not adopted for Jammy"
-
-    This application is only available for Ubuntu 20.04 (Focal Fossa). While on AnduinOS, you can install it, but it may not work as expected and cause package conflicts.
-
-    We are still waiting for the official release of Insomnia for Jammy
+If you prefer a native `.deb` package instead of Flatpak, download the latest Linux `.deb` release directly from the [Insomnia GitHub Releases](https://github.com/Kong/insomnia/releases) page and install it with `sudo apt install ./Insomnia.Core-*.deb`.
