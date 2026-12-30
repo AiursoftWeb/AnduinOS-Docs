@@ -19,8 +19,8 @@ flatpak install flathub org.mozilla.Thunderbird
 To install Thunderbird on AnduinOS, you can run the following commands:
 
 ```bash
-sudo add-apt-repository -y ppa:mozillateam/ppa -n > /dev/null 2>&1
-echo -e '\nPackage: *\nPin: release o=LP-PPA-mozillateam\nPin-Priority: 1002' | sudo tee /etc/apt/preferences.d/mozilla-ppa
+sudo add-apt-repository -y ppa:mozillateam/ppa -n
+printf 'Package: thunderbird*\nPin: release o=LP-PPA-mozillateam\nPin-Priority: 1002\n' | sudo tee /etc/apt/preferences.d/mozilla-thunderbird-ppa
 sudo apt update
 sudo apt install thunderbird
 ```

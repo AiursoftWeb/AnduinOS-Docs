@@ -1,6 +1,6 @@
 # Install Flatpak and Flathub as a Software Store
 
-Follow these simple steps to start using Flatpak as a Software Store on AnduinOS.
+AnduinOS 2 ships Flatpak, the Software Flatpak plugin, and Flathub preinstalled. Follow the steps below only if you need to reinstall or repair them, or switch to a regional mirror.
 
 ## 1. Install Flatpak
 
@@ -48,7 +48,7 @@ The output will be similar to:
 
 ```
 Name    URL
-flathub https://mirror.sjtu.edu.cn/flathub
+flathub https://mirrors.ustc.edu.cn/flathub
 ```
 
 To revert to the original Flathub source, run:

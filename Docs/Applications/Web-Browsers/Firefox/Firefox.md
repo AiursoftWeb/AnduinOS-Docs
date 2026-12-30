@@ -20,13 +20,11 @@ flatpak install flathub org.mozilla.firefox
 
 ## System install
 
-However, if you want to install Firefox, you can do so by running the following command:
+AnduinOS ships Firefox preinstalled as the `firefox-anduinos` package. If you removed it and want to reinstall the system version:
 
 ```bash title="Install Firefox"
-sudo add-apt-repository -y ppa:mozillateam/ppa -n > /dev/null 2>&1
-echo -e '\nPackage: *\nPin: release o=LP-PPA-mozillateam\nPin-Priority: 1002' | sudo tee /etc/apt/preferences.d/mozilla-ppa
 sudo apt update
-sudo apt install firefox
+sudo apt install firefox-anduinos
 ```
 
 ## Set Firefox as the default web browser
