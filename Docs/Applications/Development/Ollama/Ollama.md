@@ -31,32 +31,24 @@ You may also want to deploy a web UI for Ollama. To do this, you can deploy the 
 To deploy the Open WebUI project, you can run the following command:
 
 ```bash
-#/app/backend/data
 sudo mkdir -p /var/data/open-webui/
-sudo docker run -it --net=host -v /var/data/open-webui/:/app/backend/data \
-    -e OLLAMA_SERVER=http://127.0.0.1:11434 \
+sudo docker run -d --name open-webui --restart unless-stopped --net=host \
+    -v /var/data/open-webui/:/app/backend/data \
+    -e OLLAMA_BASE_URL=http://127.0.0.1:11434 \
     ghcr.io/open-webui/open-webui:main
 ```
 
 That's it. Now open `http://localhost:8080` in your browser to access the web UI.
 
-You need to add `http://127.0.0.1:11434` as a custom Ollama server in the web UI.
-
 ## Install Mcpo
 
 Mcpo is a simple proxy that takes an MCP server command and makes it accessible via standard RESTful OpenAPI, so your tools "just work" with LLM agents and apps expecting OpenAPI servers.
 
-It is suggested to run Mcpo with Docker. To do this, you can run the following commands:
+First, create `/var/data/mcpo/config.json` with your MCP server configuration:
 
 ```bash
 sudo mkdir -p /var/data/mcpo/
-sudo touch /var/data/mcpo/config.json # Add your own configuration here.
-sudo docker run -it --net=host -v /var/data/mcpo/:/data ghcr.io/open-webui/mcpo:main mcpo --config /data/config.json
-```
-
-And you can setup your `config.json` file with the following content:
-
-```json
+sudo tee /var/data/mcpo/config.json > /dev/null << 'EOF'
 {
     "mcpServers": {
         "sequential-thinking": {
@@ -81,6 +73,15 @@ And you can setup your `config.json` file with the following content:
         }
     }
 }
+EOF
 ```
 
-You need to add `http://localhost:8000` as a custom mcpo server in the web UI.
+Then start Mcpo with Docker:
+
+```bash
+sudo docker run -d --name mcpo --restart unless-stopped --net=host \
+    -v /var/data/mcpo/:/data \
+    ghcr.io/open-webui/mcpo:main mcpo --config /data/config.json
+```
+
+You can then add `http://localhost:8000` as a custom tool server in Open WebUI.

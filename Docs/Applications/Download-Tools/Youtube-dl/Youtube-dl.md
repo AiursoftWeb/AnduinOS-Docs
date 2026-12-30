@@ -6,12 +6,20 @@ The source code of Youtube dl is available on [GitHub](https://github.com/ytdl-o
 
 By using it may violate the terms of service of the video hosting sites. Please refer to the [YouTube Terms of Service](https://www.youtube.com/static?template=terms) before using it. Please refer the [License](https://github.com/ytdl-org/youtube-dl/blob/master/LICENSE) of Youtube dl before using it. In case of any violation, the user will be responsible for it.
 
-To install Youtube dl on AnduinOS, run the following command:
+To install `yt-dlp` (the actively maintained fork of `youtube-dl`) on AnduinOS, run:
 
 ```bash
-sudo apt install python3-pip pipx atomicparsley ffmpeg -y
-pipx install 'git+https://github.com/ytdl-org/youtube-dl.git@master#egg=youtube_dl' --force
-~/.local/bin/youtube-dl --version
+sudo apt update
+sudo apt install -y yt-dlp ffmpeg
+yt-dlp --version
+```
+
+If you need the latest upstream build for site changes, install it with `pipx`:
+
+```bash
+sudo apt install -y pipx ffmpeg
+pipx install yt-dlp
+~/.local/bin/yt-dlp --version
 ```
 
 ## Get cookies
@@ -28,38 +36,36 @@ To download a video, you can run the following command:
 
 ```bash
 cd ~/Downloads
-~/.local/bin/youtube-dl \
+yt-dlp \
     -f 'bestvideo[ext=mp4]+bestaudio[ext=m4a]/best[ext=mp4]/best' \
     --cookies './www.youtube.com_cookies.txt' \
     --write-description \
     --write-info-json \
-    --write-annotations \
     --write-thumbnail \
-    --write-sub \
+    --write-subs \
     --all-subs \
     --merge-output-format mp4 \
-    --add-metadata \
+    --embed-metadata \
     --embed-subs \
     --embed-thumbnail \
     --sleep-interval 10 \
-    --max-sleep-interval 20 $url
+    --max-sleep-interval 20 "$url"
 ```
 
 For example, if you need to download `https://www.youtube.com/watch?v=KtekEWk3zDQ`, you can run:
 
 ```bash
 cd ~/Downloads
-~/.local/bin/youtube-dl \
+yt-dlp \
     -f 'bestvideo[ext=mp4]+bestaudio[ext=m4a]/best[ext=mp4]/best' \
     --cookies './www.youtube.com_cookies.txt' \
     --write-description \
     --write-info-json \
-    --write-annotations \
     --write-thumbnail \
-    --write-sub \
+    --write-subs \
     --all-subs \
     --merge-output-format mp4 \
-    --add-metadata \
+    --embed-metadata \
     --embed-subs \
     --embed-thumbnail \
     --sleep-interval 10 \

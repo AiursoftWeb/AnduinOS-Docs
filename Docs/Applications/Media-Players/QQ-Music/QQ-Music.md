@@ -16,23 +16,16 @@ flatpak install flathub com.qq.QQmusic
 
 ## System install (manual)
 
-To install QQ Music on AnduinOS, you can run:
+Download the latest Linux `.deb` package from the [official QQ Music download page](https://y.qq.com/download/download.html), then install it from your Downloads directory:
 
 ```sh
-curl -Lo qqmusic.deb https://dldir.y.qq.com/ecosfile_plink/music_clntupate/linux/other/qqmusic_1.1.8_amd64.deb?sign=1781341015-ZbAhJKdJDCw15Dy9-0-016cfdd2a19c4d7210ab2cb60f13328d
-sudo apt install -y ./qqmusic.deb
-rm qq.deb
+sudo apt install -y ./qqmusic_*.deb
+rm ./qqmusic_*.deb
 ```
 
-!!! warning "The link above may be outdated"
+!!! warning "Manual updates required"
 
-    The link above may be outdated. Please visit the [official website](https://y.qq.com/download/download.html) to get the latest version.
-
-!!! warning "Unable to automatically upgrade this application"
-
-    The above command only installs the launcher. If you run `sudo apt upgrade`, it won't upgrade it automatically. You will need to manually rerun the above command to upgrade.
-
-    This is because the software provider didn't setup a repository for automatic updates. You will need to check the official website for updates.
+    This installs a standalone `.deb` package without an APT repository, so `sudo apt upgrade` will not update it automatically. Download the latest release from the [official website](https://y.qq.com/download/download.html) when updating.
 
 ## Third-party repository
 

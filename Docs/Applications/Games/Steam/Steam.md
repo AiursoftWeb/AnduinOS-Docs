@@ -104,7 +104,8 @@ sudo apt autoremove -y
 If you also want to remove the `i386` architecture, you can run:
 
 ```bash
+sudo apt purge '.*:i386' -y
+sudo apt autoremove -y
 sudo dpkg --remove-architecture i386
-sudo apt autoremove libc6-i386 libutempter0 xbitmaps xterm libgl1-mesa-dri:i386 libgl1:i386 -y
 sudo apt update
 ```
