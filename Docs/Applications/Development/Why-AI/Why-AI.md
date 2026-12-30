@@ -70,7 +70,7 @@ why -r "Write a Linux command to find all .log files larger than 100 MB in the c
 
 ### 5. Start a Local OpenAI-Compatible API Server
 
-Run `why -s` to launch a local HTTP server compatible with the OpenAI Chat Completions API (default port `8080`), with Vulkan / CUDA hardware acceleration. Use it as a drop-in backend for GitHub Copilot CLI or any local AI plugin.
+Run `why -s` to launch a local HTTP server compatible with the OpenAI Chat Completions API (default port `8080`), with Vulkan GPU acceleration or automatic CPU fallback. Use it as a drop-in backend for GitHub Copilot CLI or any local AI plugin.
 
 ```bash
 # Start the local server

@@ -201,15 +201,6 @@ Ordinary updates do not forcibly replace Ubuntu's signed bootloader in the backg
 
 Signing readiness is not a hardware functionality test. A signed module may still need a restart, device pairing, or hardware-specific configuration.
 
-## Disk encryption
-
-On installations with disk encryption enabled, the **Disk Encryption** page reports encryption status for system files, personal files (Home), and swap, and provides management controls under **Unlock credentials**:
-
-- **Boot unlock keyboard layout:** Choose between the firmware default (usually US) or a supported European pre-boot layout (`de`, `fr`, `gb`, `it`). When a non-US layout is selected, the boot menu still offers a firmware-keyboard fallback with inline US key-mapping hints.
-- **Password and emergency recovery key actions:** Change your disk password, replace the emergency recovery key, or reset a forgotten disk password using the recovery key.
-
-On unencrypted installations, credential controls are hidden to keep the page uncluttered. Boot display settings (including **Text console (compatibility)** for older UEFI firmware) are managed in **Control Panel → Startup and Boot**; see [GRUB Display Modes](../../../Skills/System-Management/GRUB-Display-Modes.md#encrypted-uefi-disk-unlock-automatic-text-fallback-and-manual-controls) for automatic blank-screen recovery, the `Shift` hotkey, and command-line inspection.
-
 ## Device firmware
 
 The **Device Firmware** page uses the system `fwupd` service. It lists supported devices, refreshes firmware metadata, installs available updates, reports progress, and records update history.
@@ -220,9 +211,12 @@ Not every device supports firmware updates through Linux. A device missing from 
 
 ## Disk Encryption & Recovery Environment (AnduinOS 2 Pro)
 
-When AnduinOS 2 Pro is activated (`/etc/anduinos/license.json`, verified locally via `anduinos-about` with no network call required), two additional pages appear under **Firmware & Security**:
+When AnduinOS 2 Pro is activated (`/etc/anduinos/license-signed.json`, verified locally via `anduinos-about` with no network call required), two additional pages appear under **Firmware & Security**:
 
-* **Disk Encryption:** Reports encryption coverage for the root volume, Home, and disk swap (distinguishing `zram` from disk swap). Plaintext installations are valid and never flagged as faults. Encrypted installations can change the disk password, rotate the emergency recovery key, reset a forgotten password with the emergency key, and adjust the boot unlock keyboard layout.
+* **Disk Encryption:** Reports encryption coverage for the root volume, personal files (Home), and disk swap (distinguishing `zram` from disk swap). Plaintext installations are valid and never flagged as faults, with credential controls hidden to keep the page uncluttered. Encrypted installations provide management controls under **Unlock credentials**:
+  * **Boot unlock keyboard layout:** Choose between the firmware default (usually US) or a supported European pre-boot layout (`de`, `fr`, `gb`, `it`), with a firmware-keyboard fallback and inline US key-mapping hints in the boot menu.
+  * **Password and emergency recovery key actions:** Change your disk password, rotate the emergency recovery key, or reset a forgotten disk password using the recovery key.
+  * Boot display settings (including **Text console (compatibility)** for older UEFI firmware) are managed in **Control Panel → Startup and Boot**; see [GRUB Display Modes](../../../Skills/System-Management/GRUB-Display-Modes.md#encrypted-uefi-disk-unlock-automatic-text-fallback-and-manual-controls) for automatic blank-screen recovery, the `Shift` hotkey, and command-line inspection.
 * **Recovery Environment:** Verifies AnduinOS Bootloader readiness, the dedicated ext4 recovery partition, the `anduinos-recovery-env` package, and the GRUB recovery menu entry, and can prepare or repair the recovery environment on Btrfs installations.
 
 On Community editions, these two pages stay hidden from the sidebar and never trigger System Health Spotlight warnings; clicking their **Pro feature** cards on **Home** opens **About AnduinOS** (`aosver`).
@@ -249,7 +243,7 @@ Privileged actions never run arbitrary shell commands from the GUI; they pass th
 | Secure Boot & DKMS signing | `/var/lib/anduinos-secureboot/`<br>`/var/lib/shim-signed/mok/MOK.{priv,der}`<br>`/etc/dkms/framework.conf.d/anduinos-sb-sign.conf` | Managed by `anduinos-secureboot-toolkit`; original configs are backed up under `/var/lib/anduinos-secureboot/backups/signing-*`. |
 | Disk Encryption (Pro) | LUKS2 header tokens on encrypted partitions<br>`/etc/anduinos-luks/machine.key` (read-only) | Internal startup key is untouched; credential roles are stored in a small LUKS2 token so Btrfs rollbacks preserve policy. |
 | Recovery Environment (Pro) | `/var/lib/anduinos-recovery-env/volume.json`<br>`/var/lib/anduinos-driver-center/recovery-partition/`<br>`/boot/grub/grub.cfg` | Partition and menu metadata for the independent snapshot recovery boot entry. |
-| Pro license status | `/etc/anduinos/license.json` (read-only) | Read locally by `anduinos-about` (`aosver`). |
+| Pro license status | `/etc/anduinos/license-signed.json` (read-only) | Read locally by `anduinos-about` (`aosver`). |
 | Printing & packages | `cups.service`, `cups.socket`, `cups-browsed.service`, `ipp-usb.service` | Disabling printing masks services without uninstalling packages; re-enabling unmasks and starts them. |
 | Dual-GPU offload | `switcheroo-control.service` (`switcheroo-control` package) | Recommended by `anduinos-desktop-core`; exposes D-Bus `net.hadess.SwitcherooControl` (`HasDualGpu`) for on-demand discrete GPU launches and can be cleanly removed via `sudo apt remove switcheroo-control`. |
 | Fingerprint support | `fprintd.service`, `fprintd`, `libpam-fprintd`, `libfprint-2-2`, `libfprint-2-tod1` (read-only `/sys/bus/usb/devices` & D-Bus `net.reactivated.Fprint`) | No custom config files are created and PAM files (`/etc/pam.d/common-auth`) are never modified automatically; repair actions reinstall the four standard packages, unmask, and restart `fprintd.service`. |
