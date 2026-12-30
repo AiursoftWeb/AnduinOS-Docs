@@ -32,7 +32,7 @@ However, after installation, you will need to log in with your Steam account to 
 
 For some games which are not natively supported on Linux, you can use Proton to run them on Steam.
 
-Proton is a new tool released by Valve Software that has been integrated with Steam Play to make playing Windows games on Linux as simple as hitting the Play button within Steam. Underneath the hood, Proton comprises other popular tools like Wine and DXVK among others that a gamer would otherwise have to install and maintain themselves. This greatly eases the burden for users to switch to Linux without having to learn the underlying systems or losing access to a large part of their library of games. Proton is still in its infancy so support is inconsistent, but regularly improving.
+Proton is a compatibility tool developed by Valve Software and integrated with Steam Play to make playing Windows games on Linux as simple as hitting the Play button within Steam. Underneath the hood, Proton comprises other popular tools like Wine and DXVK among others that a gamer would otherwise have to install and maintain themselves. This greatly eases the burden for users to switch to Linux without having to learn the underlying systems or losing access to a large part of their library of games. Proton is mature and actively maintained, though game compatibility can still vary by title (especially for games with kernel-level anti-cheat).
 
 To enable Proton for a game on Steam, you can follow these steps:
 

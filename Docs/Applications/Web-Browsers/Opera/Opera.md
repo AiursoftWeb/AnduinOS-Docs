@@ -1,6 +1,6 @@
 # Opera
 
-Opera is a web browser developed by Opera Software. The latest version is available for Microsoft Windows, OS X, and Linux operating systems.
+Opera is a web browser developed by Opera Software. The latest version is available for Microsoft Windows, macOS, and Linux operating systems.
 
 ## Flatpak install (Recommended)
 
