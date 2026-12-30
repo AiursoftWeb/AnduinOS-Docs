@@ -59,7 +59,7 @@ Open **Hardware and Drivers → Gaming** in Control Panel (or search for **Gamin
 
 The window is organized into two tabs:
 
-- **Readiness & Tools:** Displays a live readiness overview covering graphics and hybrid GPU switching (linking directly to Driver Center when needed), universal controller permissions (`steam-devices`, with one-click reinstall if removed), optional Xbox wireless controller support (`xpadneo`), and kernel features (`/dev/ntsync` and `vm.max_map_count`). Below the readiness checks, **Platforms & Tools** provides one-click Flathub installation and launch buttons for **Steam**, **Bottles**, and **ProtonUp-Qt**. Because these Flatpak applications bundle their own 32-bit Vulkan and GPU drivers, enabling host `i386` multiarch packages is not required.
+- **Readiness & Tools:** Displays a live readiness overview covering graphics and hybrid GPU switching (linking directly to Driver Center when needed), universal controller permissions (`steam-devices`, with one-click reinstall if removed), optional Xbox wireless controller support (`xpadneo`), and kernel features (`/dev/ntsync` and `vm.max_map_count`). Below the readiness checks, **Platforms & Tools** provides one-click Flathub installation and launch buttons for **Steam** and **Bottles** (x86_64 only), plus **ProtonUp-Qt**. Because these Flatpak applications bundle their own 32-bit Vulkan and GPU drivers, enabling host `i386` multiarch packages is not required.
 - **Game Mode:** Manages **Feral GameMode** (preinstalled on AnduinOS 2.1+ with automatic `gamemode` group setup during installation; optional one-click install on AnduinOS 2.0 via `--no-install-recommends` with zero `i386` packages) and lets you toggle **Disable Intel split-lock throttling** (`kernel.split_lock_mitigate=0`).
 
 ### Managed files, upstream layers, and CLI control
@@ -82,7 +82,7 @@ See [Steam](../../Games/Steam/Steam.md) for Steam and Proton setup details.
 
 ## On-device AI
 
-AnduinOS 2 groups its private, local AI features under **AI Stack** in Control Panel—all running on your own hardware without cloud accounts or background daemons:
+AnduinOS 2 groups its private, local AI features under **AI Stack** in Control Panel. Everything runs locally on your own hardware without cloud accounts; Why AI and Bash Command Predictions run on demand with no background daemon, while Voice Typing activates its local D-Bus worker only when used:
 
 - **On-device AI (`Why AI`)**: Open **AI Stack → On-device AI** (or search for **On-device AI**) to toggle the local [Why AI](../../Development/Why-AI/Why-AI.md) assistant (`anduinos-why-ai`), powered by `llama.cpp` with a bundled Google Gemma 4 E2B model. Turning it on downloads and installs the package automatically (this can take several minutes depending on your connection); once installed, run `why` in Terminal or start a local OpenAI-compatible server with `why -s`.
 - **Bash Command Predictions**: Open **AI Stack → Bash Command Predictions** to configure local terminal command suggestions. See [Bash Command Suggestions](../Bash-Command-Suggestions/Bash-Command-Suggestions.md).
