@@ -123,7 +123,7 @@ Supported fresh AnduinOS installations default to **Btrfs** with dedicated subvo
 - **Built-in [Disk Snapshots Manager](./Applications/System/Disk-Snapshots-Manager/Disk-Snapshots-Manager.md)** provides:
   - **Separate System and Personal Files histories**: Rolling back the operating system preserves your Home files; rolling back Personal Files preserves the current OS root.
   - **Automatic pre-DPKG snapshots**: System snapshots are created before real package transactions, alongside optional scheduled snapshots (with a default **40 GiB** minimum free-space guard).
-  - **Per-file version recovery**: Right-clicking a local file in Files provides **View File History…** to recover an earlier copy without rebooting or rolling back all of Home.
+  - **File Time Machine & Nautilus integration**: Right-clicking a local Home file or folder in Files provides **Previous Versions…** and **Restore Earlier or Deleted Files…** with cross-snapshot deleted file discovery, inline text diffs, side-by-side image comparison, and non-destructive copy recovery without restarting; administrators can also inspect historical `@root` files read-only via **View System File History…** and **Browse System Folder in Snapshots…**.
   - **Scheduled Btrfs integrity checks & S.M.A.R.T. health**: Automatic Btrfs scrubs run periodically on the root filesystem (30-day cycle, 50 MiB/s per-device limit, deferred on battery by default) alongside `smartmontools` drive health and online Scrub/Balance/Defrag controls under **Disk Info**.
 
 See [Btrfs snapshots: a practical backup and recovery walkthrough](./Skills/System-Management/Btrfs-Backup-and-Recovery.md).
