@@ -18,9 +18,9 @@ This is the official application store for AnduinOS. Here you can find the most 
 
 ## How to install applications on AnduinOS
 
-AnduinOS support the same software installation methods as Debian.
+AnduinOS supports the same software installation methods as Ubuntu and Debian.
 
-While we provide an official way to install some applications, you can also install applications from the official Debian repository or other third-party repositories.
+While we provide an official way to install some applications, you can also install applications from the official Ubuntu and AnduinOS repositories or other third-party repositories.
 
 Before continuing, you need to know how to open terminal on AnduinOS.
 
@@ -50,7 +50,7 @@ sudo apt update
 sudo apt install apt-transport-https ca-certificates curl software-properties-common wget gnupg -y
 ```
 
-This command will install the necessary tools to install applications from the official Debian repository or other third-party repositories.
+This command will install the necessary tools to install applications from the official Ubuntu and AnduinOS repositories or other third-party repositories.
 
 ## Install applications from the apt repository
 

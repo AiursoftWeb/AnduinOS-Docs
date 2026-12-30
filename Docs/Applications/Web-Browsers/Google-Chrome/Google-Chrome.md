@@ -39,7 +39,7 @@ rm google-chrome.deb
     After installing Google Chrome, you may want to uninstall the default web browser, Firefox. To uninstall Firefox, you can run:
 
     ```bash
-    sudo apt autoremove firefox
+    sudo apt autoremove firefox-anduinos
     ```
 
 ## Set Google Chrome as the default web browser
