@@ -39,7 +39,7 @@ On encrypted UEFI installations using `anduinos-grub`, GRUB unlocks the LUKS2 ro
 - **1080p-capped graphical unlock with `auto` fallback:** Before initializing `gfxterm`, `anduinos-grub` sets `gfxmode=1920x1080,auto` (when not already set). This caps 4K and HiDPI screens at 1080p for crisp readability while automatically falling back to firmware native GOP (`auto`) on smaller or low-VRAM displays—and automatically dropping to the plain UEFI text console if `gfxterm` fails to initialize.
 - **Zero ESP writes during boot:** Pre-boot GRUB treats `/boot/efi/EFI/AnduinOS/unlock-grubenv` strictly read-only (loading only the allowlisted `anduinos_unlock_mode` key) and never writes to the EFI System Partition during startup.
 - **One-shot `Shift` / silent `Esc` text-console hotkeys:** If older UEFI firmware reports GOP success yet renders a blank graphical unlock screen, hold **Shift** during startup—or press **Esc** during the silent 1-second startup window (no on-screen prompt text is shown)—to force pure UEFI text-console unlock for that boot only. The post-unlock GRUB menu also stays on `console` (without loading the graphical theme) so kernel selection, snapshots, and dual-boot entries remain visible, and saved settings are left untouched.
-- **Keyboard layouts in text mode:** If a non-US unlock keyboard layout (`de`, `fr`, `gb`, or `it`) is configured, text mode still offers both the selected layout and a **firmware keyboard** fallback entry with inline US key-mapping hints (for example, French AZERTY `Q/A`, `W/Z`, `M` on `,`, and unshifted top-row digits).
+- **Keyboard layouts in graphical and text mode:** On modern encrypted installations, pre-boot GRUB always uses the firmware's standard keyboard input while LUKS2 accepts your physical European/non-US Latin keyboard layout directly in one step via a dedicated keymap-equivalent LUKS2 keyslot (see below). Only unmigrated legacy installations that still carry a 6-argument ESP stub (`$5` layout parameter) show the legacy GRUB keyboard selector and firmware-keyboard fallback.
 
 ### Desktop control and single source of truth
 
@@ -70,3 +70,35 @@ sudo grub-editenv /boot/efi/EFI/AnduinOS/unlock-grubenv set anduinos_unlock_mode
 ```
 
 Existing installations upgrading from earlier AnduinOS 2.0/2.1 versions automatically receive a 1024-byte `unlock-grubenv` during `anduinos-grub` / `anduinos-secureboot-toolkit` deployment and remain on their existing graphical unlock mode unless you explicitly switch to text mode (or use the one-shot `Shift`/`Esc` hotkey for a single boot).
+
+### Boot unlock keyboard layouts, LUKS2 token v2, and migration
+
+Pre-boot UEFI firmware delivers raw US-101 scan codes to GRUB. Rather than loading fragile GRUB keyboard drivers that can misbehave on USB/laptop controllers, AnduinOS **2.0.8** and **2.1.2** solve non-US Latin keyboard unlock inside LUKS2 itself (`anduinos_secureboot.unlock_keymap` via `libxkbcommon.so.0`):
+
+1. **Driverless US-101 key-position equivalence:** When your desktop or installer keyboard layout differs from US (for example German `de`, French `fr`, UK `gb`, Italian `it`, or variants such as `de(nodeadkeys)`), AnduinOS maps each ASCII character in your passphrase over the standard US-101 main typing area (`MAIN_KEYCODES`, deliberately excluding ISO keycode 94 `LSGT` because many UEFI firmwares drop HID `0x64`) to the exact US-101 string that firmware produces when you press your familiar physical keys. Typing your password naturally on your physical keyboard at the GRUB prompt unlocks the disk in one step—without switching layouts or loading pre-boot keyboard drivers.
+2. **LUKS2 keyslot layout and `anduinos-credentials` token v2:** Credential roles are stored in LUKS2 token `0` (`type: "anduinos-credentials"`, `version: 2`) inside the LUKS2 header—never in the root filesystem—so Btrfs snapshot rollbacks can never revert password or keymap policy, and **no secret is ever stored in the token**:
+
+   | LUKS2 Keyslot | Role | KDF / Parameters | Purpose |
+   | --- | --- | --- | --- |
+   | Slot `0` | `password` | `Argon2id` (`65536 KiB` / 64 MiB, `parallel=1`, `iter-time=1000`) | Literal user passphrase (works from US keyboards, desktop verification, and Recovery Environment). |
+   | Slot `1` | `recovery` | `Argon2id` (`65536 KiB`, `parallel=1`, `iter-time=1000`) | 48-character emergency recovery key (`recovery_format`: `"alpha48"` on fresh installs/rotations, `"hex48"` on legacy installs). |
+   | Slot `2` | `machine` | Internal machine key (`/etc/anduinos-luks/machine.key`) | Read-only internal startup key; never rotated by desktop credential operations. |
+   | Slot `3` (optional) | `password_keymap` | `Argon2id` (`65536 KiB` / 64 MiB, `parallel=1`, `iter-time=1000`) | Populated automatically whenever the active XKB layout maps the passphrase to a different US-101 key sequence. Uses the exact same `HUMAN_PBKDF` Argon2id parameters as slot `0` with zero downgrade in brute-force resistance. |
+
+   Token `0` records `keyslots`, `roles`, `keymap_layout` (formatted as `layout` or `layout(variant)`), `recovery_format` (`"alpha48"` or `"hex48"`), and `pending` (for crash-safe prepare/promote credential replacement).
+
+3. **Layout-invariant `alpha48` recovery key:** Fresh installations and recovery-key rotations generate a 48-character key drawn from the 17-letter alphabet `bcdefghjknprstuvx` (`log2(17^48)` ≈ 196.2 bits of entropy, exceeding 192 bits). Every character in this alphabet sits on the identical unshifted physical key across all 24 default Latin/European/Turkish/Japanese/Korean XKB layouts (excluding `a/q/w/z/y/m` swaps, Turkish dotless `i`, visually ambiguous `l/o`, AZERTY shifted digits, and `-`), so the emergency key can always be typed directly at boot without lookup tables. Legacy 48-character hexadecimal (`hex48`) recovery keys remain accepted during recovery and migration.
+4. **GNOME `input-sources` handoff and validation:** When managing credentials in **Driver Center → Disk Encryption**, the UI inspects GNOME's `org.gnome.desktop.input-sources` GSettings (`mru-sources` intersected with active `sources`, falling back to `sources`, accepting both GNOME `layout+variant` and XKB `layout(variant)` syntax) and falls back to `/etc/default/keyboard` (`XKBLAYOUT` / `XKBVARIANT`). Passphrases must use printable ASCII characters (`0x20`–`0x7E`, 8–128 characters); if an active non-Latin layout or unmappable character is detected, both the installer and Driver Center block submission with an explicit error rather than enrolling an untypable slot.
+5. **Password-preserving migration and atomic ESP `$5` cleanup:** Existing encrypted installations that still carry a legacy 6-argument ESP stub (`anduinos_unlock <uuid> <prefix> <outer> <recovery> <lang>`, where `$5` is a 2-letter layout code) can migrate in one step from **Driver Center → Disk Encryption** without changing their disk password. `/usr/libexec/anduinos-driver-center/driver-helper` (`migrate-keymap`) verifies the current password and machine key, upgrades token `0` to `version: 2`, provisions slot `3` (`password_keymap`) if the layout differs from US, and invokes `clear_legacy_unlock_keyboard()` in `anduinos-secureboot-toolkit` to atomically strip `$5` from `/boot/efi/EFI/AnduinOS/grub.cfg` (and `/boot/efi/EFI/BOOT/grub.cfg` when mirrored) while holding exclusive `flock` locks on the Secure Boot lock and `/var/lib/dpkg/{lock-frontend,lock}` after verifying the signed `grub*.efi` binary.
+
+```bash
+# Inspect LUKS2 token v2 metadata and active keyslots (replace with your LUKS2 partition)
+sudo cryptsetup luksDump --dump-json-metadata /dev/nvme0n1p3 | python3 -m json.tool
+
+# Check whether your ESP stub still carries a legacy 6th token ($5 keyboard argument)
+sudo head -n 1 /boot/efi/EFI/AnduinOS/grub.cfg
+
+# Inspect GNOME desktop keyboard input sources used by Driver Center
+gsettings get org.gnome.desktop.input-sources sources
+gsettings get org.gnome.desktop.input-sources mru-sources
+```

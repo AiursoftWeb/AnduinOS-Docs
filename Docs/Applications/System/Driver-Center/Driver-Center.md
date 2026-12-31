@@ -42,6 +42,32 @@ On `amd64` computers with Intel integrated graphics or Intel Arc discrete GPUs, 
 
 For hardware-driver selection, Driver Center only offers drivers reported as suitable by Ubuntu's hardware-driver system (alongside the curated Intel acceleration packages above). It does not download arbitrary installer files from a vendor website.
 
+## Software rendering (`llvmpipe`) detection
+
+If a physical computer falls back to CPU software rendering (Mesa's `llvmpipe` rasterizer)—for example, when a discrete GPU driver is missing, unloaded, or incompatible with the running kernel—desktop animations stutter and hardware video/3D acceleration is unavailable. Starting in AnduinOS **2.0.8** and **2.1.2**, Driver Center automatically detects bare-metal `llvmpipe` rendering and alerts you with an actionable warning while avoiding false alarms in virtual machines.
+
+### Detection pipeline and VM skip policy
+
+During each read-only hardware scan (`detect_software_rendering()` in `anduinos_driver_center/core.py`), Driver Center runs a strict, fail-closed sequence requiring zero administrator privileges and writing zero files:
+
+1. **Virtualization guard first (`systemd-detect-virt`, 3 s timeout):** Driver Center checks `systemd-detect-virt` before probing any GPU renderer. If exit code is `0` (indicating KVM, QEMU, VMware, VirtualBox, container, or any other virtualized environment), software-rendering warnings are skipped immediately (`virtualized=True`). If `systemd-detect-virt` fails or returns anything other than exit code `1` with stdout `none`, the check **fails closed** (`active=False`) rather than guessing.
+2. **Three-tier active OpenGL / EGL renderer probe (3 s timeout each):** On confirmed bare metal (`none`), Driver Center reads the active session renderer string in order, stopping at the first valid result:
+   * Tier 1: `glxinfo -B` (extracting the `OpenGL renderer string:` / `Device:` line)
+   * Tier 2: `eglinfo -B`
+   * Tier 3: Headless `libEGL` + `libGLESv2` (`glGetString(GL_RENDERER)`) Python `ctypes` fallback if neither `glxinfo` nor `eglinfo` is installed.
+3. **Warning placement:** When the detected renderer matches `llvmpipe` on bare metal, Driver Center surfaces a **Graphics acceleration unavailable** warning card in **Home → System Health Spotlight** (linking directly to the detected GPU driver page or **Intel Graphics**, or offering **Scan again** if no packaged GPU page is present) and displays an inline warning banner at the top of the **Graphics** page.
+
+### Verifying software rendering from the terminal
+
+```bash title="Check virtualization status and active OpenGL/EGL renderer"
+# Confirm bare-metal status (exit 1 + 'none' on bare metal; exit 0 inside VMs/containers)
+systemd-detect-virt; echo "exit=$?"
+
+# Inspect active OpenGL or EGL renderer (look for 'llvmpipe' vs hardware GPU name)
+glxinfo -B 2>/dev/null | grep -iE 'OpenGL renderer|Device:'
+eglinfo -B 2>/dev/null | grep -iE 'OpenGL.*renderer|Device:'
+```
+
 ## Additional hardware drivers (cameras, Wi-Fi, Ethernet, VM & OEM support)
 
 On systems where `ubuntu-drivers devices` reports non-GPU hardware—such as Intel IPU6/IPU7 MIPI cameras (`intel-ipu6-dkms`, `intel-ipu7-dkms`), Meteor Lake camera bridges (`intel-usbio-dkms`, `intel-vision-dkms`), Broadcom/Realtek network adapters (`bcmwl-kernel-source`, `r8168-dkms`), virtualization guest packages (`open-vm-tools-desktop`, `virtualbox-guest-x11`), or DMI-matched OEM support packages (`lenovo-cfgservice`, `lenovo-fccunlock`)—Driver Center classifies each device by package family, bus, and PCI class with a distinct sidebar icon and descriptive name (for example, **Intel Camera (IPU6)** instead of a duplicate **Intel** monitor entry), while keeping **Intel Graphics** visible alongside it on both **Home** and the sidebar.
@@ -214,8 +240,8 @@ Not every device supports firmware updates through Linux. A device missing from 
 When AnduinOS 2 Pro is activated (`/etc/anduinos/license-signed.json`, verified locally via `anduinos-about` with no network call required), two additional pages appear under **Firmware & Security**:
 
 * **Disk Encryption:** Reports encryption coverage for the root volume, personal files (Home), and disk swap (distinguishing `zram` from disk swap). Plaintext installations are valid and never flagged as faults, with credential controls hidden to keep the page uncluttered. Encrypted installations provide management controls under **Unlock credentials**:
-  * **Boot unlock keyboard layout:** Choose between the firmware default (usually US) or a supported European pre-boot layout (`de`, `fr`, `gb`, `it`), with a firmware-keyboard fallback and inline US key-mapping hints in the boot menu.
-  * **Password and emergency recovery key actions:** Change your disk password, rotate the emergency recovery key, or reset a forgotten disk password using the recovery key.
+  * **Driverless European keyboard unlock & password-preserving migration:** Automatically detects your active desktop XKB layout from GNOME `org.gnome.desktop.input-sources` (falling back to `/etc/default/keyboard`) and maintains a keymap-equivalent LUKS2 keyslot (slot `3`, `Argon2id` 64 MiB) recorded in LUKS2 token v2 so you can type your disk password directly at boot without pre-boot keyboard drivers. Existing encrypted systems with a legacy GRUB keyboard setting (`$5` in the ESP stub) can migrate in one click without changing their password, automatically cleaning up the legacy ESP argument. See [Boot Unlock Keyboard Layouts & Migration](../../../Skills/System-Management/GRUB-Display-Modes.md#boot-unlock-keyboard-layouts-luks2-token-v2-and-migration).
+  * **Password and emergency recovery key actions:** Change your disk password, rotate the 48-character layout-invariant emergency recovery key (`alpha48`), or reset a forgotten disk password using the recovery key (legacy `hex48` recovery keys remain accepted).
   * Boot display settings (including **Text console (compatibility)** for older UEFI firmware) are managed in **Control Panel → Startup and Boot**; see [GRUB Display Modes](../../../Skills/System-Management/GRUB-Display-Modes.md#encrypted-uefi-disk-unlock-display-modes-and-text-console-controls) for 1080p-capped graphical unlock, the silent `Shift`/`Esc` text-console hotkeys, and command-line inspection.
 * **Recovery Environment:** Verifies AnduinOS Bootloader readiness, the dedicated ext4 recovery partition, the `anduinos-recovery-env` package, and the GRUB recovery menu entry, and can prepare or repair the recovery environment on Btrfs installations.
 
@@ -241,7 +267,8 @@ Privileged actions never run arbitrary shell commands from the GUI; they pass th
 | --- | --- | --- |
 | Intel Graphics parameters | `/etc/default/grub.d/99-anduinos-intel-graphics.cfg`<br>`/var/lib/anduinos-driver-center/intel-graphics/` | Appends validated `i915`/`xe` parameters without replacing `/etc/default/grub`. Reset from recovery console with `sudo /usr/libexec/anduinos-driver-center/driver-helper intel-reset && sudo reboot`. |
 | Secure Boot & DKMS signing | `/var/lib/anduinos-secureboot/`<br>`/var/lib/shim-signed/mok/MOK.{priv,der}`<br>`/etc/dkms/framework.conf.d/anduinos-sb-sign.conf` | Managed by `anduinos-secureboot-toolkit`; original configs are backed up under `/var/lib/anduinos-secureboot/backups/signing-*`. |
-| Disk Encryption (Pro) | LUKS2 header tokens on encrypted partitions<br>`/etc/anduinos-luks/machine.key` (read-only) | Internal startup key is untouched; credential roles are stored in a small LUKS2 token so Btrfs rollbacks preserve policy. |
+| Disk Encryption (Pro) | LUKS2 header token `0` (`anduinos-credentials` v2) & keyslots `0`–`3`<br>`/etc/anduinos-luks/machine.key` (read-only)<br>`/boot/efi/EFI/AnduinOS/grub.cfg` (legacy `$5` cleanup on migration) | Internal machine key (slot `2`) is untouched; credential roles and `keymap_layout` live in LUKS2 token v2 (zero secrets) so Btrfs rollbacks preserve policy. Migration atomically removes legacy `$5` ESP stub args under Secure Boot + `dpkg` locks. |
+| Software rendering check | Read-only `systemd-detect-virt`, `glxinfo -B`, `eglinfo -B`, or headless `libEGL`/`libGLESv2` | Zero files created or modified; no Polkit/root elevation; automatically skips VMs and containers. |
 | Recovery Environment (Pro) | `/var/lib/anduinos-recovery-env/volume.json`<br>`/var/lib/anduinos-driver-center/recovery-partition/`<br>`/boot/grub/grub.cfg` | Partition and menu metadata for the independent snapshot recovery boot entry. |
 | Pro license status | `/etc/anduinos/license-signed.json` (read-only) | Read locally by `anduinos-about` (`aosver`). |
 | Printing & packages | `cups.service`, `cups.socket`, `cups-browsed.service`, `ipp-usb.service` | Disabling printing masks services without uninstalling packages; re-enabling unmasks and starts them. |

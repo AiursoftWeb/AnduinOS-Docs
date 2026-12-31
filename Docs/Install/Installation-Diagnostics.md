@@ -143,6 +143,19 @@ journalctl -b -k
 
 For an installed NVIDIA driver, also run `nvidia-smi` and preserve any error. Check whether required MOK enrollment was completed using the [Secure Boot guide](./First-Boot-For-Secure-Boot.md). If GRUB offers an older installed kernel, test it and record the result. Continue with [display troubleshooting](./Troubleshoot-Displays-and-Desktop.md) or [boot recovery](./Troubleshoot-Updates-and-Recovery.md).
 
+## How does the installer detect Internet access and handle unreachable mirrors? { #installer-connectivity-probe }
+
+Starting in AnduinOS **2.0.8** and **2.1.2**, the installer determines whether online-only installation steps (such as optional multimedia codecs, hardware drivers, or live APT updates) are available by probing **seven independent Ubuntu archive mirrors across North America, Europe, and Asia in parallel** (`probe_ubuntu_archive()` in `anduinos-installer-beta` `installer_core/network.py`):
+
+* `https://archive.ubuntu.com/ubuntu/` and `http://archive.ubuntu.com/ubuntu/`
+* `http://mirror.aiursoft.com/ubuntu/`
+* `http://ports.ubuntu.com/ubuntu-ports/`
+* `https://ftp.acc.umu.se/ubuntu/` (Europe)
+* `https://mirror.fcix.net/ubuntu/` (North America)
+* `https://mirrors.bfsu.edu.cn/ubuntu/` (Asia)
+
+Each probe requests only the first 8 KiB (`Range: bytes=0-8191`, 4-second timeout) of `dists/<codename>/Release` and verifies that the response contains a matching `Codename: <codename>` header (filtering out captive portals and proxy error pages). As soon as any independent mirror returns valid release metadata, online installation options are enabled—so a temporary outage or regional routing block on a single mirror no longer forces the installer into offline mode. If all seven probes time out or fail, the installer falls back cleanly to offline installation without blocking setup, and you can install optional codecs or drivers later via APT or Driver Center once connected.
+
 ## What information should I include when asking for help?
 
 Provide the exact ISO filename/version, computer model and architecture, the stage that fails, a photo or text of the first error, and the result of each startup option tried. If you reached the Live desktop, collect:
