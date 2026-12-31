@@ -30,43 +30,43 @@ grep -E 'set gfxmode=|terminal_output' /boot/grub/grub.cfg
 
 If a locally managed drop-in later than `99-anduinos-control-panel.cfg` also sets `GRUB_GFXMODE` or `GRUB_TERMINAL_OUTPUT`, it can override the Control Panel. Remove or update that later setting before relying on the GUI again. For a safe reset, select **Automatic** in Control Panel; do not delete the whole `99-` file if it also contains your timeout choice.
 
-## Encrypted UEFI disk unlock: automatic text fallback and manual controls
+## Encrypted UEFI disk unlock: display modes and text-console controls
 
-On encrypted UEFI installations using `anduinos-grub`, GRUB unlocks the LUKS2 root volume **before** reading `/boot/grub/grub.cfg`. Some older UEFI implementations (for example, legacy Intel Haswell laptops) report a GOP framebuffer that accepts GRUB `gfxterm` without error yet renders a black screen.
+On encrypted UEFI installations using `anduinos-grub`, GRUB unlocks the LUKS2 root volume **before** reading `/boot/grub/grub.cfg`.
 
-### Automatic recovery and boot-time controls
+### Boot-time display behavior and emergency text-console controls
 
-- **1-strike blank-screen watchdog:** Before entering the graphical unlock prompt, GRUB writes `anduinos_unlock_gfx_pending=1` to the ESP environment block and clears it to `0` once `cryptomount` succeeds. If the screen is blank and you power off or restart without unlocking, the next cold boot detects `anduinos_unlock_gfx_pending=1`, automatically switches to pure UEFI text-console mode (**Unlock disk (text mode fallback - graphics did not finish)**), persists `anduinos_unlock_mode=text`, and keeps the post-unlock GRUB menu on `console` (without loading the graphical theme) so kernel selection, snapshots, and dual-boot entries remain visible.
-- **One-shot `Shift` hotkey:** Holding **Shift** during startup forces plain-text unlock for that boot only without modifying saved settings.
-- **Safe `Switch back to graphical unlock`:** The text-mode unlock menu always includes a **Switch back to graphical unlock** entry. Selecting it leaves `anduinos_unlock_mode=text` untouched on disk until a graphical unlock actually succeeds—if graphics fail or you power cycle again, the next boot returns cleanly to text mode with no stuck state.
+- **1080p-capped graphical unlock with `auto` fallback:** Before initializing `gfxterm`, `anduinos-grub` sets `gfxmode=1920x1080,auto` (when not already set). This caps 4K and HiDPI screens at 1080p for crisp readability while automatically falling back to firmware native GOP (`auto`) on smaller or low-VRAM displays—and automatically dropping to the plain UEFI text console if `gfxterm` fails to initialize.
+- **Zero ESP writes during boot:** Pre-boot GRUB treats `/boot/efi/EFI/AnduinOS/unlock-grubenv` strictly read-only (loading only the allowlisted `anduinos_unlock_mode` key) and never writes to the EFI System Partition during startup.
+- **One-shot `Shift` / silent `Esc` text-console hotkeys:** If older UEFI firmware reports GOP success yet renders a blank graphical unlock screen, hold **Shift** during startup—or press **Esc** during the silent 1-second startup window (no on-screen prompt text is shown)—to force pure UEFI text-console unlock for that boot only. The post-unlock GRUB menu also stays on `console` (without loading the graphical theme) so kernel selection, snapshots, and dual-boot entries remain visible, and saved settings are left untouched.
 - **Keyboard layouts in text mode:** If a non-US unlock keyboard layout (`de`, `fr`, `gb`, or `it`) is configured, text mode still offers both the selected layout and a **firmware keyboard** fallback entry with inline US key-mapping hints (for example, French AZERTY `Q/A`, `W/Z`, `M` on `,`, and unshifted top-row digits).
 
 ### Desktop control and single source of truth
 
 - **Control Panel → Startup and Boot → Boot display** is the single place to view and change boot display settings.
-- **On encrypted UEFI installations (`anduinos-grub`):** `/boot/efi/EFI/AnduinOS/unlock-grubenv` (mirrored to `/boot/efi/EFI/BOOT/unlock-grubenv` when present) is the sole source of truth for **text vs. graphical** mode, while `/etc/default/grub.d/99-anduinos-control-panel.cfg` stores only your graphical resolution preference (`High resolution`, `Automatic`, or `Large text`). Switching between **Text console (compatibility)** and your saved graphical mode updates `unlock-grubenv` directly without overwriting `GRUB_GFXMODE` or re-running `update-grub`; selecting **Switch back to graphical unlock** at boot restores both the unlock screen and the post-unlock GRUB menu in your original resolution immediately with no desktop alignment step required.
-- **On unencrypted installations (or legacy raw-`cryptomount` stubs):** `/etc/default/grub.d/99-anduinos-control-panel.cfg` is the sole source of truth and sets `GRUB_TERMINAL_OUTPUT="console"` when **Text console (compatibility)** is chosen.
+- **On encrypted UEFI installations (`anduinos-grub`):** `/boot/efi/EFI/AnduinOS/unlock-grubenv` (mirrored to `/boot/efi/EFI/BOOT/unlock-grubenv` when present) is the sole source of truth for **text vs. graphical** mode, while `/etc/default/grub.d/99-anduinos-control-panel.cfg` stores only your graphical resolution preference (`High resolution`, `Automatic`, or `Large text`). Switching between **Text console (compatibility)** and your saved graphical mode updates `unlock-grubenv` directly without overwriting `GRUB_GFXMODE` or re-running `update-grub`.
+- **On unencrypted installations:** `/etc/default/grub.d/99-anduinos-control-panel.cfg` is the sole source of truth and sets `GRUB_TERMINAL_OUTPUT="console"` when **Text console (compatibility)** is chosen.
 
 ### Files created and advanced CLI management
 
 | File path | Owner / Writer | Purpose |
 | --- | --- | --- |
-| `/boot/efi/EFI/AnduinOS/unlock-grubenv` | `anduinos-secureboot-toolkit` / pre-boot GRUB `save_env` | 1024-byte GRUB environment block storing `anduinos_unlock_mode` (`graphical` or `text`) and `anduinos_unlock_gfx_pending` (`0` or `1`). |
-| `/boot/efi/EFI/BOOT/unlock-grubenv` | `anduinos-secureboot-toolkit` / Control Panel (`boot-settings-helper`) | Portable fallback copy mirrored whenever the boot chain is deployed or updated from Linux. Pre-boot GRUB updates only its active boot directory, so moving a drive to another machine that boots solely through `EFI/BOOT/BOOTX64.EFI` may trigger the 1-strike watchdog once on that host. |
+| `/boot/efi/EFI/AnduinOS/unlock-grubenv` | `anduinos-secureboot-toolkit` / Control Panel (`boot-settings-helper`) | 1024-byte GRUB environment block storing `anduinos_unlock_mode` (`graphical` or `text`), read-only during boot. |
+| `/boot/efi/EFI/BOOT/unlock-grubenv` | `anduinos-secureboot-toolkit` / Control Panel (`boot-settings-helper`) | Portable fallback copy mirrored whenever the boot chain is deployed or boot display settings are updated from Linux. |
 | `/etc/default/grub.d/99-anduinos-control-panel.cfg` | Control Panel (`boot-settings-helper`) | Stores `GRUB_GFXMODE=...` for graphical menu resolution (and `GRUB_TERMINAL_OUTPUT="console"` on unencrypted systems only). |
 | `/boot/grub/grub.cfg` | `update-grub` (`anduinos-grub` `00_header` patch) | Keeps the post-unlock menu on `console` (preserving any `serial` output) whenever pre-boot unlock ran in text mode (`anduinos_unlock_in_text=1` or `anduinos_unlock_mode=text`). |
 
-Advanced users can inspect or reset the pre-boot unlock state directly from Linux or a Rescue Center shell without using the GUI:
+Advanced users can inspect or update the persistent pre-boot unlock mode directly from Linux or a Rescue Center shell without using the GUI:
 
 ```bash
-# Inspect current pre-boot unlock state
+# Inspect current pre-boot unlock mode
 sudo grub-editenv /boot/efi/EFI/AnduinOS/unlock-grubenv list
 
-# Force text mode persistently (and mirror to portable fallback if present)
-sudo grub-editenv /boot/efi/EFI/AnduinOS/unlock-grubenv set anduinos_unlock_mode=text anduinos_unlock_gfx_pending=0
+# Force text mode persistently (mirror to /boot/efi/EFI/BOOT/unlock-grubenv if present)
+sudo grub-editenv /boot/efi/EFI/AnduinOS/unlock-grubenv set anduinos_unlock_mode=text
 
-# Reset back to default graphical unlock
-sudo grub-editenv /boot/efi/EFI/AnduinOS/unlock-grubenv set anduinos_unlock_mode=graphical anduinos_unlock_gfx_pending=0
+# Switch back to default graphical unlock
+sudo grub-editenv /boot/efi/EFI/AnduinOS/unlock-grubenv set anduinos_unlock_mode=graphical
 ```
 
-Existing installations upgrading from earlier AnduinOS 2.0/2.1 versions automatically receive a blank 1024-byte `unlock-grubenv` during `anduinos-grub` / `anduinos-secureboot-toolkit` deployment and remain on their existing graphical unlock mode unless the watchdog fires or you explicitly switch to text mode.
+Existing installations upgrading from earlier AnduinOS 2.0/2.1 versions automatically receive a 1024-byte `unlock-grubenv` during `anduinos-grub` / `anduinos-secureboot-toolkit` deployment and remain on their existing graphical unlock mode unless you explicitly switch to text mode (or use the one-shot `Shift`/`Esc` hotkey for a single boot).
