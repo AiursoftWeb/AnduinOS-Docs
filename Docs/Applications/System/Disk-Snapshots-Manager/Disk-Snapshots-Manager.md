@@ -236,4 +236,106 @@ A healthy result means no important warning was reported at the time of the chec
 | The internal disk failed or the computer was lost | Independent external or cloud backup |
 | An Ext4 installation needs file protection | Deja Dup, cloud sync, or another backup tool |
 
+## Advanced: architecture, on-disk files, and CLI management
+
+This section documents the exact Btrfs layout, installed files, configuration paths, CLI commands, and removal behavior of `anduinos-btrfs-snapshots-manager` so advanced users and administrators can audit, script, troubleshoot, or cleanly remove the subsystem without relying on the GUI.
+
+!!! note "Btrfs-only scope"
+
+    Disk Snapshots Manager requires the supported AnduinOS Btrfs subvolume layout on the root filesystem. On **Ext4** installations (or custom Btrfs layouts missing the required subvolumes), snapshot creation, File Time Machine, System File History, and Factory Reset are unavailable.
+
+### Btrfs subvolume layout and snapshot store
+
+Supported installations mount six Btrfs subvolumes from the same root Btrfs filesystem:
+
+| Mount point | Btrfs subvolume | Role in snapshot and rollback scope |
+| --- | --- | --- |
+| `/` | `/@root` | Operating system root; snapshotted by **System Snapshots** and switched atomically on system rollback |
+| `/home` | `/@home` | Personal files; snapshotted independently by **User Data** and preserved during ordinary system rollback |
+| `/var/log` | `/@log` | Persistent logs kept outside `@root` rollback scope |
+| `/.snapshots` | `/@snapshots` | Managed snapshot storage root |
+| `/var/lib/containers` | `/@containers` | Container storage excluded from OS snapshots |
+| `/var/lib/libvirt/images` | `/@libvirt` | Virtual-machine disk images excluded from OS snapshots |
+
+Managed snapshot payloads and metadata live under `/.snapshots/anduinos-btrfs-snapshots-manager/`:
+
+- `/.snapshots/anduinos-btrfs-snapshots-manager/deployments/` — immutable `@root` deployment snapshots.
+- `/.snapshots/anduinos-btrfs-snapshots-manager/metadata/` — per-deployment JSON metadata records (`<uuid>.json`).
+- `/.snapshots/anduinos-btrfs-snapshots-manager/transactions/` — active rollback transaction state and locks.
+- `/.snapshots/anduinos-btrfs-snapshots-manager/personal/snapshots/` — immutable `@home` snapshots (`<uuid>/home`).
+- `/.snapshots/anduinos-btrfs-snapshots-manager/personal/metadata/` — Personal Files snapshot JSON metadata.
+- `/.snapshots/anduinos-btrfs-snapshots-manager/personal/browse-locks/` — active read-only browse lock files.
+
+Never delete files directly inside `/.snapshots/anduinos-btrfs-snapshots-manager/` with `rm`; always use the GUI or CLI so metadata, protection flags, and Btrfs subvolumes stay consistent.
+
+### On-disk file inventory
+
+| Layer | Installed / generated paths | Purpose |
+| --- | --- | --- |
+| **User executables** | `/usr/bin/anduinos-btrfs-snapshots-manager`<br>`/usr/bin/anduinos-btrfs-snapshots-manager-cli` | GTK4/Libadwaita desktop application and command-line D-Bus client |
+| **Privileged & internal helpers** | `/usr/libexec/anduinos-btrfs-snapshots-manager-helper`<br>`/usr/libexec/anduinos-btrfs-snapshots-manager-scheduler`<br>`/usr/libexec/anduinos-btrfs-snapshots-manager-notifier`<br>`/usr/libexec/anduinos-btrfs-snapshots-manager-apt-hook`<br>`/usr/libexec/anduinos-btrfs-snapshots-manager-initramfs`<br>`/usr/libexec/anduinos-btrfs-snapshots-manager-boot-config`<br>`/usr/libexec/anduinos-btrfs-snapshots-manager-confirm`<br>`/usr/libexec/anduinos-btrfs-snapshots-manager-provision-factory`<br>`/usr/libexec/anduinos-btrfs-snapshots-manager-offline` | D-Bus helper, scheduled retention worker, session notifier, APT hook, early-boot rollback engine, GRUB helper, boot confirmation, factory baseline provisioner, and offline rescue helper |
+| **Configuration & state** | `/etc/anduinos-btrfs-snapshots-manager/automation.toml`<br>`/etc/anduinos-btrfs-snapshots-manager/apt-snapshots.toml`<br>`/usr/share/anduinos-btrfs-snapshots-manager/defaults/{automation,apt-snapshots}.toml`<br>`/var/lib/anduinos-btrfs-snapshots-manager/integrity-state.json`<br>`/usr/lib/tmpfiles.d/anduinos-btrfs-snapshots-manager.conf`<br>`/run/anduinos-btrfs-snapshots-manager/top` | Schedule/retention/free-space guard config, APT hook policy, shipped defaults, Btrfs scrub schedule/bandwidth state, tmpfiles config, and transient confirmation mount point |
+| **Systemd system units & timers** | `/usr/lib/systemd/system/anduinos-btrfs-snapshots-manager-helper.service`<br>`/usr/lib/systemd/system/anduinos-btrfs-snapshots-manager-scheduler.{service,timer}`<br>`/usr/lib/systemd/system/anduinos-btrfs-snapshots-manager-scrub.{service,timer}`<br>`/usr/lib/systemd/system/anduinos-btrfs-snapshots-manager-confirm.service` | On-demand D-Bus helper, enabled-by-default snapshot scheduler and 30-day scrub timers, and post-rollback boot confirmation service |
+| **Systemd user unit & autostart** | `/usr/lib/systemd/user/anduinos-btrfs-snapshots-manager-notifier.service`<br>`/etc/xdg/autostart/org.anduinos.BtrfsSnapshotsManager.Notifier.desktop` | Session notification relay for background pause, scrub, and rollback events |
+| **D-Bus & Polkit** | `/usr/share/dbus-1/system.d/org.anduinos.BtrfsSnapshotsManager.conf`<br>`/usr/share/dbus-1/system-services/org.anduinos.BtrfsSnapshotsManager.service`<br>`/usr/share/dbus-1/services/org.anduinos.BtrfsSnapshotsManager.service`<br>`/usr/share/polkit-1/actions/org.anduinos.BtrfsSnapshotsManager.policy`<br>`/usr/share/polkit-1/rules.d/50-org.anduinos.BtrfsSnapshotsManager-root.rules`<br>`/usr/share/polkit-1/rules.d/51-org.anduinos.BtrfsSnapshotsManager-desktop.rules` | System/session D-Bus activation (`org.anduinos.BtrfsSnapshotsManager`) and Polkit authorization rules |
+| **APT hook** | `/etc/apt/apt.conf.d/90-anduinos-btrfs-snapshots-manager` | Invokes `anduinos-btrfs-snapshots-manager-apt-hook` around DPKG package transactions |
+| **Dracut initramfs module** | `/usr/lib/dracut/modules.d/91anduinos-btrfs-snapshots-manager/module-setup.sh`<br>`/usr/lib/dracut/modules.d/91anduinos-btrfs-snapshots-manager/anduinos-btrfs-snapshots-manager.sh` | Embeds the early-boot rollback hook into initramfs images |
+| **GRUB & EFI boot state** | `/etc/grub.d/01_anduinos_btrfs_snapshots_manager_env`<br>`/etc/grub.d/41_anduinos_btrfs_snapshots_manager`<br>`/boot/efi/EFI/anduinos/btrfs-snapshots-manager-grubenv`<br>`/usr/libexec/anduinos-btrfs-snapshots-manager/no-os-prober/{os-prober,linux-boot-prober}` | Generates the one-shot recovery GRUB entry and stores one-time boot-next state on the EFI System Partition |
+| **Files (Nautilus) integration** | `/usr/share/nautilus-python/extensions/anduinos_btrfs_snapshots_manager_file_history.py` | Zero-I/O context menu integration for `@home` and administrator `@root` history |
+| **Protocol & schemas** | `/usr/share/anduinos-btrfs-snapshots-manager/recovery-protocol-version`<br>`/usr/share/anduinos-btrfs-snapshots-manager/{deployment-v1,rollback-v3,rollback-v4,rollback-v5,root-cleanup-v1,personal-snapshot-v1}.schema.json` | Recovery protocol version marker and JSON schemas for metadata and transactions |
+
+### CLI management and troubleshooting
+
+`anduinos-btrfs-snapshots-manager-cli` talks to the same `org.anduinos.BtrfsSnapshotsManager` D-Bus helper as the GUI (mutating and full-verification commands prompt for Polkit authentication):
+
+```bash
+# Inspect Btrfs layout readiness and any armed rollback transaction
+anduinos-btrfs-snapshots-manager-cli status
+
+# List, inspect, verify, preview, or arm a system (@root) snapshot
+anduinos-btrfs-snapshots-manager-cli list
+anduinos-btrfs-snapshots-manager-cli show <deployment-uuid>
+anduinos-btrfs-snapshots-manager-cli verify <deployment-uuid>
+anduinos-btrfs-snapshots-manager-cli preview <deployment-uuid>
+anduinos-btrfs-snapshots-manager-cli restore <deployment-uuid>
+
+# Cancel an armed rollback before rebooting
+anduinos-btrfs-snapshots-manager-cli cancel-restore
+
+# Create, list, browse, or delete Personal Files (@home) snapshots
+anduinos-btrfs-snapshots-manager-cli personal-list
+anduinos-btrfs-snapshots-manager-cli personal-create "Before cleanup"
+anduinos-btrfs-snapshots-manager-cli personal-files <uuid> Documents
+anduinos-btrfs-snapshots-manager-cli personal-delete <uuid>
+```
+
+Pass `--json` to `status`, `create`, `list`, `show`, `verify`, `preview`, `personal-create`, `personal-list`, or `personal-files` for script-friendly output (for `create` and `personal-create`, place `--json` before `<title>`).
+
+To diagnose layout, timer, or helper issues directly from a terminal:
+
+```bash
+# Confirm all six expected Btrfs subvolumes are mounted
+findmnt -t btrfs -o TARGET,SOURCE,FSTYPE,OPTIONS
+
+# Check timer schedules and recent helper/scheduler/scrub/confirmation logs
+systemctl list-timers 'anduinos-btrfs-snapshots-manager*'
+journalctl -u anduinos-btrfs-snapshots-manager-helper.service \
+           -u anduinos-btrfs-snapshots-manager-scheduler.service \
+           -u anduinos-btrfs-snapshots-manager-scrub.service \
+           -u anduinos-btrfs-snapshots-manager-confirm.service -n 100
+```
+
+### Safe disabling and removal
+
+- **Pause automation without uninstalling:** Disable scheduled snapshots or package-change hooks in **Auto Snapshot Settings** (or edit `/etc/anduinos-btrfs-snapshots-manager/automation.toml` and `/etc/anduinos-btrfs-snapshots-manager/apt-snapshots.toml`).
+- **Uninstall cleanly:** Ensure no rollback is currently armed (`anduinos-btrfs-snapshots-manager-cli cancel-restore`), then remove or purge the package:
+
+```bash
+sudo apt remove anduinos-btrfs-snapshots-manager
+# Or remove package-owned configuration and state files as well:
+sudo apt purge anduinos-btrfs-snapshots-manager
+```
+
+During removal, the package maintainer scripts automatically disable and stop the manager's systemd timers and services, rebuild initramfs (`update-initramfs -u`), and regenerate the GRUB menu without the one-shot recovery entry. `apt purge` additionally removes `/etc/anduinos-btrfs-snapshots-manager/{automation,apt-snapshots}.toml`, `/var/lib/anduinos-btrfs-snapshots-manager/integrity-state.json`, and `/boot/efi/EFI/anduinos/btrfs-snapshots-manager-grubenv`. Existing Btrfs subvolumes under `/.snapshots/anduinos-btrfs-snapshots-manager/` are intentionally preserved on purge so historical recovery points are never deleted silently; if you no longer need them after removing the package, delete them explicitly with `sudo btrfs subvolume delete`.
+
 See [Backup and Restore](../../../Install/Backup-And-Restore.md) for an independent backup strategy, and [Btrfs snapshots: a practical walkthrough](../../../Skills/System-Management/Btrfs-Backup-and-Recovery.md) for a step-by-step hands-on exercise.
